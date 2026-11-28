@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <!--
-  ╔═══════════════════════════════════════════════════════════════════════════╗
-  ║  DỰ ÁN B v5 (REFINED) — "SỔ PHÁP ĐIỂN THANH XUÂN 2027" (LIQUID GLASS)     ║
-  ╚═══════════════════════════════════════════════════════════════════════════╝
+  ╔══════════════════════════════════════════════════════════════════════════╗
+  ║  DỰ ÁN B v5 (FINAL) — "SỔ PHÁP ĐIỂN THANH XUÂN 2027" (MATTE + LIQUID)    ║
+  ╚══════════════════════════════════════════════════════════════════════════╝
   1) Sửa toàn bộ nội dung / ngày giờ / địa điểm / ảnh / nhạc trong khối CONFIG ở đầu <script>.
   2) Ảnh đặt cùng thư mục với file này (lưu ý viết đúng chữ thường trên GitHub Pages):
      - logo.png     (Logo trường nền trong suốt — không khung viền trắng)
-     - bg.jpg       (Ảnh nền toàn trang xuyên qua các lớp kính lỏng)
+     - bg.jpg       (Ảnh nền toàn trang xuyên qua nền trang và thanh trượt Liquid Glass)
      - portrait.jpg (Ảnh chân dung Tân cử nhân trên Thẻ mời & Poster Story 9:16)
      - photo1.jpg … photo4.jpg (4 ảnh Bút lục hành trình 2023–2027)
      - og.jpg       (Ảnh xem trước khi gửi link 1200×630)
+     - voice.mp3    (Tùy chọn: ghi âm lời mời thật 10–15s, điền tên file vào CONFIG.voiceNote)
   3) Link mời cá nhân:  .../index.html?khach=Chị Lan&hang=Gia đình
      Bảng tạo link:     .../index.html?admin=1
      Chế độ siêu nhẹ:   ...?lite=1
@@ -22,7 +23,7 @@
 <title>Thư mời Lễ Tốt Nghiệp 2027 — Sổ Pháp Điển Thanh Xuân</title>
 <meta name="description" content="Trân trọng kính mời bạn đến tham dự Lễ Tốt Nghiệp 2027.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#c8c2b5">
+<meta name="theme-color" content="#c8c2b4">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thư mời Lễ Tốt Nghiệp 2027">
 <meta property="og:description" content="Trân trọng kính mời bạn đến tham dự Lễ Tốt Nghiệp 2027.">
@@ -34,24 +35,23 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
 <style>
 :root{
-  /* Bảng màu đá ấm trầm dịu — chống chói tuyệt đối, tôn nền bg.jpg */
-  --stone:#cbc5b8;
-  --glass:rgba(236,232,223,.68);
-  --glass-hi:rgba(242,239,232,.78);
-  --glass-deep:rgba(22,48,39,.84);
-  --forest:#17392d;
-  --forest-2:#214e3e;
-  --forest-tint:rgba(23,57,45,.1);
+  /* Bảng màu giấy đá ấm mờ (Matte Warm Stone) — chống chói, không lạm dụng blur */
+  --stone:#c5bfb1;
+  --paper:#e8e3d8;
+  --paper-2:#ded8ca;
+  --paper-hi:#efeae0;
+  --forest:#16372b;
+  --forest-2:#1f4b3b;
+  --forest-tint:rgba(22,55,43,.09);
   --ink:#17211d;
-  --ink-2:#3a4842;
-  --mut:#5d6b65;
-  --brass:#946d2c;
-  --brass-hi:#d9bb7c;
-  --seal:#9c2f26;
-  --seal-tint:rgba(156,47,38,.09);
-  --line:rgba(23,57,45,.14);
-  --line-strong:rgba(23,57,45,.24);
-  --rim:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(23,57,45,.08);
+  --ink-2:#394741;
+  --mut:#5d6b64;
+  --brass:#8f6929;
+  --brass-hi:#d8b978;
+  --seal:#962e26;
+  --line:rgba(22,55,43,.14);
+  --line-strong:rgba(22,55,43,.24);
+  --shadow:0 8px 22px rgba(18,34,27,.09);
   --sans:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -67,13 +67,12 @@ button{cursor:pointer;border:0;background:none}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--forest);outline-offset:2px}
 
-/* ===== NỀN TOÀN TRANG TỪ FILE bg.jpg (RÕ NÉT CÓ CHIỀU SÂU, KHÔNG CHÓI) ===== */
-.page-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(160deg,#d3cdc0,#bab4a6);overflow:hidden}
-.page-bg canvas{position:absolute;inset:-4%;width:108%;height:108%;opacity:0;transition:opacity 1s ease;filter:saturate(.82) contrast(.96) brightness(.94)}
+/* ===== NỀN TOÀN TRANG TỪ bg.jpg (MỜ DỊU BẰNG CANVAS NHẸ, KHÔNG CHÓI) ===== */
+.page-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(160deg,#cec8ba,#b6b0a2);overflow:hidden}
+.page-bg canvas{position:absolute;inset:-4%;width:108%;height:108%;opacity:0;transition:opacity 1s ease;filter:saturate(.82) brightness(.92)}
 .bg-ready .page-bg canvas{opacity:1}
 .page-bg::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse 90% 45% at 50% 0%,rgba(148,109,44,.12),transparent 65%),
-             linear-gradient(180deg,rgba(208,202,190,.58) 0%,rgba(198,192,180,.66) 52%,rgba(186,180,168,.76) 100%)}
+  background:linear-gradient(180deg,rgba(198,192,180,.56) 0%,rgba(190,184,172,.64) 55%,rgba(178,172,160,.74) 100%)}
 
 /* ===== LOGO KHÔNG KHUNG VIỀN TRẮNG (logo.png) ===== */
 .logo-box{display:inline-flex;align-items:center;justify-content:center;flex:none;background:none;border:0;padding:0}
@@ -82,55 +81,53 @@ a{color:inherit;text-decoration:none}
 .logo-head{width:40px;height:40px}
 .logo-sm{width:24px;height:24px}
 
-/* ===== 0. CỔNG MỞ ĐẦU: BÌA PHÁP ĐIỂN TRANG TRỌNG ===== */
-.gate{position:fixed;inset:0;z-index:250;background:rgba(188,182,170,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  display:grid;place-items:center;padding:24px 18px;perspective:1600px;transition:opacity .65s ease .3s}
+/* ===== 0. CỔNG MỞ ĐẦU: BÌA PHÁP ĐIỂN TRANG TRỌNG (KHÔNG BLUR NẶNG) ===== */
+.gate{position:fixed;inset:0;z-index:250;background:rgba(182,176,164,.94);
+  display:grid;place-items:center;padding:24px 18px;perspective:1600px;transition:opacity .6s ease .28s}
 .gate.opened{opacity:0;pointer-events:none}
 
 .codex-book{width:min(100%,358px);border-radius:6px 20px 20px 6px;position:relative;overflow:hidden;
-  background:linear-gradient(150deg,#1c4234 0%,#143127 58%,#0e241c 100%);color:#e9e4d9;
-  padding:26px 24px 24px 34px;box-shadow:0 28px 60px rgba(14,36,28,.38),inset 1px 1px 0 rgba(217,187,124,.24);
-  transform-origin:left center;transition:transform .9s cubic-bezier(.65,0,.22,1)}
+  background:linear-gradient(150deg,#1a4032 0%,#132f25 58%,#0d221a 100%);color:#e8e3d8;
+  padding:26px 24px 24px 34px;box-shadow:0 28px 56px rgba(12,32,24,.36),inset 1px 1px 0 rgba(216,185,120,.22);
+  transform-origin:left center;transition:transform .88s cubic-bezier(.65,0,.22,1)}
 .gate.opened .codex-book{transform:rotateY(-108deg)}
 .codex-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:15px;
-  background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.07) 55%,rgba(0,0,0,.26));border-right:1px solid rgba(217,187,124,.22)}
-.codex-book::after{content:"";position:absolute;inset:12px 12px 12px 23px;border:1px solid rgba(217,187,124,.26);border-radius:3px 12px 12px 3px;pointer-events:none}
+  background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.07) 55%,rgba(0,0,0,.26));border-right:1px solid rgba(216,185,120,.22)}
+.codex-book::after{content:"";position:absolute;inset:12px 12px 12px 23px;border:1px solid rgba(216,185,120,.25);border-radius:3px 12px 12px 3px;pointer-events:none}
 
 .bk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
 .bk-vol{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--brass-hi);text-transform:uppercase;text-align:right;line-height:1.45}
 .bk-title-wrap{margin:24px 0 20px;position:relative;z-index:2}
 .bk-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--brass-hi);text-transform:uppercase}
-.bk-h1{font-size:clamp(25px,7vw,31px);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#f2eee4;margin-top:6px}
-.bk-sub{font-size:12.5px;color:rgba(233,228,217,.76);margin-top:6px}
+.bk-h1{font-size:clamp(25px,7vw,31px);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:#f1ede3;margin-top:6px}
+.bk-sub{font-size:12.5px;color:rgba(232,227,216,.76);margin-top:6px}
 
 .bk-plate{position:relative;z-index:2;padding:12px 14px;border-radius:10px;
-  background:rgba(242,238,228,.07);border:1px solid rgba(217,187,124,.3)}
+  background:rgba(241,237,227,.07);border:1px solid rgba(216,185,120,.3)}
 .bk-plate small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--brass-hi)}
 .bk-plate strong{display:block;font-size:18.5px;font-weight:800;color:#f4f0e6;margin-top:2px;line-height:1.25}
 
 .bk-open-btn{position:relative;z-index:2;width:100%;margin-top:22px;min-height:46px;border-radius:999px;
-  background:linear-gradient(145deg,rgba(242,238,228,.22),rgba(242,238,228,.1));
-  border:1px solid rgba(217,187,124,.55);color:#f5f1e8;font-size:13.5px;font-weight:700;letter-spacing:.03em;
+  background:var(--brass-hi);color:var(--forest);font-size:13.5px;font-weight:800;letter-spacing:.02em;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 24px rgba(0,0,0,.28);transition:transform .16s,background .2s}
-.bk-open-btn:active{transform:scale(.97);background:rgba(217,187,124,.28)}
-.bk-hint{position:relative;z-index:2;text-align:center;font-size:10.5px;color:rgba(233,228,217,.65);margin-top:10px}
+  box-shadow:0 10px 24px rgba(0,0,0,.28);transition:transform .16s}
+.bk-open-btn:active{transform:scale(.97)}
+.bk-hint{position:relative;z-index:2;text-align:center;font-size:10.5px;color:rgba(232,227,216,.65);margin-top:10px}
 
-/* ===== THANH HEADER KÍNH LỎNG TRÊN CÙNG ===== */
-.topbar{position:fixed;top:0;left:0;right:0;z-index:160;height:52px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;
-  background:rgba(214,208,197,.62);border-bottom:1px solid rgba(255,255,255,.35);
-  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+/* ===== THANH HEADER PHẲNG GỌN (KHÔNG BLUR BOX) ===== */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:160;height:50px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(222,216,202,.96);border-bottom:1px solid var(--line)}
 .tb-left{display:flex;align-items:center;gap:8px;min-width:0}
 .tb-code{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--forest);white-space:nowrap}
 .tb-right{display:flex;align-items:center;gap:6px}
 .pill-btn{height:30px;padding:0 11px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--forest);
-  background:rgba(238,234,225,.72);border:1px solid rgba(255,255,255,.55);box-shadow:var(--rim);display:inline-flex;align-items:center;gap:5px}
-.pill-btn.active{background:var(--forest);color:#eeeae0;border-color:transparent;box-shadow:none}
+  background:var(--paper-hi);border:1px solid var(--line-strong);display:inline-flex;align-items:center;gap:5px}
+.pill-btn.active{background:var(--forest);color:#eeeae0;border-color:var(--forest)}
 
 /* ===== KHÔNG GIAN 4 TỜ PHÁP ĐIỂN ===== */
-main{padding:66px 0 118px;min-height:100svh}
+main{padding:64px 0 116px;min-height:100svh}
 .container{width:min(100%,500px);margin:0 auto;padding:0 16px}
-.sheet{display:none;animation:sheetIn .38s var(--ease) both}
+.sheet{display:none;animation:sheetIn .34s var(--ease) both}
 .sheet.active{display:block}
 @keyframes sheetIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -147,29 +144,33 @@ main{padding:66px 0 118px;min-height:100svh}
 .hero-title span{display:inline-block}
 .hero-intro{margin-top:4px;font-size:13px;color:var(--ink-2);line-height:1.6}
 
-/* Khối Kính Lỏng Dịu Mắt (Soft Liquid Glass Tiles — không trắng chói) */
-.tile{background:var(--glass);border:1px solid rgba(255,255,255,.46);border-radius:16px;
-  -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
-  box-shadow:var(--rim),0 10px 28px rgba(20,38,31,.08);position:relative;overflow:hidden}
-.calm .tile{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(232,227,217,.92)}
-
+/* Khối giấy Matte sạch nét — KHÔNG backdrop-filter blur */
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 15px;border-radius:11px;
-  font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.52);background:var(--glass-hi);color:var(--forest);
-  box-shadow:var(--rim);transition:transform .14s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 15px;border-radius:10px;
+  font-size:13px;font-weight:600;border:1px solid var(--line-strong);background:var(--paper-hi);color:var(--forest);transition:transform .14s,background .2s}
 .btn:active{transform:scale(.97)}
-.btn.primary{background:var(--forest);border-color:var(--forest);color:#eeeae0;font-weight:700;box-shadow:0 6px 16px rgba(23,57,45,.2)}
-.btn.brass{background:linear-gradient(135deg,#a87d32,#876121);border-color:transparent;color:#f5f1e8;font-weight:700;box-shadow:0 6px 16px rgba(135,97,33,.2)}
+.btn.primary{background:var(--forest);border-color:var(--forest);color:#eeeae0;font-weight:700}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:#f5f1e8;font-weight:700}
 .btn.full{width:100%}
 
-/* ===== TỜ 01: THƯ MỜI BENTO BẤT ĐỐI XỨNG + LỊCH LỄ ===== */
-.inv-card{margin-top:14px;padding:16px;
+/* ===== TỜ 01: THẺ THƯ MỜI LẬT 2 MẶT (MẶT SAU CÓ MÃ QR CHỈ ĐƯỜNG THẬT) ===== */
+.inv-stage{margin-top:14px;perspective:1200px}
+.inv-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .16s ease-out;transform-style:preserve-3d}
+.inv-flip{display:grid;position:relative;transform-style:preserve-3d;transition:transform .72s var(--ease)}
+.inv-flip.flipped{transform:rotateY(180deg)}
+.inv-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:16px;
+  border:1px solid rgba(143,105,41,.38);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.inv-front{transform:rotateY(0deg);cursor:pointer;
   background:
-    radial-gradient(circle 230px at var(--mx,24%) var(--my,18%),rgba(255,250,238,.45),transparent 68%),
-    radial-gradient(circle 190px at var(--fx,80%) var(--fy,82%),rgba(148,109,44,.14),transparent 65%),
-    rgba(234,230,220,.72);
-  transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .16s ease-out;
-  border:1px solid rgba(255,255,255,.56)}
+    radial-gradient(circle 220px at var(--mx,24%) var(--my,18%),rgba(255,250,238,.45),transparent 66%),
+    linear-gradient(155deg,#ece7dc 0%,#e2dcd0 100%);
+  pointer-events:auto}
+.inv-flip.flipped .inv-front{pointer-events:none}
+.inv-back{transform:rotateY(180deg);cursor:pointer;background:linear-gradient(155deg,#e5dfd2 0%,#dad3c4 100%);
+  display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.inv-flip.flipped .inv-back{pointer-events:auto}
+
 .inv-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:13px}
 .inv-top-l{display:flex;align-items:center;gap:7px}
 .inv-top strong{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--forest)}
@@ -177,7 +178,7 @@ main{padding:66px 0 118px;min-height:100svh}
 
 .asym-split{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:stretch}
 .portrait-col{display:flex;flex-direction:column;gap:6px}
-.p-frame{position:relative;aspect-ratio:3/4;border-radius:11px;overflow:hidden;border:1.5px solid rgba(148,109,44,.48);background:#cfc9bc;display:grid;place-items:center}
+.p-frame{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:1.5px solid rgba(143,105,41,.48);background:#cfc9bc;display:grid;place-items:center}
 .p-frame .fb{font-family:var(--mono);font-weight:700;font-size:19px;color:var(--forest)}
 .p-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .p-vert{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--brass);text-align:center;font-weight:700}
@@ -186,14 +187,25 @@ main{padding:66px 0 118px;min-height:100svh}
 .i-lbl{font-size:11px;color:var(--mut);font-weight:500}
 .i-guest{font-size:clamp(19px,5.6vw,24px);font-weight:800;color:var(--forest);line-height:1.18;margin-top:1px;word-break:break-word}
 .i-tier{display:inline-block;margin-top:5px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--forest);background:var(--forest-tint);border:1px solid rgba(23,57,45,.18);padding:3px 9px;border-radius:999px}
+  color:var(--forest);background:var(--forest-tint);border:1px solid rgba(22,55,43,.18);padding:3px 9px;border-radius:999px}
 .i-div{height:1px;background:var(--line);margin:10px 0}
 .i-act{font-size:11px;color:var(--ink-2);line-height:1.4}
 .i-grad{font-size:18px;font-weight:800;color:var(--ink);margin-top:3px;line-height:1.2}
 .i-major{font-size:11px;color:var(--brass);font-weight:600;margin-top:2px}
+.inv-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line-strong);font-size:11px;color:var(--mut)}
+.inv-foot b{color:var(--brass)}
 
-.mini-seal{position:absolute;right:12px;top:46px;padding:4px 8px;border:1.5px solid var(--seal);border-radius:6px;color:var(--seal);
-  font-family:var(--mono);font-weight:700;font-size:9px;letter-spacing:.08em;background:rgba(236,232,223,.88);transform:rotate(-8deg);opacity:0;pointer-events:none;transition:opacity .4s ease}
+/* Mặt sau thẻ: Mã QR chỉ đường thật */
+.qr-layout{display:flex;gap:14px;align-items:center;margin:6px 0}
+.qr-frame{width:128px;height:128px;flex:none;border-radius:12px;background:var(--paper-hi);border:1px solid var(--line-strong);padding:7px;display:grid;place-items:center}
+.qr-frame canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.qr-info{min-width:0;flex:1}
+.qr-info b{display:block;font-size:14.5px;color:var(--forest);line-height:1.25}
+.qr-info p{font-size:11.5px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+.qr-info small{display:block;font-family:var(--mono);font-size:10px;color:var(--brass);margin-top:7px}
+
+.mini-seal{position:absolute;right:12px;top:46px;padding:3px 8px;border:1.5px solid var(--seal);border-radius:6px;color:var(--seal);
+  font-family:var(--mono);font-weight:700;font-size:9px;letter-spacing:.08em;background:var(--paper-hi);transform:rotate(-8deg);opacity:0;pointer-events:none;transition:opacity .4s ease}
 .mini-seal.on{opacity:.9}
 
 /* Lưới Bento Ngày - Giờ - Địa điểm */
@@ -203,12 +215,12 @@ main{padding:66px 0 118px;min-height:100svh}
 .b-v{display:block;font-size:clamp(18px,5.2vw,22px);font-weight:800;color:var(--forest);margin-top:4px;line-height:1.15;font-variant-numeric:tabular-nums}
 .b-s{display:block;font-size:11.5px;color:var(--ink-2);margin-top:2px}
 
-.b-venue{grid-column:1/-1;background:linear-gradient(140deg,rgba(23,57,45,.9),rgba(33,78,62,.86));color:#eeeae0;border-color:rgba(217,187,124,.32);padding:16px}
+.b-venue{grid-column:1/-1;background:linear-gradient(140deg,var(--forest),var(--forest-2));color:#eeeae0;border-color:transparent;padding:16px}
 .b-venue .b-k{color:var(--brass-hi)}
 .b-venue h3{font-size:19px;font-weight:800;margin-top:4px;line-height:1.22;color:#f4f0e6}
 .b-venue p{font-size:12.5px;color:rgba(238,234,224,.82);margin-top:3px}
 .b-venue-act{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.b-venue-act .btn{min-height:36px;padding:0 12px;font-size:12px;background:rgba(244,240,230,.12);border-color:rgba(244,240,230,.24);color:#f2eee4;box-shadow:none}
+.b-venue-act .btn{min-height:36px;padding:0 12px;font-size:12px;background:rgba(244,240,230,.12);border-color:rgba(244,240,230,.24);color:#f2eee4}
 .b-venue-act .btn.lit{background:var(--brass-hi);border-color:transparent;color:var(--forest);font-weight:700}
 
 .b-cd{grid-column:1/-1;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -217,31 +229,39 @@ main{padding:66px 0 118px;min-height:100svh}
 .cd-nums b{display:block;font-size:16.5px;color:var(--forest);line-height:1.1;font-variant-numeric:tabular-nums}
 .cd-nums span{display:block;font-size:9px;color:var(--mut);text-transform:uppercase}
 
+/* Lịch trình 3 bước tương tác (chạm xem chi tiết từng khung giờ) */
 .steps-strip{margin-top:11px;padding:14px 15px}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.step-col{padding:9px;border-radius:10px;background:rgba(23,57,45,.05);border:1px solid var(--line)}
-.step-col span{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--brass)}
-.step-col b{display:block;font-size:11.5px;color:var(--ink);margin-top:3px;line-height:1.3}
+.step-btn{padding:9px;border-radius:10px;background:var(--paper-2);border:1px solid var(--line);text-align:left;transition:all .2s}
+.step-btn[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#eeeae0}
+.step-btn span{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--brass)}
+.step-btn[aria-pressed=true] span{color:var(--brass-hi)}
+.step-btn b{display:block;font-size:11.5px;color:var(--ink);margin-top:3px;line-height:1.3}
+.step-btn[aria-pressed=true] b{color:#f4f0e6}
+.step-detail{margin-top:10px;padding:9px 11px;border-radius:9px;background:var(--forest-tint);font-size:12px;color:var(--forest);line-height:1.48}
 
-/* ===== TỜ 02: BÚT LỤC 4 NĂM (ẢNH LẬT 2 MẶT 3D) ===== */
-.year-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
-.yr-btn{padding:9px 4px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,.46);
-  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-2);box-shadow:var(--rim);transition:all .2s}
-.yr-btn[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:var(--brass-hi);box-shadow:none}
+/* ===== TỜ 02: HÀNH TRÌNH 4 NĂM (CHẾ ĐỘ THẺ LẬT / LƯỚI 2x2 + HỒ SƠ MỞ RỘNG) ===== */
+.t2-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.view-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--paper-2);border:1px solid var(--line)}
+.view-seg button{padding:5px 10px;border-radius:7px;font-size:11px;font-weight:700;color:var(--ink-2)}
+.view-seg button[aria-pressed=true]{background:var(--forest);color:#eeeae0}
 
-.flip-stage{margin-top:14px;perspective:1200px}
-.ev-flip{display:grid;position:relative;transform-style:preserve-3d;transition:transform .72s var(--ease);cursor:pointer}
+.year-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.yr-btn{padding:9px 4px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-2);transition:all .2s}
+.yr-btn[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:var(--brass-hi)}
+
+.flip-stage{margin-top:12px;perspective:1200px}
+.ev-flip{display:grid;position:relative;transform-style:preserve-3d;transition:transform .72s var(--ease);cursor:pointer;touch-action:pan-y}
 .ev-flip.flipped{transform:rotateY(180deg)}
-.ev-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:14px;
-  background:rgba(236,232,223,.82);border:1px solid rgba(255,255,255,.52);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:var(--rim),0 14px 32px rgba(20,38,31,.1)}
+.ev-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px;
+  background:var(--paper);border:1px solid var(--line-strong);box-shadow:var(--shadow)}
 .ev-front{transform:rotateY(0deg)}
-.ev-back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;background:rgba(230,225,214,.92)}
+.ev-back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;background:var(--paper-hi)}
 
 .ev-bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;color:var(--mut);margin-bottom:10px}
 .ev-bar b{color:var(--forest)}
 .ev-pic{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#cbc5b8;position:relative}
-.ev-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-pic img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .ev-foot{display:flex;justify-content:space-between;align-items:center;margin-top:11px;gap:8px}
 .ev-foot strong{font-size:14px;color:var(--ink)}
 .ev-foot span{font-size:11px;color:var(--brass);font-weight:700;white-space:nowrap}
@@ -251,74 +271,112 @@ main{padding:66px 0 118px;min-height:100svh}
 .ev-back p{font-size:13.5px;color:var(--ink-2);line-height:1.65}
 .ev-margin{margin-top:16px;padding:12px;border-radius:10px;background:var(--forest-tint);border-left:2.5px solid var(--forest);font-size:12px;color:var(--forest);line-height:1.5}
 
-.meta-strip{margin-top:14px;padding:13px 15px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-.meta-strip>div+div{border-left:1px solid var(--line)}
-.meta-strip b{display:block;font-family:var(--mono);font-size:14px;color:var(--forest)}
-.meta-strip span{display:block;font-size:10.5px;color:var(--mut);margin-top:2px}
+/* Chế độ Lưới ảnh 2x2 */
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ev-thumb{padding:9px;border-radius:13px;background:var(--paper);border:1px solid var(--line);text-align:left;box-shadow:var(--shadow)}
+.ev-thumb .pic{aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#cbc5b8}
+.ev-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-thumb small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--brass);font-weight:700;margin-top:7px}
+.ev-thumb b{display:block;font-size:12px;color:var(--ink);line-height:1.3;margin-top:2px}
 
-/* ===== TỜ 03: TRI ÂN & THÔNG TIN ĐÓN TIẾP (TRƯỞNG THÀNH, CHỈN CHU) ===== */
-.letter-card{margin-top:14px;padding:18px}
-.letter-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+/* Hồ sơ điểm nhấn 4 năm (Accordion) */
+.acc-wrap{margin-top:18px;display:grid;gap:8px}
+.acc-item{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
+.acc-head{width:100%;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.acc-head div small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--brass);font-weight:700;letter-spacing:.1em}
+.acc-head div b{display:block;font-size:13.5px;color:var(--forest);margin-top:1px}
+.acc-ico{font-family:var(--mono);font-size:15px;color:var(--mut);transition:transform .25s ease}
+.acc-item.open .acc-ico{transform:rotate(45deg);color:var(--forest)}
+.acc-body{padding:0 15px 14px;font-size:13px;color:var(--ink-2);line-height:1.6;border-top:1px solid var(--line);padding-top:11px}
+
+/* ===== TỜ 03: TRI ÂN, SOI DẤU CHÌM VĂN BẰNG & HƯỚNG DẪN ĐÓN TIẾP ===== */
+.letter-card{margin-top:14px;padding:17px}
+.letter-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line)}
 .letter-top strong{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
-.letter-body{margin-top:14px;position:relative}
-.letter-closed{padding:18px 14px;border-radius:12px;background:rgba(23,57,45,.06);border:1px dashed var(--line-strong);text-align:center}
+.letter-body{margin-top:13px}
+.letter-closed{padding:18px 14px;border-radius:12px;background:var(--paper-2);border:1px dashed var(--line-strong);text-align:center}
 .letter-closed p{font-size:13px;color:var(--ink-2);margin-bottom:12px}
-.letter-open{animation:sheetIn .45s var(--ease)}
-.letter-open p{font-size:14px;color:var(--ink);line-height:1.72}
+.letter-open{animation:sheetIn .4s var(--ease)}
+.letter-open p{font-size:13.5px;color:var(--ink);line-height:1.7}
 .letter-open p+p{margin-top:10px}
-.letter-sign{margin-top:14px;padding-top:11px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
+.letter-sign{margin-top:13px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
 .letter-sign b{color:var(--forest)}
 .letter-sign span{font-family:var(--mono);font-size:10.5px;color:var(--mut)}
 
-/* Bảng màu trang phục (Dress Code Palette) */
-.dress-card{margin-top:14px;padding:16px}
-.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.sw-btn{padding:10px 6px;border-radius:12px;background:rgba(242,239,232,.6);border:1px solid var(--line);text-align:center;transition:all .2s}
-.sw-btn[aria-pressed=true]{border-color:var(--forest);background:rgba(242,239,232,.92);box-shadow:0 6px 16px rgba(20,38,31,.1)}
-.sw-dot{width:28px;height:28px;border-radius:50%;margin:0 auto 7px;border:2px solid rgba(255,255,255,.75);box-shadow:0 3px 8px rgba(0,0,0,.16)}
-.sw-btn span{display:block;font-size:11px;font-weight:700;color:var(--ink);line-height:1.25}
-.dress-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(23,57,45,.06);border-left:3px solid var(--sw,var(--forest));font-size:12px;color:var(--ink-2);line-height:1.5;transition:border-color .25s}
+/* Ghi âm lời mời (tự hiện nếu có CONFIG.voiceNote) */
+.voice-bar{margin-top:12px;padding:11px 13px;border-radius:11px;background:var(--forest);color:#eeeae0;display:flex;align-items:center;gap:12px}
+.v-play{width:36px;height:36px;border-radius:50%;background:var(--brass-hi);color:var(--forest);font-size:13px;font-weight:800;flex:none;display:grid;place-items:center}
+.v-meta{flex:1;min-width:0}
+.v-meta b{display:block;font-size:12.5px}
+.v-prog{height:4px;border-radius:999px;background:rgba(255,255,255,.2);margin-top:6px;overflow:hidden}
+.v-prog i{display:block;height:100%;width:0;background:var(--brass-hi);transition:width .1s linear}
 
-/* Chỉ dẫn đón tiếp thực tế (Venue Guide Tabs) */
+/* Thấu kính Soi Dấu Chìm Văn Bằng (Security Watermark Loupe — Thay thế Dress Code) */
+.loupe-card{margin-top:14px;padding:16px}
+.loupe-stage{position:relative;margin-top:12px;min-height:152px;border-radius:12px;overflow:hidden;
+  background:repeating-linear-gradient(-45deg,rgba(22,55,43,.045) 0 6px,transparent 6px 14px),var(--paper-2);
+  border:1px solid var(--line-strong);display:grid;place-items:center;padding:18px;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.loupe-layer{grid-area:1/1;text-align:center;max-width:34ch;pointer-events:none}
+.loupe-layer small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+.loupe-layer p{font-size:13.5px;line-height:1.6;font-weight:600}
+.loupe-dim{color:rgba(22,55,43,.14);filter:blur(2.2px)}
+.loupe-sharp{color:var(--forest);
+  -webkit-mask-image:radial-gradient(circle 68px at var(--lx,50%) var(--ly,50%),#000 0%,#000 68%,transparent 100%);
+  mask-image:radial-gradient(circle 68px at var(--lx,50%) var(--ly,50%),#000 0%,#000 68%,transparent 100%)}
+.loupe-sharp small{color:var(--brass)}
+.loupe-ring{position:absolute;left:var(--lx,50%);top:var(--ly,50%);width:136px;height:136px;border-radius:50%;transform:translate(-50%,-50%);
+  border:2px solid var(--brass);box-shadow:0 0 0 1px rgba(255,255,255,.55) inset,0 6px 18px rgba(22,55,43,.16);pointer-events:none;transition:opacity .3s}
+.loupe-stage.all-clear .loupe-sharp{-webkit-mask-image:none;mask-image:none}
+.loupe-stage.all-clear .loupe-ring{opacity:0}
+.loupe-ctrl{display:flex;align-items:center;gap:10px;margin-top:11px}
+.loupe-ctrl input[type=range]{flex:1;accent-color:var(--forest);cursor:pointer}
+.loupe-ctrl button{font-size:11.5px;font-weight:700;color:var(--brass);text-decoration:underline;white-space:nowrap}
+
+/* Chỉ dẫn đón tiếp 3 tab */
 .guide-card{margin-top:14px;padding:16px}
 .g-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.g-tabs button{padding:8px 6px;border-radius:9px;font-size:11.5px;font-weight:600;color:var(--ink-2);background:rgba(23,57,45,.05);border:1px solid transparent;transition:all .2s}
+.g-tabs button{padding:8px 6px;border-radius:9px;font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--paper-2);border:1px solid transparent;transition:all .2s}
 .g-tabs button[aria-selected=true]{background:var(--forest);color:#eeeae0}
 .g-panel{margin-top:12px;font-size:13px;color:var(--ink-2);line-height:1.6}
 .g-panel b{color:var(--forest)}
 
-/* ===== TỜ 04: XÁC NHẬN & SỔ LƯU BÚT (CHỈN CHU) ===== */
+/* ===== TỜ 04: XÁC NHẬN, BÚT MÁY & CHÚC MỪNG ===== */
 .app-card{margin-top:14px;padding:17px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg button{min-height:42px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(242,239,232,.6);font-size:13px;font-weight:600;color:var(--ink-2);transition:all .2s}
+.seg button{min-height:42px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper-hi);font-size:13px;font-weight:600;color:var(--ink-2);transition:all .2s}
 .seg button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#eeeae0;font-weight:700}
 
 .opt-row{display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
-.stepper{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:10px;background:rgba(242,239,232,.7)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:10px;background:var(--paper-hi)}
 .stepper button{width:36px;height:36px;font-size:18px;font-weight:700;color:var(--forest)}
 .stepper b{min-width:26px;text-align:center;font-family:var(--mono);font-size:14.5px}
-.slot-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.slot-btn{padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--line-strong);background:rgba(242,239,232,.55);color:var(--ink-2)}
-.slot-btn[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#eeeae0}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.c-btn{padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--line-strong);background:var(--paper-hi);color:var(--ink-2)}
+.c-btn[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#eeeae0}
 
 .sig-wrap{margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
 .sig-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;gap:8px}
 .sig-head strong{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
 .ink-pick{display:flex;gap:6px;align-items:center}
-.ink-dot{width:19px;height:19px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px #e6e2d8}
+.ink-dot{width:19px;height:19px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--paper-hi)}
 .ink-dot[aria-pressed=true]{border-color:var(--ink);transform:scale(1.12)}
-.sig-box{position:relative;height:132px;border-radius:11px;border:1px solid var(--line-strong);
-  background:repeating-linear-gradient(transparent 0 26px,rgba(23,57,45,.06) 26px 27px),rgba(244,241,234,.82);overflow:hidden}
+.sig-box{position:relative;height:130px;border-radius:11px;border:1px solid var(--line-strong);
+  background:repeating-linear-gradient(transparent 0 26px,rgba(22,55,43,.06) 26px 27px),var(--paper-hi);overflow:hidden}
 .sig-wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#85928c}
 .sig-cv{position:relative;z-index:2;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 
-.note-in{width:100%;margin-top:11px;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(244,241,234,.75);
+.note-in{width:100%;margin-top:11px;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper-hi);
   min-height:72px;resize:none;font-size:13.5px;line-height:1.5;outline:0;color:var(--ink)}
-.note-in:focus{border-color:var(--forest);background:rgba(246,243,237,.95)}
+.note-in:focus{border-color:var(--forest)}
 .note-cnt{text-align:right;font-family:var(--mono);font-size:10.5px;color:var(--mut);margin-top:4px}
 
-.done-box{margin-top:13px;padding:13px;border-radius:11px;background:rgba(23,57,45,.09);border:1px solid rgba(23,57,45,.24);font-size:12.5px;color:var(--forest)}
+.done-box{margin-top:13px;padding:13px;border-radius:11px;background:var(--forest-tint);border:1px solid rgba(22,55,43,.24);font-size:12.5px;color:var(--forest)}
 .done-box b{display:block;font-size:13px;margin-bottom:2px}
+
+/* Thanh Gửi lời chúc mừng tinh tế */
+.cheers-bar{margin-top:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cheers-bar b{display:block;font-size:14px;color:var(--forest)}
+.cheers-bar small{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
 
 .ledger{margin-top:14px;padding:15px;display:grid;gap:13px}
 .ld-row{padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -327,73 +385,64 @@ main{padding:66px 0 118px;min-height:100svh}
 .ld-top b{font-size:13.5px;color:var(--forest)}
 .ld-top span{font-family:var(--mono);font-size:9.5px;color:var(--forest);background:var(--forest-tint);padding:2px 8px;border-radius:999px;font-weight:700}
 .ld-msg{font-size:13px;color:var(--ink-2);margin-top:4px;word-break:break-word}
-.ld-sig{display:block;max-width:180px;max-height:58px;margin-top:6px;padding:3px 6px;border-radius:7px;background:rgba(244,241,234,.7);border:1px solid var(--line);object-fit:contain}
+.ld-sig{display:block;max-width:180px;max-height:58px;margin-top:6px;padding:3px 6px;border-radius:7px;background:var(--paper-hi);border:1px solid var(--line);object-fit:contain}
 .ld-empty{text-align:center;font-size:12px;color:var(--mut);padding:6px 0}
 
 /* =====================================================================
-   THANH ĐIỀU HƯỚNG IPHONE LIQUID GLASS + THANH TRƯỢT CHỨC NĂNG
+   THANH TRƯỢT CHỨC NĂNG LIQUID GLASS (VỊ TRÍ DUY NHẤT DÙNG LIQUID GLASS)
    ===================================================================== */
 .dock-wrap{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:200;
   width:min(calc(100% - 22px),460px);pointer-events:none}
 .dock{pointer-events:auto;position:relative;padding:5px;border-radius:999px;
-  /* Kính lỏng iOS: trong suốt khúc xạ nền bg.jpg + viền phản quang 3 chiều */
   background:
-    radial-gradient(120% 140% at 12% -20%,rgba(255,255,255,.55),transparent 52%),
-    linear-gradient(180deg,rgba(242,238,230,.52) 0%,rgba(218,212,201,.36) 100%);
-  border:1px solid rgba(255,255,255,.58);
+    radial-gradient(120% 140% at 12% -20%,rgba(255,255,255,.58),transparent 52%),
+    linear-gradient(180deg,rgba(242,238,230,.5) 0%,rgba(214,208,196,.34) 100%);
+  border:1px solid rgba(255,255,255,.62);
   -webkit-backdrop-filter:blur(24px) saturate(1.85);backdrop-filter:blur(24px) saturate(1.85);
   box-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,.8),
-    inset 0 -1px 1px rgba(23,57,45,.15),
-    0 14px 36px rgba(15,30,24,.22),
+    inset 0 1.5px 1px rgba(255,255,255,.82),
+    inset 0 -1px 1px rgba(22,55,43,.16),
+    0 14px 36px rgba(15,30,24,.24),
     0 2px 6px rgba(15,30,24,.08);
   display:grid;grid-template-columns:repeat(4,1fr);touch-action:none;user-select:none;-webkit-user-select:none}
 .calm .dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(226,221,211,.94)}
 
-/* Viên thấu kính trượt mượt theo cú chạm & cử chỉ vuốt ngang */
 .dock-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 4);border-radius:999px;pointer-events:none;z-index:1;
-  background:
-    radial-gradient(110% 110% at 30% 12%,rgba(255,255,255,.85),rgba(242,238,230,.55) 55%,rgba(228,223,212,.45) 100%);
-  border:1px solid rgba(255,255,255,.85);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.95),
-    inset 0 -1px 2px rgba(23,57,45,.12),
-    0 4px 14px rgba(18,38,30,.15);
+  background:radial-gradient(110% 110% at 30% 12%,rgba(255,255,255,.88),rgba(242,238,230,.56) 55%,rgba(226,220,208,.45) 100%);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.96),inset 0 -1px 2px rgba(22,55,43,.12),0 4px 14px rgba(18,38,30,.15);
   transform:translate3d(var(--px,0px),0,0) scale(1);
-  transition:transform .46s cubic-bezier(.32,1.25,.6,1),box-shadow .25s ease,background .25s ease}
+  transition:transform .46s cubic-bezier(.32,1.25,.6,1),box-shadow .22s ease,background .22s ease}
 .dock.dragging .dock-pill{
   transition:box-shadow .18s ease,background .18s ease;
   transform:translate3d(var(--px,0px),0,0) scale(1.06,1.08);
-  background:
-    radial-gradient(120% 120% at 35% 15%,rgba(255,255,255,.92),rgba(246,243,237,.62) 60%,rgba(232,226,214,.42) 100%);
-  box-shadow:
-    inset 0 1.5px 2px rgba(255,255,255,1),
-    0 8px 22px rgba(18,38,30,.22)}
+  background:radial-gradient(120% 120% at 35% 15%,rgba(255,255,255,.94),rgba(246,243,237,.64) 60%,rgba(232,226,214,.42) 100%);
+  box-shadow:inset 0 1.5px 2px rgba(255,255,255,1),0 8px 22px rgba(18,38,30,.22)}
 
-.dock button{position:relative;z-index:2;padding:8px 4px;border-radius:999px;text-align:center;color:rgba(23,45,36,.72);transition:color .22s ease,transform .2s ease}
+.dock button{position:relative;z-index:2;padding:8px 4px;border-radius:999px;text-align:center;color:rgba(22,45,36,.72);transition:color .22s ease,transform .2s ease}
 .dock button small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;opacity:.75}
 .dock button b{display:block;font-size:11.5px;font-weight:700;margin-top:1px}
 .dock button[aria-selected=true]{color:var(--forest)}
 .dock button[aria-selected=true] small{color:var(--brass);opacity:1}
 .dock.dragging button[aria-selected=true]{transform:scale(1.03)}
 
-/* ===== MODAL, TOAST, ADMIN ===== */
-.modal{position:fixed;inset:0;z-index:340;background:rgba(16,32,26,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+/* ===== MODAL, TOAST, ADMIN (NỀN PHẲNG NHẸ GPU) ===== */
+.modal{position:fixed;inset:0;z-index:340;background:rgba(16,32,26,.92);
   display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .modal.open{display:flex}
-.modal img{max-width:100%;max-height:74vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);object-fit:contain;background:#e5e0d5}
+.modal img{max-width:100%;max-height:74vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);object-fit:contain;background:var(--paper)}
 .modal p{color:#eeeae0;font-size:13px;font-weight:600}
 
-#toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,14px);background:rgba(23,57,45,.92);color:#f2eee4;padding:9px 17px;border-radius:999px;
+#toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,14px);background:var(--forest);color:#f2eee4;padding:9px 17px;border-radius:999px;
   font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:380;max-width:90vw;text-align:center;
-  border:1px solid rgba(217,187,124,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  border:1px solid rgba(216,185,120,.35);box-shadow:0 10px 24px rgba(12,32,24,.3)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 .admin{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:320;width:calc(100% - 28px);max-width:440px;
-  background:rgba(238,234,225,.96);color:var(--ink);padding:15px;border-radius:16px;border:1.5px solid var(--forest);box-shadow:0 20px 50px rgba(12,35,27,.28)}
+  background:var(--paper-hi);color:var(--ink);padding:15px;border-radius:16px;border:1.5px solid var(--forest);box-shadow:0 20px 50px rgba(12,35,27,.28)}
 .a-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;color:var(--forest)}
 .a-row{display:flex;gap:8px;margin-top:8px}
-.admin input,.admin textarea{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line-strong);border-radius:9px;background:#e9e4d9;font-size:14px;color:var(--ink);outline:0}
+.admin input,.admin textarea{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line-strong);border-radius:9px;background:var(--paper);font-size:14px;color:var(--ink);outline:0}
 .admin textarea{display:none;width:100%;height:90px;margin-top:8px;resize:vertical}
 .admin.bulk textarea{display:block}
 
@@ -408,8 +457,9 @@ main{padding:66px 0 118px;min-height:100svh}
 <!-- Ảnh nền toàn trang từ bg.jpg -->
 <div class="page-bg" aria-hidden="true"><canvas id="bgCanvas" width="320" height="560"></canvas></div>
 <audio id="bgm" loop preload="none"></audio>
+<audio id="voiceAudio" preload="none"></audio>
 
-<!-- ============ 0. BÌA SỔ PHÁP ĐIỂN TRANG TRỌNG ============ -->
+<!-- ============ 0. BÌA SỔ PHÁP ĐIỂN ============ -->
 <div id="gate" class="gate" role="dialog" aria-label="Mở thư mời lễ tốt nghiệp">
   <div class="codex-book">
     <div class="bk-top">
@@ -433,7 +483,7 @@ main{padding:66px 0 118px;min-height:100svh}
   </div>
 </div>
 
-<!-- Thanh Header kính lỏng -->
+<!-- Thanh Header phẳng gọn -->
 <header id="topbar" class="topbar" hidden>
   <div class="tb-left">
     <div class="logo-box logo-sm"><img class="school-logo" alt="Logo trường"></div>
@@ -446,7 +496,7 @@ main{padding:66px 0 118px;min-height:100svh}
 </header>
 
 <main>
-  <!-- ============ TỜ 01: THƯ MỜI & LỊCH LỄ ============ -->
+  <!-- ============ TỜ 01: THƯ MỜI 2 MẶT (QR CHỈ ĐƯỜNG THẬT) & LỊCH LỄ ============ -->
   <section id="tab1" class="sheet active">
     <div class="container">
       <div class="hero-head">
@@ -460,41 +510,75 @@ main{padding:66px 0 118px;min-height:100svh}
       <h1 id="heroTitle" class="hero-title"><span id="heroTitleIn">Thư Mời Lễ Tốt Nghiệp</span></h1>
       <p class="hero-intro" data-k="intro"></p>
 
-      <!-- Thẻ mời bất đối xứng (mặc định bật cảm biến nghiêng) -->
-      <article id="invCard" class="tile inv-card">
-        <div class="inv-top">
-          <div class="inv-top-l">
-            <div class="logo-box logo-sm"><img class="school-logo" alt="Logo trường"></div>
-            <strong>TRÍCH LỤC THƯ MỜI</strong>
-          </div>
-          <span id="cardCode">PL-2027</span>
-        </div>
+      <!-- Thẻ mời 2 mặt lật 3D (mặc định bật cảm biến nghiêng) -->
+      <div class="inv-stage">
+        <div id="invTilt" class="inv-tilt">
+          <div id="invFlip" class="inv-flip">
+            <!-- Mặt trước -->
+            <article id="invFront" class="inv-face inv-front">
+              <div class="inv-top">
+                <div class="inv-top-l">
+                  <div class="logo-box logo-sm"><img class="school-logo" alt="Logo trường"></div>
+                  <strong>TRÍCH LỤC THƯ MỜI</strong>
+                </div>
+                <span id="cardCode">PL-2027</span>
+              </div>
 
-        <div class="asym-split">
-          <div class="portrait-col">
-            <div class="p-frame">
-              <span class="fb" id="monoFb">TN</span>
-              <img id="pPhoto" alt="Ảnh chân dung tân cử nhân" decoding="async">
-            </div>
-            <div class="p-vert">CỬ NHÂN · <span data-k="year"></span></div>
-          </div>
+              <div class="asym-split">
+                <div class="portrait-col">
+                  <div class="p-frame">
+                    <span class="fb" id="monoFb">TN</span>
+                    <img id="pPhoto" alt="Ảnh chân dung tân cử nhân" decoding="async">
+                  </div>
+                  <div class="p-vert">CỬ NHÂN · <span data-k="year"></span></div>
+                </div>
 
-          <div class="info-col">
-            <div>
-              <div class="i-lbl">Trân trọng kính mời</div>
-              <div class="i-guest" id="pGuest"></div>
-              <span class="i-tier" id="pClass"></span>
-            </div>
-            <div class="i-div"></div>
-            <div>
-              <div class="i-act">Đến tham dự Lễ Tốt Nghiệp của Tân cử nhân</div>
-              <div class="i-grad" data-k="graduate"></div>
-              <div class="i-major">Ngành <span data-k="major"></span></div>
-            </div>
+                <div class="info-col">
+                  <div>
+                    <div class="i-lbl">Trân trọng kính mời</div>
+                    <div class="i-guest" id="pGuest"></div>
+                    <span class="i-tier" id="pClass"></span>
+                  </div>
+                  <div class="i-div"></div>
+                  <div>
+                    <div class="i-act">Đến tham dự Lễ Tốt Nghiệp của Tân cử nhân</div>
+                    <div class="i-grad" data-k="graduate"></div>
+                    <div class="i-major">Ngành <span data-k="major"></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inv-foot">
+                <span data-k="venue"></span>
+                <b>Chạm lật xem mã QR ↻</b>
+              </div>
+              <div id="miniSeal" class="mini-seal" aria-hidden="true">ĐÃ XÁC NHẬN</div>
+            </article>
+
+            <!-- Mặt sau: Mã QR Google Maps thật -->
+            <article id="invBack" class="inv-face inv-back">
+              <div class="inv-top">
+                <strong>MÃ QR CHỈ ĐƯỜNG</strong>
+                <span id="cardCodeBack">PL-2027</span>
+              </div>
+
+              <div class="qr-layout">
+                <div class="qr-frame"><canvas id="qrCanvas" width="160" height="160" aria-label="Mã QR bản đồ địa điểm làm lễ"></canvas></div>
+                <div class="qr-info">
+                  <b data-k="venue"></b>
+                  <p data-k="address"></p>
+                  <small>Quét bằng camera để mở trực tiếp Google Maps chỉ đường tới sảnh lễ.</small>
+                </div>
+              </div>
+
+              <div class="inv-foot">
+                <span id="backDateTime"></span>
+                <b>Lật lại mặt trước ↻</b>
+              </div>
+            </article>
           </div>
         </div>
-        <div id="miniSeal" class="mini-seal" aria-hidden="true">ĐÃ XÁC NHẬN</div>
-      </article>
+      </div>
 
       <!-- Lưới Bento Ngày - Giờ - Địa điểm -->
       <div class="bento-sched">
@@ -524,7 +608,7 @@ main{padding:66px 0 118px;min-height:100svh}
         <div class="tile b-cd" aria-live="off">
           <div>
             <span class="b-k">Đếm ngược</span>
-            <span class="hint">Đến giờ khai mạc lễ</span>
+            <span class="hint">Đến giờ khai mạc buổi lễ</span>
           </div>
           <div class="cd-nums">
             <div><b id="cdD">000</b><span>Ngày</span></div>
@@ -535,80 +619,96 @@ main{padding:66px 0 118px;min-height:100svh}
         </div>
       </div>
 
+      <!-- Lịch trình 3 bước tương tác -->
       <div class="tile steps-strip">
-        <span class="b-k">Lịch trình sáng làm lễ</span>
-        <div id="stepsGrid" class="steps-grid"></div>
+        <span class="b-k">Lịch trình sáng làm lễ · chạm từng khung giờ xem chi tiết</span>
+        <div id="stepsGrid" class="steps-grid" role="group" aria-label="Lịch trình buổi lễ"></div>
+        <div id="stepDetail" class="step-detail"></div>
       </div>
 
       <div class="btn-row">
         <button id="saveCardBtn" class="btn primary" type="button">Lưu thẻ mời</button>
         <button id="storyBtn" class="btn brass" type="button">Poster Story 9:16</button>
-        <button class="btn" type="button" data-go="3">Xác nhận dự lễ →</button>
+        <button id="flipInvBtn" class="btn" type="button">Xem mã QR</button>
       </div>
     </div>
   </section>
 
-  <!-- ============ TỜ 02: HÀNH TRÌNH & BÚT LỤC 4 NĂM ============ -->
+  <!-- ============ TỜ 02: HÀNH TRÌNH 4 NĂM & HỒ SƠ ĐIỂM NHẤN ============ -->
   <section id="tab2" class="sheet">
     <div class="container">
       <span class="kicker">02 · Hồ sơ 2023–2027</span>
       <h2 class="h2">Hành trình bốn năm</h2>
-      <p class="hint">Chọn năm học để xem ảnh kỷ niệm, chạm vào khung ảnh để lật mặt sau đọc ghi chép từng chặng.</p>
+      <p class="hint">Vuốt ngang đổi năm hoặc chạm vào khung ảnh để lật mặt sau đọc ghi chép từng chặng.</p>
 
-      <div id="yearPills" class="year-pills" role="tablist" aria-label="Chọn năm học"></div>
-
-      <div class="flip-stage">
-        <div id="evFlip" class="ev-flip" role="button" tabindex="0" aria-label="Chạm để lật xem ghi chép mặt sau">
-          <div class="ev-face ev-front">
-            <div class="ev-bar">
-              <b id="evCode">BÚT LỤC 01 / 04</b>
-              <span id="evYrLbl">NĂM 2023</span>
-            </div>
-            <div class="ev-pic"><img id="evImg" alt="Ảnh kỷ niệm" decoding="async"></div>
-            <div class="ev-foot">
-              <strong id="evCap"></strong>
-              <span>Lật đọc ghi chép ↻</span>
-            </div>
-          </div>
-
-          <div class="ev-face ev-back">
-            <div>
-              <div class="ev-bar">
-                <b id="evBackCode">GHI CHÉP 01</b>
-                <span>MẶT SAU</span>
-              </div>
-              <div id="evStoryTag" class="ev-story-tag">NIÊN KHÓA · 2023</div>
-              <h3 id="evStoryTitle"></h3>
-              <p id="evStoryDesc"></p>
-              <div id="evMargin" class="ev-margin"></div>
-            </div>
-            <div class="ev-foot" style="padding-top:14px;border-top:1px solid var(--line)">
-              <strong style="font-size:12px;color:var(--mut)">Chạm để xem lại ảnh</strong>
-              <span>Mặt trước ↻</span>
-            </div>
-          </div>
+      <div class="t2-bar">
+        <span class="b-k" style="margin:0">Chế độ xem bút lục</span>
+        <div class="view-seg" role="group" aria-label="Chọn chế độ xem ảnh">
+          <button id="viewFlipBtn" type="button" aria-pressed="true">Thẻ lật</button>
+          <button id="viewGridBtn" type="button" aria-pressed="false">Lưới 2×2</button>
         </div>
       </div>
 
-      <div class="btn-row" style="justify-content:space-between">
-        <button id="flipEvBtn" class="btn primary" type="button">Lật mặt sau đọc ghi chép</button>
-        <button id="zoomEvBtn" class="btn" type="button">Phóng to ảnh</button>
+      <!-- Chế độ Thẻ lật 3D -->
+      <div id="evSingleWrap">
+        <div id="yearPills" class="year-pills" role="tablist" aria-label="Chọn năm học"></div>
+
+        <div class="flip-stage">
+          <div id="evFlip" class="ev-flip" role="button" tabindex="0" aria-label="Chạm để lật xem ghi chép mặt sau">
+            <div class="ev-face ev-front">
+              <div class="ev-bar">
+                <b id="evCode">BÚT LỤC 01 / 04</b>
+                <span id="evYrLbl">NĂM 2023</span>
+              </div>
+              <div class="ev-pic"><img id="evImg" alt="Ảnh kỷ niệm" decoding="async"></div>
+              <div class="ev-foot">
+                <strong id="evCap"></strong>
+                <span>Lật đọc ghi chép ↻</span>
+              </div>
+            </div>
+
+            <div class="ev-face ev-back">
+              <div>
+                <div class="ev-bar">
+                  <b id="evBackCode">GHI CHÉP 01</b>
+                  <span>MẶT SAU</span>
+                </div>
+                <div id="evStoryTag" class="ev-story-tag">NIÊN KHÓA · 2023</div>
+                <h3 id="evStoryTitle"></h3>
+                <p id="evStoryDesc"></p>
+                <div id="evMargin" class="ev-margin"></div>
+              </div>
+              <div class="ev-foot" style="padding-top:14px;border-top:1px solid var(--line)">
+                <strong style="font-size:12px;color:var(--mut)">Chạm để xem lại ảnh</strong>
+                <span>Mặt trước ↻</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="justify-content:space-between">
+          <button id="flipEvBtn" class="btn primary" type="button">Lật mặt sau đọc ghi chép</button>
+          <button id="zoomEvBtn" class="btn" type="button">Phóng to ảnh</button>
+        </div>
       </div>
 
-      <div class="tile meta-strip">
-        <div><b>2023–2027</b><span>Niên khóa</span></div>
-        <div><b data-k="major"></b><span>Chuyên ngành</span></div>
-        <div><b>TP.HCM</b><span>Nơi tổ chức</span></div>
+      <!-- Chế độ Lưới ảnh 2x2 -->
+      <div id="evGridWrap" class="ev-grid" hidden></div>
+
+      <!-- Hồ sơ điểm nhấn 4 năm (Accordion) -->
+      <div style="margin-top:22px">
+        <span class="kicker">Dấu ấn học thuật</span>
+        <div id="accWrap" class="acc-wrap"></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ TỜ 03: TRI ÂN & THÔNG TIN ĐÓN TIẾP ============ -->
+  <!-- ============ TỜ 03: TRI ÂN, SOI DẤU CHÌM VĂN BẰNG & HƯỚNG DẪN ĐÓN TIẾP ============ -->
   <section id="tab3" class="sheet">
     <div class="container">
       <span class="kicker">03 · Tri ân &amp; Đón tiếp</span>
       <h2 class="h2">Lời cảm ơn &amp; Hướng dẫn</h2>
-      <p class="hint">Một vài lời tri ân chân thành cùng thông tin trang phục và di chuyển giúp buổi gặp mặt thêm chu đáo.</p>
+      <p class="hint">Đôi dòng tri ân chân thành, thông điệp dưới dấu chìm văn bằng và hướng dẫn đón tiếp tại địa điểm.</p>
 
       <!-- Thư tri ân niêm phong -->
       <div class="tile letter-card">
@@ -629,15 +729,37 @@ main{padding:66px 0 118px;min-height:100svh}
               <span>TP.HCM, <span data-k="year"></span></span>
             </div>
           </div>
+
+          <!-- Ghi âm lời mời (chỉ hiện khi cấu hình CONFIG.voiceNote) -->
+          <div id="voiceBar" class="voice-bar" hidden>
+            <button id="vPlayBtn" class="v-play" type="button" aria-label="Nghe lời mời bằng giọng nói">▶</button>
+            <div class="v-meta">
+              <b>Nghe lời mời trực tiếp từ <span data-k="firstName"></span></b>
+              <div class="v-prog"><i id="vProg"></i></div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Gợi ý Trang phục (Dress Code Palette) -->
-      <div class="tile dress-card">
-        <span class="b-k">Gợi ý trang phục (Dress Code)</span>
-        <p class="hint" style="margin-top:3px">Chạm vào từng tông màu để xem gợi ý phối đồ chụp ảnh hài hòa.</p>
-        <div id="swatches" class="swatches" role="group" aria-label="Chọn tông màu trang phục"></div>
-        <div id="dressNote" class="dress-note"></div>
+      <!-- Thấu kính Soi Dấu Chìm Văn Bằng (Interactive Watermark Loupe) -->
+      <div class="tile loupe-card">
+        <span class="b-k">Dấu chìm lưu niệm</span>
+        <p class="hint" style="margin-top:2px">Di chuyển tay trên khung hoặc kéo thanh thấu kính để đọc lời nhắn riêng ẩn dưới lớp vân chìm.</p>
+        <div id="loupeStage" class="loupe-stage" aria-label="Khu vực soi dấu chìm văn bằng">
+          <div class="loupe-layer loupe-dim" aria-hidden="true">
+            <small>LỜI NHẮN RIÊNG DÀNH CHO KHÁCH MỜI</small>
+            <p data-k="watermarkMsg"></p>
+          </div>
+          <div class="loupe-layer loupe-sharp">
+            <small>LỜI NHẮN RIÊNG DÀNH CHO KHÁCH MỜI</small>
+            <p data-k="watermarkMsg"></p>
+          </div>
+          <div class="loupe-ring" aria-hidden="true"></div>
+        </div>
+        <div class="loupe-ctrl">
+          <input id="loupeRange" type="range" min="10" max="90" value="50" aria-label="Thanh trượt thấu kính soi chữ">
+          <button id="loupeAllBtn" type="button">Hiện rõ toàn bộ</button>
+        </div>
       </div>
 
       <!-- Chỉ dẫn đón tiếp thực tế -->
@@ -654,7 +776,7 @@ main{padding:66px 0 118px;min-height:100svh}
     <div class="container">
       <span class="kicker">04 · Xác nhận &amp; Lưu bút</span>
       <h2 class="h2">Xác nhận tham dự</h2>
-      <p class="hint">Vui lòng báo trước sự hiện diện để mình sắp xếp đón tiếp và lưu lại đôi dòng chúc mừng.</p>
+      <p class="hint">Vui lòng báo trước sự hiện diện để mình sắp xếp đón tiếp chu đáo và lưu giữ lời chúc kỷ niệm.</p>
 
       <form id="appForm" class="tile app-card">
         <div class="seg" role="group" aria-label="Xác nhận tham dự">
@@ -671,7 +793,12 @@ main{padding:66px 0 118px;min-height:100svh}
               <button id="rPlus" type="button" aria-label="Tăng">+</button>
             </div>
           </div>
-          <div id="slotPicks" class="slot-picks" role="group" aria-label="Khung giờ dự kiến có mặt"></div>
+          <div id="slotPicks" class="chip-row" role="group" aria-label="Khung giờ dự kiến có mặt"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <span class="b-k">Vai trò khách mời</span>
+          <div id="rolePicks" class="chip-row" role="group" aria-label="Chọn vai trò của bạn"></div>
         </div>
 
         <div class="sig-wrap">
@@ -697,11 +824,20 @@ main{padding:66px 0 118px;min-height:100svh}
           <b>✓ Đã ghi nhận phản hồi của bạn</b>
           <span id="doneMsg"></span>
           <div class="btn-row" style="margin-top:10px">
-            <button id="dlCard2" class="btn primary" type="button" style="min-height:36px;font-size:12px">Tải thẻ mời đã xác nhận</button>
+            <button id="dlCard2" class="btn primary" type="button" style="min-height:36px;font-size:12px">Tải thẻ mời (kèm QR)</button>
             <button id="dlStory2" class="btn brass" type="button" style="min-height:36px;font-size:12px">Poster Story 9:16</button>
           </div>
         </div>
       </form>
+
+      <!-- Thanh gửi lời chúc mừng -->
+      <div class="tile cheers-bar">
+        <div>
+          <b>Gửi lời chúc mừng Tân cử nhân</b>
+          <small>Đã nhận <span id="cheersCnt">0</span> lượt chúc mừng</small>
+        </div>
+        <button id="cheersBtn" class="btn brass" type="button" style="min-height:38px">Chúc mừng</button>
+      </div>
 
       <div style="margin-top:18px">
         <span class="kicker">Sổ lưu bút khách mời</span>
@@ -711,7 +847,7 @@ main{padding:66px 0 118px;min-height:100svh}
   </section>
 </main>
 
-<!-- ============ THANH ĐIỀU HƯỚNG LIQUID GLASS TRƯỢT CHỨC NĂNG (iOS STYLE) ============ -->
+<!-- ============ THANH TRƯỢT CHỨC NĂNG LIQUID GLASS (DUY NHẤT DÙNG LIQUID GLASS) ============ -->
 <div id="dockWrap" class="dock-wrap" hidden>
   <nav id="dock" class="dock" role="tablist" aria-label="Thanh trượt chuyển mục">
     <div id="dockPill" class="dock-pill" aria-hidden="true"></div>
@@ -761,10 +897,11 @@ const CONFIG = {
   school:    'Trường Đại học Văn Hiến',
   year:      2027,
 
-  /* --- Lời mời & Thư tri ân (văn phong chững chạc, chân thành) --- */
-  intro:     'Bốn năm đại học sắp khép lại bằng một buổi lễ trọn vẹn. Sự hiện diện của bạn là niềm vinh dự và kỷ niệm đáng quý nhất trong ngày tốt nghiệp của mình.',
-  thankYou:  'Xin gửi lời cảm ơn sâu sắc nhất đến gia đình vì luôn tin tưởng và là điểm tựa vững vàng trong suốt những năm tháng học tập. Cảm ơn quý thầy cô đã tận tâm truyền đạt kiến thức và bản lĩnh nghề nghiệp.',
-  thankYou2: 'Và cảm ơn những người bạn đã đồng hành qua từng học kỳ, từng mùa thi để tạo nên quãng thời gian thanh xuân thật trọn vẹn. Rất mong được đón tiếp tất cả mọi người trong ngày lễ trọng đại này.',
+  /* --- Nội dung lời mời, tri ân & lời nhắn dấu chìm --- */
+  intro:        'Bốn năm đại học sắp khép lại bằng một buổi lễ trọn vẹn. Sự hiện diện của bạn là niềm vinh dự và kỷ niệm đáng quý nhất trong ngày tốt nghiệp của mình.',
+  thankYou:     'Xin gửi lời cảm ơn sâu sắc nhất đến gia đình vì luôn tin tưởng và là điểm tựa vững vàng trong suốt những năm tháng học tập. Cảm ơn quý thầy cô đã tận tâm truyền đạt kiến thức và bản lĩnh nghề nghiệp.',
+  thankYou2:    'Và cảm ơn những người bạn đã đồng hành qua từng học kỳ, từng mùa thi để tạo nên quãng thời gian thanh xuân thật trọn vẹn. Rất mong được đón tiếp tất cả mọi người trong ngày lễ trọng đại này.',
+  watermarkMsg: 'Cảm ơn bạn đã dành thời gian đọc đến dòng chữ này. Hẹn gặp bạn tại sảnh chính Nhà Hát Hòa Bình để cùng lưu lại những bức ảnh đẹp nhất của ngày tốt nghiệp.',
 
   /* --- Thời gian & Địa điểm làm lễ --- */
   start:   '2027-11-21T09:30:00+07:00',
@@ -774,36 +911,29 @@ const CONFIG = {
   mapUrl:  'https://maps.app.goo.gl/aqQmzZK9TjaQgQw47',
   phone:   '0909123456',
 
-  /* --- Lịch trình 3 bước sáng làm lễ --- */
+  /* --- Lịch trình sáng làm lễ (chạm từng ô xem chi tiết) --- */
   rundown: [
-    { t: '09:30', title: 'Đón khách & Chụp ảnh sảnh' },
-    { t: '10:00', title: 'Khai mạc & Trao bằng' },
-    { t: '11:15', title: 'Lưu ảnh & Giao lưu tự do' }
-  ],
-
-  /* --- Gợi ý trang phục --- */
-  dressCode: [
-    { name: 'Xanh rêu',   hex: '#1c4234', note: 'Tông xanh rêu trầm tôn da và hài hòa trực tiếp với lễ phục cùng ánh sáng sảnh nhà hát.' },
-    { name: 'Be / Cát',   hex: '#cfc5b2', note: 'Sắc trung tính nhẹ nhàng, lên ảnh tập thể rất sáng, thanh lịch và không bị chói sáng.' },
-    { name: 'Nâu trầm',   hex: '#5c4636', note: 'Tông nâu gỗ ấm áp, lịch sự — phù hợp với trang phục vest, sơ mi hoặc váy dài.' },
-    { name: 'Đen / Ngà',  hex: '#252927', note: 'Lựa chọn tối giản, trang trọng và luôn nổi bật trong mọi khung hình kỷ niệm.' }
+    { t: '09:30', title: 'Đón khách & Chụp ảnh',   detail: '09:30 – 10:00: Đón tiếp gia đình, bạn bè và chụp ảnh tại sảnh chính Nhà Hát Hòa Bình trước khi ổn định chỗ ngồi.' },
+    { t: '10:00', title: 'Khai mạc & Trao bằng',   detail: '10:00 – 11:15: Nghi thức khai mạc và lễ trao bằng tốt nghiệp chính thức bên trong khán phòng.' },
+    { t: '11:15', title: 'Lưu ảnh & Giao lưu',     detail: 'Từ 11:15 trở đi: Chụp ảnh kỷ niệm tự do ngoài sảnh cùng người thân, thầy cô và hội bạn bè.' }
   ],
 
   /* --- Thông tin đón tiếp thực tế --- */
   guides: [
-    { tab: 'Gửi xe',     html: '<b>Bãi giữ xe Nhà Hát Hòa Bình:</b> Có khu vực gửi xe máy và ô tô ngay trong khuôn viên cổng số 240 Đường 3/2. Nên đến trước khoảng 15 phút để di chuyển thuận tiện.' },
-    { tab: 'Chụp ảnh',   html: '<b>Khung giờ ánh sáng đẹp nhất:</b> Từ <b>09:30 – 10:00</b> trước giờ làm lễ và sau <b>11:15</b> tại sảnh chính. Mình sẽ đứng đón khách ở khu vực sảnh trước khi vào hội trường.' },
-    { tab: 'Liên hệ',    html: '<b>Khi đã đến sảnh:</b> Bạn có thể gọi trực tiếp số <b>0909 123 456</b> (hoặc bấm nút Gọi điện ở Tờ 01) để mình ra đón ngay nhé.' }
+    { tab: 'Gửi xe',   html: '<b>Bãi giữ xe Nhà Hát Hòa Bình:</b> Có khu vực gửi xe máy và ô tô ngay trong khuôn viên cổng số 240 Đường 3/2. Nên đến trước khoảng 15 phút để di chuyển thuận tiện.' },
+    { tab: 'Chụp ảnh', html: '<b>Khung giờ thuận tiện nhất:</b> Từ <b>09:30 – 10:00</b> trước giờ làm lễ và sau <b>11:15</b> tại sảnh chính. Mình sẽ đứng đón khách ở sảnh trước khi vào hội trường.' },
+    { tab: 'Liên hệ',  html: '<b>Khi đã đến sảnh:</b> Bạn có thể gọi trực tiếp số <b>0909 123 456</b> (hoặc bấm nút Gọi điện ở Tờ 01) để mình ra đón ngay.' }
   ],
 
   /* --- Khách mời mặc định --- */
   defaultGuest: 'Bạn thân mến',
   guestClass:   'Khách mời',
 
-  /* --- Hình ảnh (đặt cùng thư mục file HTML) --- */
-  logo:    'logo.png',
-  bgImage: 'bg.jpg',
-  photo:   'portrait.jpg',
+  /* --- Hình ảnh & Âm thanh (đặt cùng thư mục file HTML) --- */
+  logo:      'logo.png',
+  bgImage:   'bg.jpg',
+  photo:     'portrait.jpg',
+  voiceNote: '', // Điền 'voice.mp3' nếu muốn bật thanh phát ghi âm lời mời thật ở Tờ 03
 
   /* --- 4 Bút lục hành trình 2023–2027 --- */
   evidences: [
@@ -833,6 +963,13 @@ const CONFIG = {
     }
   ],
 
+  /* --- Hồ sơ điểm nhấn 4 năm (Accordion ở Tờ 02) --- */
+  highlights: [
+    { tag: 'CHUYÊN NGÀNH', title: 'Luật Kinh Tế — Tư duy hệ thống & Thực tiễn', body: 'Bốn năm nghiên cứu pháp luật doanh nghiệp, thương mại, cạnh tranh và đầu tư giúp hình thành tư duy lập luận chặt chẽ và thái độ cẩn trọng trong từng hồ sơ.' },
+    { tag: 'THỰC TIỄN',    title: 'Trải nghiệm hồ sơ & Môi trường hành nghề',   body: 'Các đợt thực tập thực tế và đề tài nghiên cứu học thuật là cầu nối quan trọng giữa lý thuyết trên giảng đường với yêu cầu chuyên nghiệp ngoài thực tiễn.' },
+    { tag: 'CỘT MỐC 2027', title: 'Khởi đầu hành trình mới',                     body: 'Buổi lễ tốt nghiệp tại Nhà Hát Hòa Bình là dấu mốc ghi nhận nỗ lực của chặng đường sinh viên và mở ra chương mới trên con đường nghề nghiệp.' }
+  ],
+
   /* --- Nhạc nền (âm lượng nhẹ dịu) --- */
   music: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3',
   musicVolume: 0.2,
@@ -846,11 +983,129 @@ const CONFIG = {
 const EFFECTS = { sfx: true, gyroscope: true, vibrate: true };
 
 /* =====================================================================
+   BỘ SINH MÃ QR THẬT THUẦN JS (ISO/IEC 18004 · VERSION 1–5 · LEVEL L)
+   Quét trực tiếp bằng camera iPhone/Android mở bản đồ Google Maps
+   ===================================================================== */
+function makeQRMatrix(text) {
+  const bytes = Array.from(new TextEncoder().encode(text));
+  const SPECS = [
+    null,
+    [21, 19, 7, 0],
+    [25, 34, 10, 18],
+    [29, 55, 15, 22],
+    [33, 80, 20, 26],
+    [37, 108, 26, 30]
+  ];
+  let ver = 0;
+  for (let v = 1; v <= 5; v++) { if (bytes.length + 2 <= SPECS[v][1]) { ver = v; break; } }
+  if (!ver) return null;
+  const [size, dataLen, ecLen, alignPos] = SPECS[ver];
+
+  /* Bit stream (Byte mode 0100) */
+  const bits = [];
+  const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+  push(4, 4); push(bytes.length, 8);
+  bytes.forEach(b => push(b, 8));
+  for (let i = 0; i < 4 && bits.length < dataLen * 8; i++) bits.push(0);
+  while (bits.length % 8) bits.push(0);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+    data.push(b);
+  }
+  const pads = [0xEC, 0x11];
+  for (let i = 0; data.length < dataLen; i++) data.push(pads[i & 1]);
+
+  /* GF(256) & Reed-Solomon ECC */
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+
+  let gen = [1];
+  for (let i = 0; i < ecLen; i++) {
+    const nxt = new Array(gen.length + 1).fill(0);
+    for (let j = 0; j < gen.length; j++) { nxt[j] ^= gen[j]; nxt[j + 1] ^= mul(gen[j], EXP[i]); }
+    gen = nxt;
+  }
+  const rem = new Uint8Array(ecLen);
+  for (const b of data) {
+    const f = b ^ rem[0];
+    for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+    rem[ecLen - 1] = 0;
+    if (f) for (let j = 0; j < ecLen; j++) rem[j] ^= mul(gen[j + 1], f);
+  }
+  const codewords = data.concat(Array.from(rem));
+
+  /* Ma trận QR */
+  const mat = Array.from({ length: size }, () => new Uint8Array(size));
+  const fn = Array.from({ length: size }, () => new Uint8Array(size));
+  const setF = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v ? 1 : 0; fn[r][c] = 1; } };
+
+  const finder = (r0, c0) => {
+    for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+      const dark = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+      setF(r0 + r, c0 + c, dark);
+    }
+  };
+  finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+  if (alignPos) {
+    for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) {
+      setF(alignPos + r, alignPos + c, Math.max(Math.abs(r), Math.abs(c)) !== 1);
+    }
+  }
+  for (let i = 8; i < size - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+
+  /* Format Info: Level L (01), Mask 0 (000) => 0x77C4 */
+  const FMT = 0x77C4;
+  const fBit = k => (FMT >> k) & 1;
+  const tlH = [0, 1, 2, 3, 4, 5, 7, 8], tlV = [7, 5, 4, 3, 2, 1, 0];
+  tlH.forEach((c, i) => setF(8, c, fBit(14 - i)));
+  tlV.forEach((r, i) => setF(r, 8, fBit(6 - i)));
+  for (let i = 0; i < 7; i++) setF(size - 1 - i, 8, fBit(14 - i));
+  setF(size - 8, 8, 1);
+  for (let i = 0; i < 8; i++) setF(8, size - 8 + i, fBit(7 - i));
+
+  /* Đặt dữ liệu theo đường zigzag + áp Mask 0 */
+  let up = true, bi = 0, totalBits = codewords.length * 8;
+  for (let c = size - 1; c > 0; c -= 2) {
+    if (c === 6) c--;
+    for (let i = 0; i < size; i++) {
+      const r = up ? size - 1 - i : i;
+      for (let dc = 0; dc < 2; dc++) {
+        const col = c - dc;
+        if (!fn[r][col]) {
+          const bit = bi < totalBits ? ((codewords[bi >> 3] >> (7 - (bi & 7))) & 1) : 0;
+          bi++;
+          mat[r][col] = bit ^ (((r + col) % 2 === 0) ? 1 : 0);
+        }
+      }
+    }
+    up = !up;
+  }
+  return mat;
+}
+
+function drawQRToCanvas(cv, text, fg, bg) {
+  const mat = makeQRMatrix(text);
+  if (!mat) return false;
+  const n = mat.length, pad = 2, ctx = cv.getContext('2d'), s = cv.width;
+  const cell = s / (n + pad * 2);
+  ctx.fillStyle = bg || '#efeae0'; ctx.fillRect(0, 0, s, s);
+  ctx.fillStyle = fg || '#16372b';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (mat[r][c]) ctx.fillRect(Math.floor((c + pad) * cell), Math.floor((r + pad) * cell), Math.ceil(cell), Math.ceil(cell));
+  }
+  return true;
+}
+
+/* =====================================================================
    HỆ THỐNG CHẠY THIỆP
    ===================================================================== */
 const $ = id => document.getElementById(id);
 const $$ = s => [...document.querySelectorAll(s)];
-const NS = 'CODEX_V5R_';
+const NS = 'CODEX_V5F_';
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(NS + k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch {} }
@@ -891,6 +1146,7 @@ $('pPhoto').src = CONFIG.photo;
 $('monoFb').textContent = CONFIG.graduate.trim().split(/\s+/).slice(-2).map(w => w[0]).join('').toUpperCase();
 $('mapBtn').href = CONFIG.mapUrl;
 $('telBtn').href = 'tel:' + CONFIG.phone;
+drawQRToCanvas($('qrCanvas'), CONFIG.mapUrl, '#16372b', '#efeae0');
 
 const logoImgCache = new Image();
 let logoLoaded = false;
@@ -921,13 +1177,22 @@ $('gDateShort').textContent = dmyStr;
 $('sDate').textContent = dmyStr;
 $('sWeek').textContent = P.weekday;
 $('sTime').textContent = timeStr;
+$('backDateTime').textContent = `${timeStr} · ${dmyStr}`;
 
-CONFIG.rundown.forEach(item => {
-  const d = document.createElement('div'); d.className = 'step-col';
-  d.innerHTML = '<span></span><b></b>';
-  d.children[0].textContent = item.t; d.children[1].textContent = item.title;
-  $('stepsGrid').appendChild(d);
+/* Lịch trình 3 bước tương tác */
+function selectStep(idx, withSfx) {
+  [...$('stepsGrid').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+  $('stepDetail').textContent = CONFIG.rundown[idx].detail;
+  if (withSfx) { initAc(); sfx.tick(); buzz(5); }
+}
+CONFIG.rundown.forEach((item, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'step-btn';
+  b.innerHTML = '<span></span><b></b>';
+  b.children[0].textContent = item.t; b.children[1].textContent = item.title;
+  b.onclick = () => selectStep(i, true);
+  $('stepsGrid').appendChild(b);
 });
+selectStep(0, false);
 
 /* ---------- Khách mời (?khach=...&hang=...) ---------- */
 const clean = (v, n) => (v || '').trim().slice(0, n);
@@ -940,7 +1205,9 @@ function renderGuest(name, tier) {
   $('pGuest').textContent = g;
   $('pClass').textContent = c;
   const h = [...g].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 10000, 23);
-  $('cardCode').textContent = `PL-${CONFIG.year}-${String(h).padStart(4, '0')}`;
+  const code = `PL-${CONFIG.year}-${String(h).padStart(4, '0')}`;
+  $('cardCode').textContent = code;
+  $('cardCodeBack').textContent = code;
 }
 renderGuest(guestName, guestClass);
 
@@ -967,9 +1234,12 @@ $('aClose').onclick = () => { $('admin').hidden = true; renderGuest(guestName, g
 /* ---------- Google Sheet ---------- */
 function send(data) {
   if (!CONFIG.wishEndpoint) return;
-  const body = JSON.stringify({ token: CONFIG.token, guest: guestName || '(không tên)', proj: 'CODEX_V5R', ...data });
+  const body = JSON.stringify({ token: CONFIG.token, guest: guestName || '(không tên)', proj: 'CODEX_V5F', ...data });
   try { fetch(CONFIG.wishEndpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {}); } catch {}
 }
+let pendCheers = 0, pendT;
+function flushCheers() { clearTimeout(pendT); if (!pendCheers) return; send({ kind: 'react', hearts: pendCheers }); pendCheers = 0; }
+addEventListener('pagehide', flushCheers);
 
 /* ---------- Âm thanh tinh tế & Nhạc nền nhẹ ---------- */
 let ac = null, musicOn = store.get('music', true);
@@ -1003,19 +1273,22 @@ musicBtn.onclick = () => {
   store.set('music', musicOn);
 };
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && !audio.paused) { audio.pause(); paintMusic(); }
+  if (document.hidden) { flushCheers(); if (!audio.paused) { audio.pause(); paintMusic(); } }
 });
 
-/* ---------- CẢM BIẾN NGHIÊNG MẶC ĐỊNH BẬT ---------- */
-const invCard = $('invCard');
+/* ---------- CẢM BIẾN NGHIÊNG MẶC ĐỊNH BẬT + LẬT THẺ THƯ MỜI 2 MẶT ---------- */
+const invTilt = $('invTilt'), invFlip = $('invFlip'), invFront = $('invFront'), invBack = $('invBack'), flipInvBtn = $('flipInvBtn');
 let gyroBound = false, hasGyro = false;
 function setTilt(nx, ny) {
-  invCard.style.setProperty('--mx', (50 + nx * 40).toFixed(1) + '%');
-  invCard.style.setProperty('--my', (50 + ny * 40).toFixed(1) + '%');
-  invCard.style.setProperty('--fx', (50 - nx * 40).toFixed(1) + '%');
-  invCard.style.setProperty('--fy', (50 - ny * 40).toFixed(1) + '%');
-  invCard.style.setProperty('--ry', (nx * 5.5).toFixed(1) + 'deg');
-  invCard.style.setProperty('--rx', (-ny * 4.5).toFixed(1) + 'deg');
+  invFront.style.setProperty('--mx', (50 + nx * 40).toFixed(1) + '%');
+  invFront.style.setProperty('--my', (50 + ny * 40).toFixed(1) + '%');
+  if (!invFlip.classList.contains('flipped')) {
+    invTilt.style.setProperty('--ry', (nx * 5.5).toFixed(1) + 'deg');
+    invTilt.style.setProperty('--rx', (-ny * 4.5).toFixed(1) + 'deg');
+  } else {
+    invTilt.style.setProperty('--ry', '0deg');
+    invTilt.style.setProperty('--rx', '0deg');
+  }
 }
 function attachGyro() {
   if (gyroBound || !EFFECTS.gyroscope || calm || !('DeviceOrientationEvent' in window)) return;
@@ -1034,13 +1307,22 @@ function enableGyroDefault() {
 }
 if (EFFECTS.gyroscope && !calm && 'DeviceOrientationEvent' in window && typeof DeviceOrientationEvent.requestPermission !== 'function') attachGyro();
 if (!calm) {
-  invCard.addEventListener('pointermove', e => {
+  invFront.addEventListener('pointermove', e => {
     if (hasGyro) return;
-    const r = invCard.getBoundingClientRect();
+    const r = invFront.getBoundingClientRect();
     setTilt(((e.clientX - r.left) / r.width - .5) * 2, ((e.clientY - r.top) / r.height - .5) * 2);
   });
-  invCard.addEventListener('pointerleave', () => { if (!hasGyro) setTilt(0, 0); });
+  invFront.addEventListener('pointerleave', () => { if (!hasGyro) setTilt(0, 0); });
 }
+function toggleInvFlip() {
+  const f = invFlip.classList.toggle('flipped');
+  flipInvBtn.textContent = f ? 'Xem mặt trước' : 'Xem mã QR';
+  if (f) { invTilt.style.setProperty('--rx', '0deg'); invTilt.style.setProperty('--ry', '0deg'); }
+  initAc(); sfx.tick(); buzz(6);
+}
+invFront.onclick = toggleInvFlip;
+invBack.onclick = toggleInvFlip;
+flipInvBtn.onclick = toggleInvFlip;
 
 /* ---------- 0. MỞ BÌA PHÁP ĐIỂN ---------- */
 let bookOpened = false;
@@ -1058,13 +1340,13 @@ function openCodex() {
   musicBtn.hidden = !CONFIG.music;
   paintMusic();
   requestAnimationFrame(() => { fitHeroTitle(); snapDockPill(0, false); });
-  setTimeout(() => { $('gate').hidden = true; }, 980);
+  setTimeout(() => { $('gate').hidden = true; }, 920);
   if (!store.get('opened', false)) { store.set('opened', true); send({ kind: 'open' }); }
 }
 $('openBtn').onclick = openCodex;
 
 /* =====================================================================
-   THANH ĐIỀU HƯỚNG IPHONE LIQUID GLASS + KÉO TRƯỢT CHỨC NĂNG
+   THANH TRƯỢT CHỨC NĂNG LIQUID GLASS (iOS STYLE SCRUBBING)
    ===================================================================== */
 const dock = $('dock'), dockPill = $('dockPill'), dockBtns = $$('#dock button');
 const TABS = ['tab1', 'tab2', 'tab3', 'tab4'];
@@ -1092,7 +1374,6 @@ function setTab(idx, withSfx, shouldScroll) {
   if (curTab === 3) requestAnimationFrame(initSigPad);
 }
 
-/* Hỗ trợ vừa chạm chọn, vừa nhấn giữ kéo trượt viên kính (iOS Liquid Glass Scrubbing) */
 let dockDown = false, dockDragged = false, dockStartX = 0, lastHover = 0;
 function idxFromClientX(clientX) {
   const r = dock.getBoundingClientRect(), innerW = r.width - 10;
@@ -1106,13 +1387,11 @@ dock.addEventListener('pointerdown', e => {
 dock.addEventListener('pointermove', e => {
   if (!dockDown) return;
   if (!dockDragged && Math.abs(e.clientX - dockStartX) > 6) {
-    dockDragged = true;
-    dock.classList.add('dragging');
+    dockDragged = true; dock.classList.add('dragging');
   }
   if (!dockDragged) return;
   const r = dock.getBoundingClientRect(), sw = slotWidth(), maxX = (TABS.length - 1) * sw;
-  const rawX = e.clientX - r.left - 5 - sw / 2;
-  const clamped = Math.max(0, Math.min(maxX, rawX));
+  const clamped = Math.max(0, Math.min(maxX, e.clientX - r.left - 5 - sw / 2));
   dockPill.style.setProperty('--px', clamped.toFixed(1) + 'px');
   const hovered = Math.round(clamped / sw);
   if (hovered !== lastHover) {
@@ -1123,14 +1402,11 @@ dock.addEventListener('pointermove', e => {
 });
 function endDockDrag(e) {
   if (!dockDown) return;
-  dockDown = false;
-  dock.classList.remove('dragging');
-  const target = dockDragged ? lastHover : idxFromClientX(e.clientX);
-  setTab(target, !dockDragged, true);
+  dockDown = false; dock.classList.remove('dragging');
+  setTab(dockDragged ? lastHover : idxFromClientX(e.clientX), !dockDragged, true);
 }
 dock.addEventListener('pointerup', endDockDrag);
 dock.addEventListener('pointercancel', endDockDrag);
-$$('[data-go]').forEach(b => { b.onclick = () => setTab(Number(b.dataset.go), true, true); });
 
 /* ---------- TỜ 01: ĐẾM NGƯỢC & FILE LỊCH .ICS ---------- */
 (function tick() {
@@ -1160,14 +1436,24 @@ $('icsBtn').onclick = () => {
   toast('Đã tải tệp lịch (.ics) — mở để lưu nhắc hẹn');
 };
 
-/* ---------- TỜ 02: HÀNH TRÌNH & BÚT LỤC 4 NĂM ---------- */
+/* ---------- TỜ 02: BÚT LỤC (CHẾ ĐỘ THẺ LẬT / LƯỚI 2x2) & HỒ SƠ ĐIỂM NHẤN ---------- */
 let evIdx = 0;
 const evFlip = $('evFlip');
 CONFIG.evidences.forEach((ev, i) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'yr-btn'; b.role = 'tab';
-  b.textContent = ev.y;
-  b.onclick = () => selectEv(i, true);
+  b.textContent = ev.y; b.onclick = () => selectEv(i, true);
   $('yearPills').appendChild(b);
+
+  const gBtn = document.createElement('button'); gBtn.type = 'button'; gBtn.className = 'ev-thumb';
+  gBtn.innerHTML = `<div class="pic"><img loading="lazy" decoding="async" alt=""></div><small></small><b></b>`;
+  gBtn.querySelector('img').src = ev.src; gBtn.querySelector('img').alt = ev.cap;
+  gBtn.querySelector('small').textContent = `BÚT LỤC 0${i + 1} · ${ev.y}`;
+  gBtn.querySelector('b').textContent = ev.cap;
+  gBtn.onclick = () => {
+    $('lbImg').src = ev.src; $('lbImg').alt = ev.cap; $('lbCap').textContent = `${ev.y} — ${ev.cap}`;
+    $('lb').classList.add('open');
+  };
+  $('evGridWrap').appendChild(gBtn);
 });
 function selectEv(i, withSfx) {
   evIdx = (i + CONFIG.evidences.length) % CONFIG.evidences.length;
@@ -1188,12 +1474,19 @@ function selectEv(i, withSfx) {
 }
 selectEv(0, false);
 
+/* Vuốt ngang để đổi năm hoặc chạm lật thẻ */
+let evSwX0 = 0;
+evFlip.addEventListener('pointerdown', e => { evSwX0 = e.clientX; });
+evFlip.addEventListener('pointerup', e => {
+  const dx = e.clientX - evSwX0;
+  if (Math.abs(dx) > 48) selectEv(evIdx + (dx < 0 ? 1 : -1), true);
+  else toggleEvFlip();
+});
 function toggleEvFlip() {
   const f = evFlip.classList.toggle('flipped');
   $('flipEvBtn').textContent = f ? 'Lật lại mặt trước xem ảnh' : 'Lật mặt sau đọc ghi chép';
   initAc(); sfx.tick(); buzz(6);
 }
-evFlip.onclick = toggleEvFlip;
 evFlip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleEvFlip(); } });
 $('flipEvBtn').onclick = toggleEvFlip;
 $('zoomEvBtn').onclick = () => {
@@ -1204,7 +1497,32 @@ $('zoomEvBtn').onclick = () => {
 $('lbClose').onclick = () => $('lb').classList.remove('open');
 $('lb').onclick = e => { if (e.target.id !== 'lbImg') $('lb').classList.remove('open'); };
 
-/* ---------- TỜ 03: THƯ TRI ÂN, DRESS CODE & CHỈ DẪN ĐÓN TIẾP ---------- */
+$('viewFlipBtn').onclick = () => {
+  $('viewFlipBtn').setAttribute('aria-pressed', 'true'); $('viewGridBtn').setAttribute('aria-pressed', 'false');
+  $('evSingleWrap').hidden = false; $('evGridWrap').hidden = true; sfx.tick();
+};
+$('viewGridBtn').onclick = () => {
+  $('viewFlipBtn').setAttribute('aria-pressed', 'false'); $('viewGridBtn').setAttribute('aria-pressed', 'true');
+  $('evSingleWrap').hidden = true; $('evGridWrap').hidden = false; sfx.tick();
+};
+
+/* Hồ sơ điểm nhấn 4 năm (Accordion) */
+CONFIG.highlights.forEach((h, i) => {
+  const item = document.createElement('div'); item.className = 'acc-item' + (i === 0 ? ' open' : '');
+  item.innerHTML = `<button type="button" class="acc-head" aria-expanded="${i === 0}"><div><small></small><b></b></div><span class="acc-ico">+</span></button><div class="acc-body"${i ? ' hidden' : ''}></div>`;
+  item.querySelector('small').textContent = h.tag;
+  item.querySelector('b').textContent = h.title;
+  item.querySelector('.acc-body').textContent = h.body;
+  item.querySelector('.acc-head').onclick = () => {
+    const isOpen = item.classList.toggle('open');
+    item.querySelector('.acc-head').setAttribute('aria-expanded', String(isOpen));
+    item.querySelector('.acc-body').hidden = !isOpen;
+    initAc(); sfx.tick();
+  };
+  $('accWrap').appendChild(item);
+});
+
+/* ---------- TỜ 03: THƯ TRI ÂN, GHI ÂM, SOI DẤU CHÌM & HƯỚNG DẪN ĐÓN TIẾP ---------- */
 let letterShown = false;
 function setLetterOpen(on) {
   letterShown = on;
@@ -1216,24 +1534,56 @@ function setLetterOpen(on) {
 $('openLetterBtn').onclick = () => setLetterOpen(true);
 $('toggleLetterBtn').onclick = () => setLetterOpen(!letterShown);
 
-/* Dress Code */
-function selectSwatch(idx, withSfx) {
-  const d = CONFIG.dressCode[idx];
-  [...$('swatches').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
-  const note = $('dressNote');
-  note.style.setProperty('--sw', d.hex);
-  note.textContent = d.note;
-  if (withSfx) { initAc(); sfx.tick(); buzz(5); }
+/* Ghi âm lời mời (tùy chọn nếu đặt file voice.mp3) */
+if (CONFIG.voiceNote) {
+  const va = $('voiceAudio'); va.src = CONFIG.voiceNote;
+  $('voiceBar').hidden = false;
+  $('vPlayBtn').onclick = () => {
+    if (va.paused) {
+      if (!audio.paused) audio.volume = CONFIG.musicVolume * .25;
+      va.play().then(() => { $('vPlayBtn').textContent = '❚❚'; }).catch(() => toast('Chưa tìm thấy tệp âm thanh lời mời'));
+    } else {
+      va.pause(); $('vPlayBtn').textContent = '▶';
+      if (!audio.paused) audio.volume = CONFIG.musicVolume;
+    }
+  };
+  va.ontimeupdate = () => { if (va.duration) $('vProg').style.width = (va.currentTime / va.duration * 100).toFixed(1) + '%'; };
+  va.onended = () => { $('vPlayBtn').textContent = '▶'; $('vProg').style.width = '0%'; if (!audio.paused) audio.volume = CONFIG.musicVolume; };
 }
-CONFIG.dressCode.forEach((d, i) => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'sw-btn';
-  b.innerHTML = `<div class="sw-dot" style="background:${d.hex}"></div><span>${d.name}</span>`;
-  b.onclick = () => selectSwatch(i, true);
-  $('swatches').appendChild(b);
-});
-selectSwatch(0, false);
 
-/* Venue Guide Tabs */
+/* Thấu kính Soi Dấu Chìm Văn Bằng */
+const loupeStage = $('loupeStage'), loupeRange = $('loupeRange'), loupeAllBtn = $('loupeAllBtn');
+let loupeDrag = false;
+function setLoupeXY(xPct, yPct) {
+  loupeStage.style.setProperty('--lx', xPct.toFixed(1) + '%');
+  loupeStage.style.setProperty('--ly', yPct.toFixed(1) + '%');
+  loupeRange.value = Math.round(xPct);
+}
+function moveLoupePtr(e) {
+  if (loupeStage.classList.contains('all-clear')) return;
+  const r = loupeStage.getBoundingClientRect();
+  const x = Math.max(8, Math.min(92, (e.clientX - r.left) / r.width * 100));
+  const y = Math.max(14, Math.min(86, (e.clientY - r.top) / r.height * 100));
+  setLoupeXY(x, y);
+}
+loupeStage.addEventListener('pointerdown', e => {
+  if (loupeStage.classList.contains('all-clear')) return;
+  loupeDrag = true; loupeStage.setPointerCapture(e.pointerId); moveLoupePtr(e);
+});
+loupeStage.addEventListener('pointermove', e => { if (loupeDrag || e.pointerType === 'mouse') moveLoupePtr(e); });
+['pointerup', 'pointercancel'].forEach(ev => loupeStage.addEventListener(ev, () => { loupeDrag = false; }));
+loupeRange.addEventListener('input', e => {
+  loupeStage.classList.remove('all-clear'); loupeAllBtn.textContent = 'Hiện rõ toàn bộ';
+  loupeStage.style.setProperty('--lx', e.target.value + '%');
+  loupeStage.style.setProperty('--ly', '50%');
+});
+loupeAllBtn.onclick = () => {
+  const clear = loupeStage.classList.toggle('all-clear');
+  loupeAllBtn.textContent = clear ? 'Dùng lại thấu kính' : 'Hiện rõ toàn bộ';
+  initAc(); sfx.tick();
+};
+
+/* Chỉ dẫn đón tiếp 3 tab */
 function selectGuide(idx, withSfx) {
   [...$('guideTabs').children].forEach((b, i) => b.setAttribute('aria-selected', String(i === idx)));
   $('guidePanel').innerHTML = CONFIG.guides[idx].html;
@@ -1246,20 +1596,28 @@ CONFIG.guides.forEach((g, i) => {
 });
 selectGuide(0, false);
 
-/* ---------- TỜ 04: XÁC NHẬN & SỔ LƯU BÚT ---------- */
+/* ---------- TỜ 04: XÁC NHẬN, BÚT MÁY & CHÚC MỪNG ---------- */
 const SLOTS = ['09:30 · Đón khách', '10:00 · Dự lễ chính', '11:15 · Chụp ảnh'];
+const ROLES = ['Gia đình', 'Bạn bè', 'Đồng môn', 'Thầy / Cô'];
 let approved = store.get('approved', null);
-let rYes = approved ? approved.yes : true, rNum = approved ? approved.n : 0, rSlot = approved ? approved.slot : SLOTS[0];
+let rYes = approved ? approved.yes : true, rNum = approved ? approved.n : 0;
+let rSlot = approved ? approved.slot : SLOTS[0], rRole = approved ? approved.role : ROLES[1];
 
 SLOTS.forEach(s => {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'slot-btn'; b.textContent = s;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'c-btn'; b.textContent = s;
   b.onclick = () => { rSlot = s; paintRsvp(); sfx.tick(); };
   $('slotPicks').appendChild(b);
+});
+ROLES.forEach(r => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'c-btn'; b.textContent = r;
+  b.onclick = () => { rRole = r; paintRsvp(); sfx.tick(); };
+  $('rolePicks').appendChild(b);
 });
 function paintRsvp() {
   $('rYes').setAttribute('aria-pressed', String(rYes)); $('rNo').setAttribute('aria-pressed', String(!rYes));
   $('rMore').hidden = !rYes; $('rNum').textContent = rNum;
   [...$('slotPicks').children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === rSlot)));
+  [...$('rolePicks').children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === rRole)));
 }
 $('rYes').onclick = () => { rYes = true; paintRsvp(); };
 $('rNo').onclick = () => { rYes = false; paintRsvp(); };
@@ -1267,7 +1625,7 @@ $('rMinus').onclick = () => { rNum = Math.max(0, rNum - 1); paintRsvp(); };
 $('rPlus').onclick = () => { rNum = Math.min(5, rNum + 1); paintRsvp(); };
 paintRsvp();
 
-const INKS = [['#17392d', 'Mực xanh rêu'], ['#1e3a8a', 'Mực bút máy xanh'], ['#17211d', 'Mực đen']];
+const INKS = [['#16372b', 'Mực xanh rêu'], ['#1e3a8a', 'Mực bút máy xanh'], ['#17211d', 'Mực đen']];
 let inkCol = INKS[0][0], sigReady = false, hasSigned = false, sigCtx = null, latestSig = store.get('mySig', '');
 INKS.forEach(([col, lbl], i) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'ink-dot'; b.style.background = col;
@@ -1277,8 +1635,7 @@ INKS.forEach(([col, lbl], i) => {
 });
 function initSigPad() {
   if (sigReady) return;
-  const cv = $('sigCanvas');
-  if (!cv.clientWidth) return;
+  const cv = $('sigCanvas'); if (!cv.clientWidth) return;
   sigReady = true;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
@@ -1308,7 +1665,7 @@ $('sigClear').onclick = () => { clearSig(); sfx.tick(); };
 function captureSig() {
   if (!hasSigned) return '';
   const src = $('sigCanvas'), tmp = document.createElement('canvas');
-  tmp.width = 360; tmp.height = 132; tmp.getContext('2d').drawImage(src, 0, 0, tmp.width, tmp.height);
+  tmp.width = 360; tmp.height = 130; tmp.getContext('2d').drawImage(src, 0, 0, tmp.width, tmp.height);
   return tmp.toDataURL('image/png');
 }
 $('noteText').addEventListener('input', e => { $('noteCnt').textContent = `${e.target.value.length}/140`; });
@@ -1345,18 +1702,27 @@ $('appForm').onsubmit = e => {
   const note = $('noteText').value.trim().slice(0, 140);
   const sig = captureSig() || latestSig;
   if (sig) { latestSig = sig; store.set('mySig', latestSig); }
-  approved = { yes: rYes, n: rYes ? rNum : 0, slot: rYes ? rSlot : '', note };
+  approved = { yes: rYes, n: rYes ? rNum : 0, slot: rYes ? rSlot : '', role: rRole, note };
   store.set('approved', approved);
   paintApproved(); sfx.chime(); buzz(16);
 
-  ledger.push({ n: guestName || 'Một người bạn', st: rYes ? 'Sẽ tham dự' : 'Chúc từ xa', t: note, sig: sig || '' });
+  ledger.push({ n: guestName || 'Một người bạn', st: `${rRole} · ${rYes ? 'Tham dự' : 'Từ xa'}`, t: note, sig: sig || '' });
   store.set('ledger', ledger.slice(-14)); renderLedger();
   $('noteText').value = ''; $('noteCnt').textContent = '0/140'; clearSig();
   toast('Đã gửi xác nhận và lưu bút thành công');
-  send({ kind: 'wish', text: `[XÁC NHẬN] ${rYes ? `Tham dự (+${rNum}, ${rSlot})` : 'Chúc từ xa'}${note ? ' · ' + note : ''}` });
+  send({ kind: 'wish', text: `[${rRole}] ${rYes ? `Tham dự (+${rNum}, ${rSlot})` : 'Chúc từ xa'}${note ? ' · ' + note : ''}` });
 };
 
-/* ---------- XUẤT ẢNH THẺ MỜI (1080×1560) & POSTER STORY 9:16 (1080×1920) ---------- */
+/* Lượt gửi lời chúc mừng */
+let cheers = store.get('cheers', 0); $('cheersCnt').textContent = cheers;
+$('cheersBtn').onclick = () => {
+  initAc(); cheers++; store.set('cheers', cheers); $('cheersCnt').textContent = cheers;
+  sfx.chime(); buzz(10);
+  pendCheers++; clearTimeout(pendT); pendT = setTimeout(flushCheers, 2000);
+  toast('Cảm ơn lời chúc mừng của bạn!');
+};
+
+/* ---------- XUẤT ẢNH THẺ MỜI (1080×1560) & POSTER STORY 9:16 (1080×1920) KÈM QR THẬT ---------- */
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function drawLogoClean(g, x, y, size) {
   if (!logoLoaded || !logoImgCache.naturalWidth) return false;
@@ -1372,32 +1738,31 @@ async function renderCodexPNG(isStory, withImgs) {
   const g = c.getContext('2d'), F = '"Be Vietnam Pro",system-ui,sans-serif', M = '"JetBrains Mono",monospace';
   try { await document.fonts.load('800 50px "Be Vietnam Pro"'); } catch {}
 
-  /* Nền đá ấm dịu (không trắng chói) + nền bg.jpg phủ mờ */
-  g.fillStyle = '#c8c2b5'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#c5bfb1'; g.fillRect(0, 0, W, H);
   const bgCv = $('bgCanvas');
   if (withImgs && document.documentElement.classList.contains('bg-ready')) {
-    g.save(); g.globalAlpha = .45; g.drawImage(bgCv, 0, 0, W, H); g.restore();
+    g.save(); g.globalAlpha = .42; g.drawImage(bgCv, 0, 0, W, H); g.restore();
   }
-  g.fillStyle = 'rgba(204,198,186,.62)'; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(198,192,180,.58)'; g.fillRect(0, 0, W, H);
 
   const px = 64, py = isStory ? 104 : 72, w = W - px * 2, h = H - py * 2;
   const L = px + 74, R = px + w - 58;
-  g.fillStyle = 'rgba(238,234,225,.94)'; rr(g, px, py, w, h, 34); g.fill();
-  g.strokeStyle = 'rgba(148,109,44,.48)'; g.lineWidth = 3; rr(g, px, py, w, h, 34); g.stroke();
+  g.fillStyle = '#ebe6dc'; rr(g, px, py, w, h, 34); g.fill();
+  g.strokeStyle = 'rgba(143,105,41,.48)'; g.lineWidth = 3; rr(g, px, py, w, h, 34); g.stroke();
   g.save(); rr(g, px, py, w, h, 34); g.clip();
-  g.fillStyle = '#17392d'; g.fillRect(px, py, 22, h); g.restore();
+  g.fillStyle = '#16372b'; g.fillRect(px, py, 22, h); g.restore();
 
   const T = (s, tx, ty, font, col, al) => { g.font = font; g.fillStyle = col; g.textAlign = al || 'left'; g.fillText(s, tx, ty); };
   const fit = (s, wt, max, fam, maxW) => { let fs = max; g.font = `${wt} ${fs}px ${fam}`; while (g.measureText(s).width > maxW && fs > 22) { fs -= 2; g.font = `${wt} ${fs}px ${fam}`; } return fs; };
 
   let hx = L;
   if (withImgs && drawLogoClean(g, L, py + 48, 66)) hx = L + 82;
-  T(`LỄ TỐT NGHIỆP · ${CONFIG.year}`, hx, py + 76, `700 20px ${M}`, '#946d2c');
-  T(CONFIG.school.toUpperCase(), hx, py + 106, `600 18px ${M}`, '#17392d');
-  T($('cardCode').textContent, R, py + 86, `500 19px ${M}`, '#5d6b65', 'right');
-  g.strokeStyle = 'rgba(23,57,45,.14)'; g.beginPath(); g.moveTo(L, py + 136); g.lineTo(R, py + 136); g.stroke();
+  T(`LỄ TỐT NGHIỆP · ${CONFIG.year}`, hx, py + 76, `700 20px ${M}`, '#8f6929');
+  T(CONFIG.school.toUpperCase(), hx, py + 106, `600 18px ${M}`, '#16372b');
+  T($('cardCode').textContent, R, py + 86, `500 19px ${M}`, '#5d6b64', 'right');
+  g.strokeStyle = 'rgba(22,55,43,.14)'; g.beginPath(); g.moveTo(L, py + 136); g.lineTo(R, py + 136); g.stroke();
 
-  T('Thư Mời Lễ Tốt Nghiệp', L, py + 216, `800 58px ${F}`, '#17392d');
+  T('Thư Mời Lễ Tốt Nghiệp', L, py + 216, `800 58px ${F}`, '#16372b');
 
   const rowY = py + 266, pw = isStory ? 310 : 264, ph = Math.round(pw * 4 / 3);
   g.fillStyle = '#cfc9bc'; rr(g, L, rowY, pw, ph, 22); g.fill();
@@ -1408,66 +1773,66 @@ async function renderCodexPNG(isStory, withImgs) {
     g.drawImage(im, L + (pw - im.naturalWidth * k) / 2, rowY + (ph - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k);
     g.restore();
   } else {
-    T($('monoFb').textContent, L + pw / 2, rowY + ph / 2 + 24, `700 66px ${M}`, '#17392d', 'center');
+    T($('monoFb').textContent, L + pw / 2, rowY + ph / 2 + 24, `700 66px ${M}`, '#16372b', 'center');
   }
-  g.strokeStyle = '#946d2c'; g.lineWidth = 3; rr(g, L, rowY, pw, ph, 22); g.stroke();
+  g.strokeStyle = '#8f6929'; g.lineWidth = 3; rr(g, L, rowY, pw, ph, 22); g.stroke();
 
   const tx = L + pw + 38, tw = R - tx;
-  T('Trân trọng kính mời', tx, rowY + 38, `500 24px ${F}`, '#5d6b65');
+  T('Trân trọng kính mời', tx, rowY + 38, `500 24px ${F}`, '#5d6b64');
   const gn = $('pGuest').textContent, gfs = fit(gn, 800, 56, F, tw);
-  T(gn, tx, rowY + 56 + gfs, `800 ${gfs}px ${F}`, '#17392d');
+  T(gn, tx, rowY + 56 + gfs, `800 ${gfs}px ${F}`, '#16372b');
   const cls = $('pClass').textContent.toUpperCase();
   g.font = `700 19px ${M}`; const cw = Math.max(148, g.measureText(cls).width + 40);
-  g.fillStyle = 'rgba(23,57,45,.1)'; g.strokeStyle = 'rgba(23,57,45,.24)'; rr(g, tx, rowY + 76 + gfs, cw, 40, 20); g.fill(); g.stroke();
-  T(cls, tx + cw / 2, rowY + 103 + gfs, `700 19px ${M}`, '#17392d', 'center');
+  g.fillStyle = 'rgba(22,55,43,.09)'; g.strokeStyle = 'rgba(22,55,43,.24)'; rr(g, tx, rowY + 76 + gfs, cw, 40, 20); g.fill(); g.stroke();
+  T(cls, tx + cw / 2, rowY + 103 + gfs, `700 19px ${M}`, '#16372b', 'center');
 
   const divY = rowY + 150 + gfs;
-  g.strokeStyle = 'rgba(23,57,45,.14)'; g.beginPath(); g.moveTo(tx, divY); g.lineTo(R, divY); g.stroke();
-  T('Đến tham dự Lễ Tốt Nghiệp', tx, divY + 40, `500 23px ${F}`, '#3a4842');
-  T('của Tân cử nhân', tx, divY + 72, `500 23px ${F}`, '#3a4842');
+  g.strokeStyle = 'rgba(22,55,43,.14)'; g.beginPath(); g.moveTo(tx, divY); g.lineTo(R, divY); g.stroke();
+  T('Đến tham dự Lễ Tốt Nghiệp', tx, divY + 40, `500 23px ${F}`, '#394741');
+  T('của Tân cử nhân', tx, divY + 72, `500 23px ${F}`, '#394741');
   const nfs = fit(CONFIG.graduate, 800, 44, F, tw);
   T(CONFIG.graduate, tx, divY + 96 + nfs, `800 ${nfs}px ${F}`, '#17211d');
-  T(`Ngành ${CONFIG.major}`, tx, divY + 132 + nfs, `600 22px ${F}`, '#946d2c');
+  T(`Ngành ${CONFIG.major}`, tx, divY + 132 + nfs, `600 22px ${F}`, '#8f6929');
 
   const bY = rowY + ph + 44, halfW = (R - L - 22) / 2;
-  g.fillStyle = '#e4dfd3'; g.strokeStyle = 'rgba(23,57,45,.14)'; g.lineWidth = 2;
+  g.fillStyle = '#ded8ca'; g.strokeStyle = 'rgba(22,55,43,.14)'; g.lineWidth = 2;
   rr(g, L, bY, halfW, 148, 20); g.fill(); g.stroke();
-  T('NGÀY LÀM LỄ', L + 28, bY + 42, `700 19px ${M}`, '#5d6b65');
-  T(dmyStr, L + 28, bY + 96, `800 44px ${F}`, '#17392d');
-  T(P.weekday, L + 28, bY + 128, `500 23px ${F}`, '#3a4842');
+  T('NGÀY LÀM LỄ', L + 28, bY + 42, `700 19px ${M}`, '#5d6b64');
+  T(dmyStr, L + 28, bY + 96, `800 44px ${F}`, '#16372b');
+  T(P.weekday, L + 28, bY + 128, `500 23px ${F}`, '#394741');
 
   const rx = L + halfW + 22;
-  g.fillStyle = '#e4dfd3'; rr(g, rx, bY, halfW, 148, 20); g.fill(); g.stroke();
-  T('GIỜ ĐÓN KHÁCH', rx + 28, bY + 42, `700 19px ${M}`, '#5d6b65');
-  T(timeStr, rx + 28, bY + 96, `800 44px ${F}`, '#17392d');
-  T('Sáng · GMT+7', rx + 28, bY + 128, `500 23px ${F}`, '#3a4842');
+  g.fillStyle = '#ded8ca'; rr(g, rx, bY, halfW, 148, 20); g.fill(); g.stroke();
+  T('GIỜ ĐÓN KHÁCH', rx + 28, bY + 42, `700 19px ${M}`, '#5d6b64');
+  T(timeStr, rx + 28, bY + 96, `800 44px ${F}`, '#16372b');
+  T('Sáng · GMT+7', rx + 28, bY + 128, `500 23px ${F}`, '#394741');
 
   const vY = bY + 170;
-  g.fillStyle = '#17392d'; rr(g, L, vY, R - L, 166, 22); g.fill();
-  T('ĐỊA ĐIỂM TỔ CHỨC', L + 32, vY + 46, `700 19px ${M}`, '#d9bb7c');
+  g.fillStyle = '#16372b'; rr(g, L, vY, R - L, 166, 22); g.fill();
+  T('ĐỊA ĐIỂM TỔ CHỨC', L + 32, vY + 46, `700 19px ${M}`, '#d8b978');
   const vfs = fit(CONFIG.venue, 800, 42, F, R - L - 64);
   T(CONFIG.venue, L + 32, vY + 60 + vfs, `800 ${vfs}px ${F}`, '#f4f0e6');
   const afs = fit(CONFIG.address, 500, 24, F, R - L - 64);
   T(CONFIG.address, L + 32, vY + 98 + vfs, `500 ${afs}px ${F}`, 'rgba(238,234,224,.84)');
 
-  const fY = vY + 216;
+  /* Chân thẻ: Mã QR Google Maps thật + Chữ ký / Thông tin lịch trình */
+  const fY = vY + 206, qrSize = 152;
+  g.fillStyle = '#efeae0'; g.strokeStyle = 'rgba(22,55,43,.2)'; g.lineWidth = 2;
+  rr(g, R - qrSize, fY, qrSize, qrSize, 16); g.fill(); g.stroke();
+  g.drawImage($('qrCanvas'), R - qrSize + 10, fY + 10, qrSize - 20, qrSize - 20);
+  T('QUÉT MỞ BẢN ĐỒ', R - qrSize / 2, fY + qrSize + 24, `700 14px ${M}`, '#5d6b64', 'center');
+
   const sigIm = await loadDataUrl(latestSig);
   if (sigIm) {
-    T('LƯU BÚT KHÁCH MỜI', L, fY + 24, `700 18px ${M}`, '#5d6b65');
-    g.drawImage(sigIm, L, fY + 34, 290, 108);
+    T('LƯU BÚT KHÁCH MỜI', L, fY + 26, `700 18px ${M}`, '#5d6b64');
+    g.drawImage(sigIm, L, fY + 38, 300, 110);
   } else {
-    T('LỊCH TRÌNH SÁNG LỄ', L, fY + 24, `700 18px ${M}`, '#5d6b65');
-    T('09:30 Đón khách  ·  10:00 Trao bằng  ·  11:15 Chụp ảnh', L, fY + 66, `600 23px ${F}`, '#17392d');
+    T('LỊCH TRÌNH SÁNG LỄ', L, fY + 34, `700 18px ${M}`, '#5d6b64');
+    T('09:30 Đón khách · 10:00 Trao bằng', L, fY + 76, `600 24px ${F}`, '#16372b');
+    T('11:15 Chụp ảnh kỷ niệm tại sảnh', L, fY + 114, `500 22px ${F}`, '#394741');
   }
 
-  g.save(); g.translate(R - 140, fY + 78); g.rotate(-.12);
-  g.strokeStyle = '#9c2f26'; g.fillStyle = '#9c2f26'; g.globalAlpha = .86; g.lineWidth = 4.5;
-  rr(g, -124, -42, 248, 84, 12); g.stroke();
-  g.lineWidth = 1.8; rr(g, -116, -34, 232, 68, 8); g.stroke();
-  g.textAlign = 'center'; g.font = `800 25px ${M}`; g.fillText(approved ? 'ĐÃ XÁC NHẬN' : 'TRÍCH LỤC', 0, -2);
-  g.font = `600 18px ${M}`; g.fillText(todayStr, 0, 25); g.restore();
-
-  T(`TRÂN TRỌNG ĐÓN TIẾP · ${dmyStr}`, W / 2, py + h - 42, `700 20px ${M}`, '#5d6b65', 'center');
+  T(`TRÂN TRỌNG ĐÓN TIẾP · ${dmyStr}`, W / 2, py + h - 42, `700 20px ${M}`, '#5d6b64', 'center');
   return c;
 }
 
@@ -1502,7 +1867,7 @@ $('shareTopBtn').onclick = async () => {
   try { if (navigator.share) await navigator.share(data); else { await copy(u.href); toast('Đã sao chép đường link thiệp'); } } catch {}
 };
 
-/* ---------- Dựng nền bg.jpg sắc nét mờ dịu toàn trang ---------- */
+/* ---------- Dựng nền bg.jpg mờ dịu qua canvas ---------- */
 async function buildBackdrop() {
   if (!CONFIG.bgImage) return;
   try {
