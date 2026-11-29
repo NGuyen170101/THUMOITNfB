@@ -102,7 +102,6 @@ a{color:inherit;text-decoration:none}
   display:flex;flex-direction:column;gap:12px;
 }
 
-/* Thanh thông số đỉnh máy ảnh */
 .cam-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px}
 .cam-id{display:flex;align-items:center;gap:7px;min-width:0}
 .cam-id img{width:24px;height:24px;object-fit:contain;flex:none}
@@ -111,7 +110,6 @@ a{color:inherit;text-decoration:none}
 .cam-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(62,156,132,.6);animation:camBlink 2s ease-in-out infinite}
 @keyframes camBlink{0%,100%{opacity:1}50%{opacity:.35}}
 
-/* Màn hình kính ngắm Viewfinder tương tác */
 .vf-screen{
   position:relative;flex:1;min-height:0;border-radius:24px;overflow:hidden;
   background:#1d2b3a;border:1.5px solid rgba(27,42,59,.14);
@@ -127,18 +125,15 @@ a{color:inherit;text-decoration:none}
 .vf-scrim{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(20,34,52,.36) 0%,transparent 28%,transparent 54%,rgba(20,34,52,.78) 100%)}
 
-/* Lưới chia 1/3 máy ảnh */
 .vf-grid{position:absolute;inset:0;pointer-events:none;opacity:.22;
   background:
     linear-gradient(to right,transparent 33.1%,rgba(255,255,255,.8) 33.3%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.8) 66.6%,transparent 66.9%),
     linear-gradient(to bottom,transparent 33.1%,rgba(255,255,255,.8) 33.3%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.8) 66.6%,transparent 66.9%)}
 
-/* Khung ngắm 4 góc + HUD thông số ống kính */
 .vf-hud-top{position:absolute;top:12px;left:14px;right:14px;z-index:3;display:flex;justify-content:space-between;align-items:center;
   font-family:var(--mono);font-size:9.5px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.08em;pointer-events:none}
 .vf-tag{padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
 
-/* Ô lấy nét AF di chuyển theo vị trí chạm */
 .af-box{
   position:absolute;left:50%;top:42%;width:72px;height:72px;transform:translate(-50%,-50%) scale(1);
   z-index:4;pointer-events:none;transition:left .24s var(--ease),top .24s var(--ease),transform .22s var(--spring);
@@ -157,13 +152,12 @@ a{color:inherit;text-decoration:none}
 .af-box.locked span{border-color:#72f0c8}
 .af-box.locked .af-plus::before,.af-box.locked .af-plus::after{background:#72f0c8}
 
-/* Thông tin khách mời hiển thị dưới chân kính ngắm */
 .vf-caption{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;color:#fff;text-align:center;pointer-events:none}
 .vf-caption small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#cde4ff;text-transform:uppercase}
 .vf-caption strong{display:block;font-family:var(--disp);font-size:clamp(24px,7vw,30px);font-weight:800;line-height:1.12;margin-top:2px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .vf-caption p{font-size:12px;color:rgba(255,255,255,.86);margin-top:4px}
+.vf-caption p b{white-space:nowrap}
 
-/* Khu vực nút chụp ảnh phía dưới thân máy */
 .cam-deck{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:2px}
 .cam-modes{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;color:var(--mut)}
 .cam-modes .on{color:var(--blue);background:var(--blue-soft);padding:3px 10px;border-radius:999px}
@@ -172,7 +166,6 @@ a{color:inherit;text-decoration:none}
 .cam-thumb{justify-self:start;font-family:var(--mono);font-size:9.5px;color:var(--mut);line-height:1.3;padding-left:6px}
 .cam-thumb b{display:block;color:var(--ink);font-size:11px}
 
-/* Nút bấm chụp ảnh tròn nổi khối */
 .shutter-btn{
   position:relative;width:72px;height:72px;border-radius:50%;padding:5px;
   background:linear-gradient(145deg,#ffffff,#dce9f6);
@@ -292,8 +285,8 @@ main{width:100%}
 .hero-copy{margin-top:20px}
 .hc-to{font-size:12.5px;font-weight:600;color:var(--blue)}
 .hc-guest{font-family:var(--disp);font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-top:3px;color:var(--ink)}
-.hc-desc{font-size:13.5px;color:var(--ink-2);margin:10px auto 0;max-width:34ch;line-height:1.62}
-.hc-desc b{color:var(--ink)}
+.hc-desc{font-size:13.5px;color:var(--ink-2);margin:10px auto 0;max-width:40ch;line-height:1.62;text-wrap:balance}
+.hc-desc b{color:var(--ink);white-space:nowrap}
 
 .quick-facts{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
 .qf-box{padding:13px 14px;border-radius:18px;background:var(--surface);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 22px rgba(34,68,112,.07)}
@@ -328,7 +321,6 @@ main{width:100%}
 }
 .photo-strip.dispensed{transform:translate3d(0,0,0);opacity:1}
 
-/* Bộ sticker trang trí nổi nhẹ trên dải ảnh 4 ô */
 .strip-deco{position:absolute;z-index:4;pointer-events:none;transition:transform .3s var(--spring),opacity .25s ease}
 .photo-strip:not(.with-stickers) .strip-deco{opacity:0;transform:scale(.5)}
 .sd-1{top:34px;left:-6px;width:28px;transform:rotate(-14deg)}
@@ -421,7 +413,6 @@ main{width:100%}
 
 footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mut)}
 
-/* Hạt lấp lánh / Pháo giấy pastel GPU (tự hủy sau animation) */
 .spark-fx{
   position:fixed;left:0;top:0;pointer-events:none;z-index:340;font-size:15px;line-height:1;
   will-change:transform,opacity;animation:sparkFly .82s var(--ease) forwards;
@@ -431,7 +422,6 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
   100%{transform:translate3d(var(--x1),var(--y1),0) scale(1.15) rotate(var(--r));opacity:0}
 }
 
-/* Modal & Lightbox & Toast & Admin */
 .modal{position:fixed;inset:0;z-index:300;background:rgba(20,32,48,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
 .modal.open{display:flex}
 .modal img{max-width:100%;max-height:74vh;border-radius:16px;object-fit:contain;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -476,7 +466,6 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
       </div>
     </div>
 
-    <!-- Kính ngắm Viewfinder (chạm để lấy nét AF) -->
     <div id="vfScreen" class="vf-screen">
       <img id="vfPreview" class="vf-preview" src="portrait.jpg" alt="" onerror="this.style.display='none'">
       <div class="vf-scrim" aria-hidden="true"></div>
@@ -487,7 +476,6 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
         <span id="vfDate">21.11.27</span>
       </div>
 
-      <!-- Ô lấy nét AF -->
       <div id="afBox" class="af-box" aria-hidden="true">
         <span class="af-tl"></span><span class="af-tr"></span>
         <span class="af-bl"></span><span class="af-br"></span>
@@ -501,7 +489,6 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
       </div>
     </div>
 
-    <!-- Bộ nút chụp ảnh phía dưới -->
     <div class="cam-deck">
       <div class="cam-modes">
         <span>0.5x</span>
@@ -602,7 +589,8 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
         <div class="hc-to">Trân trọng kính mời</div>
         <h1 id="pGuest" class="hc-guest">Bạn thân mến</h1>
         <p class="hc-desc">
-          Đến tham dự Lễ Tốt Nghiệp của Tân cử nhân <b data-k="graduate">Lê Trọng Nguyễn</b> — Chuyên ngành <b data-k="major">Luật Kinh Tế</b>.
+          Đến tham dự Lễ Tốt Nghiệp của Tân cử nhân<br>
+          <b data-k="graduate">Lê Trọng Nguyễn</b> — Chuyên ngành <b data-k="major">Luật Kinh Tế</b>.
         </p>
 
         <div class="quick-facts">
@@ -644,7 +632,6 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
         <div class="booth-slot" aria-hidden="true"></div>
         <div class="strip-window">
           <div id="photoStrip" class="photo-strip with-stickers">
-            <!-- Sticker pastel trang trí trên dải ảnh -->
             <svg class="strip-deco sd-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.2L20.5 11l-6.1 2.4L12 20l-2.4-6.6L3.5 11l6.1-2.8z" fill="#f3c95b" stroke="#fff" stroke-width="1.4"/></svg>
             <svg class="strip-deco sd-2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="3" fill="#fff"/><circle cx="12" cy="17.5" r="3" fill="#fff"/><circle cx="6.5" cy="12" r="3" fill="#fff"/><circle cx="17.5" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="3.2" fill="#f3c95b"/></svg>
             <svg class="strip-deco sd-3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8C20.5 15 12 20.2 12 20.2z" fill="#ef8686" stroke="#fff" stroke-width="1.4"/></svg>
@@ -839,8 +826,6 @@ const CONFIG = {
     { name: 'Bạn bè',   text: 'Cảm ơn những người bạn đã đi cùng mình qua từng học kỳ để bốn năm đại học trở thành dấu mốc thật đáng nhớ.' }
   ],
 
-  /* 'builtin' = Nhạc Cozy Electric Piano tích hợp sẵn (0ms load, không bao giờ lỗi).
-     Hoặc đổi thành 'music.mp3' / link MP3 của bạn nếu muốn dùng file nhạc riêng. */
   music: 'builtin',
   musicVolume: 0.42,
 
@@ -887,7 +872,6 @@ async function copy(text) {
   catch { const t = Object.assign(document.createElement('textarea'), { value: text }); document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
 }
 
-/* Hiệu ứng hạt lấp lánh pastel GPU (tự hủy sau 850ms) */
 function spawnSparkles(cx, cy, count) {
   if (reduced) return;
   const symbols = ['✦', '•', '★', '✿', '♡'];
@@ -909,7 +893,6 @@ function spawnSparkles(cx, cy, count) {
   }
 }
 
-/* Đổ nền bg.jpg mờ dịu */
 if (CONFIG.bgImage && $('bgImg')) {
   const bi = new Image();
   bi.onload = () => { $('bgImg').style.backgroundImage = `url('${CONFIG.bgImage}')`; document.documentElement.classList.add('bg-ready'); };
@@ -957,7 +940,6 @@ function renderGuest(name) {
 renderGuest(guestParam);
 if ($('guestIn')) $('guestIn').addEventListener('input', () => { $('guestIn').dataset.ed = '1'; });
 
-/* Admin (?admin=1) */
 if (params.get('admin') === '1' && $('admin')) $('admin').hidden = false;
 const baseUrl = location.origin + location.pathname;
 const linkFor = (n, h) => n ? `${baseUrl}?khach=${encodeURIComponent(n)}${h ? '&hang=' + encodeURIComponent(h) : ''}` : baseUrl;
@@ -1017,7 +999,6 @@ const sfx = {
   shutter() {
     const c = ensureAc(); if (!c) return;
     const t = c.currentTime;
-    /* 2 nhịp màn trập cơ khí giòn & sắc nét */
     [0, .055].forEach((off, idx) => {
       const len = Math.floor(c.sampleRate * (idx === 0 ? .028 : .036));
       const buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
@@ -1075,12 +1056,11 @@ const sfx = {
   }
 };
 
-/* Nhạc nền Cozy Electric Piano (vòng hợp âm ấm áp kiểu Seoul Café) */
 const COZY_CHORDS = [
-  [261.63, 329.63, 392.00, 493.88], // Cmaj7
-  [220.00, 261.63, 329.63, 392.00], // Am7
-  [174.61, 220.00, 261.63, 329.63], // Fmaj7
-  [196.00, 246.94, 293.66, 392.00]  // G
+  [261.63, 329.63, 392.00, 493.88],
+  [220.00, 261.63, 329.63, 392.00],
+  [174.61, 220.00, 261.63, 329.63],
+  [196.00, 246.94, 293.66, 392.00]
 ];
 const COZY_MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 587.33, 783.99, 659.25, 587.33];
 
@@ -1160,7 +1140,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* =====================================================================
-   0. BÌA MÁY ẢNH CHỤP ẢNH ĐỂ MỞ THIỆP (AF FOCUS + SHUTTER + FLASH)
+   0. BÌA MÁY ẢNH CHỤP ẢNH ĐỂ MỞ THIỆP
    ===================================================================== */
 const camCover = $('camCover'), camFlash = $('camFlash'), vfScreen = $('vfScreen'), afBox = $('afBox');
 let coverOpened = false;
@@ -1201,7 +1181,6 @@ function snapToOpen(instant) {
     if (musicOn) startBgm();
     if (camCover) camCover.classList.add('opening');
     document.body.classList.remove('locked');
-    /* Cho móc khóa mica đung đưa đón chào mượt mà */
     pVel = 2.4; wakePendulum();
     setTimeout(() => { if (camCover) camCover.hidden = true; }, 600);
     if (!store.get('opened', false)) { store.set('opened', true); send({ kind: 'open' }); }
@@ -1279,7 +1258,6 @@ if (!reduced && 'DeviceOrientationEvent' in window) {
   }, true);
 }
 
-/* Scroll Reveal + Tự trượt in dải ảnh 4 ô khi cuộn tới */
 if ('IntersectionObserver' in window) {
   const rvObs = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); rvObs.unobserve(en.target); }
@@ -1425,7 +1403,7 @@ if ($('charmPicker')) CHARMS.forEach((ch, idx) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'cp-btn';
   b.innerHTML = ch.svg; b.title = ch.label; b.setAttribute('aria-label', ch.label);
   b.setAttribute('aria-pressed', String(ch.id === pickedCharm));
-  b.onclick = e => {
+  b.onclick = () => {
     pickedCharm = ch.id;
     Array.from($('charmPicker').children).forEach((x, j) => x.setAttribute('aria-pressed', String(CHARMS[j].id === pickedCharm)));
     sfx.pop(540 + idx * 55); buzz(5);
@@ -1515,7 +1493,6 @@ async function renderStripPNG() {
     g.fillText(CONFIG.photos[i].y, 44 + fw - 59, y + fh - 26);
   });
 
-  /* In kèm sticker pastel lên ảnh xuất nếu đang bật */
   if (stickersOn) {
     g.textAlign = 'center';
     g.font = '44px sans-serif';
