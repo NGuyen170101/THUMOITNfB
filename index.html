@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<!--
+  ╔═══════════════════════════════════════════════════════════════════════════╗
+  ║  DỰ ÁN B v6 — "CALIBRE 2027" (HAUTE HORLOGERIE PLATINUM 3D EDITION)       ║
+  ╚═══════════════════════════════════════════════════════════════════════════╝
+  1) Sửa toàn bộ nội dung / ngày giờ / địa điểm / ảnh / nhạc trong khối CONFIG ở đầu <script>.
+  2) Tệp ảnh đặt cùng thư mục với index.html (viết đúng chữ thường trên GitHub Pages):
+     - logo.png     (Logo trường nền trong suốt — không khung viền, thiếu file tự ẩn)
+     - bg.jpg       (Ảnh nền toàn trang phủ mờ dịu sau bề mặt bạch kim)
+     - portrait.jpg (Ảnh chân dung Tân cử nhân trong Mặt số Men sứ & ảnh tải về)
+     - photo1.jpg … photo4.jpg (4 ảnh Niên khóa 2023–2027 trong Đĩa xoay 90°)
+     - og.jpg       (Ảnh xem trước khi gửi link 1200×630)
+  3) Link mời cá nhân:  .../index.html?khach=Chị Lan&hang=Gia đình
+     Bảng tạo link:     .../index.html?admin=1
+     Chế độ siêu nhẹ:   ...?lite=1
+  4) Kết nối Google Sheet: điền wishEndpoint + token trong CONFIG.
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calibre 2027 — Thiệp Cơ Khí 3D Lễ Tốt Nghiệp</title>
+<meta name="description" content="Chạm giữ mặt kính sapphire để lên dây cót mở Thiệp Cơ Khí 3D Lễ Tốt Nghiệp 2027.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d4d9e0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calibre 2027 — Thư mời Lễ Tốt Nghiệp">
+<meta property="og:description" content="Trân trọng kính mời bạn ghé sảnh chụp ảnh và chung vui Lễ Tốt Nghiệp 2027.">
+<meta property="og:image" content="og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
+<style>
+:root{
+  /* Bảng màu Bạch kim chải nhám & Thép xanh nung — sáng thanh lịch, tuyệt đối không chói */
+  --rhodium:#cfd5dd;
+  --dial:#e6e9ee;
+  --dial-2:#dce0e7;
+  --dial-hi:#eef0f4;
+  --blued:#1b3e6e;
+  --blued-2:#25518c;
+  --blued-tint:rgba(27,62,110,.08);
+  --ink:#141e2c;
+  --ink-2:#39485c;
+  --mut:#607085;
+  --gold:#9a773c;
+  --gold-hi:#c8a567;
+  --emerald:#0f6d5c;
+  --ruby:#a4283b;
+  --line:rgba(20,30,44,.11);
+  --line-hi:rgba(20,30,44,.2);
+  --rim:inset 0 1px 0 rgba(255,255,255,.72);
+  --shadow:0 12px 30px rgba(20,35,58,.08);
+  --sans:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--rhodium);color-scheme:light}
+body{font-family:var(--sans);color:var(--ink);position:relative;-webkit-tap-highlight-color:transparent;line-height:1.54}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blued);outline-offset:2px}
+
+/* ===== NỀN BẠCH KIM SÁNG PHỦ DỊU TRÊN bg.jpg ===== */
+.bg-stage{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(160deg,#dce0e6,#c5cbd4);overflow:hidden}
+.bg-stage canvas{position:absolute;inset:-4%;width:108%;height:108%;opacity:0;transition:opacity 1s ease;filter:saturate(.65) brightness(1.04)}
+.bg-ready .bg-stage canvas{opacity:.42}
+.bg-stage::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 90% 50% at 50% 0%,rgba(255,255,255,.52),transparent 68%),
+             linear-gradient(180deg,rgba(218,223,230,.64) 0%,rgba(208,214,222,.72) 55%,rgba(196,203,213,.82) 100%)}
+
+.logo-clean{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.logo-clean img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* =====================================================================
+   0. BÌA THIỆP 3D BẠCH KIM NÉT MẢNH (PRESS-AND-HOLD TOURBILLON GATE)
+   ===================================================================== */
+.vault{position:fixed;inset:0;z-index:300;perspective:1900px;perspective-origin:50% 50%;overflow:hidden;pointer-events:auto}
+.vault.opened{pointer-events:none}
+
+.vault-shade{position:absolute;inset:0;background:rgba(20,32,50,.22);transition:opacity .7s var(--ease) .1s;pointer-events:none}
+.vault.opened .vault-shade{opacity:0}
+
+/* Hai cánh cửa bạch kim chải xước siêu mịn, sáng thanh lịch 1:1 */
+.vault-door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;
+  background:linear-gradient(160deg,#e4e7ec 0%,#d5dbe3 56%,#cbd2dc 100%);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:transform .96s cubic-bezier(.48,.03,.16,1),opacity .24s ease .68s;will-change:transform,opacity}
+.door-l{left:0;transform-origin:left center;border-right:1px solid rgba(27,62,110,.16);box-shadow:10px 0 36px rgba(20,35,58,.18)}
+.door-r{right:0;transform-origin:right center;border-left:1px solid rgba(255,255,255,.78);box-shadow:-10px 0 36px rgba(20,35,58,.18)}
+.vault.opened .door-l{transform:rotateY(-106deg);opacity:0}
+.vault.opened .door-r{transform:rotateY(106deg);opacity:0}
+.door-cv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+/* Viền chỉ mảnh kiến trúc sát mép cánh cửa */
+.door-l::after,.door-r::after{content:"";position:absolute;top:14px;bottom:14px;pointer-events:none;border:1px solid rgba(27,62,110,.12)}
+.door-l::after{left:14px;right:0;border-right:0;border-radius:16px 0 0 16px}
+.door-r::after{right:14px;left:0;border-left:0;border-radius:0 16px 16px 0}
+
+/* Giao diện tối giản, thoáng mắt đặt trên bìa */
+.vault-ui{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  padding:max(26px,env(safe-area-inset-top)) 24px max(26px,env(safe-area-inset-bottom));
+  transition:opacity .3s ease,transform .42s var(--ease);pointer-events:none}
+.vault.opened .vault-ui{opacity:0;transform:scale(1.05)}
+
+.v-top{width:min(100%,410px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--blued);text-transform:uppercase;text-align:right;line-height:1.5;margin-left:auto;font-weight:700}
+
+/* Lõi Mặt Kính Sapphire Chạm Đè Lên Cót (Trong suốt lộ Tourbillon nét mảnh bên dưới) */
+.hold-zone{position:relative;width:214px;height:214px;display:grid;place-items:center;pointer-events:auto;
+  cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hold-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hold-track{fill:rgba(236,240,245,.18);stroke:rgba(27,62,110,.18);stroke-width:1.2}
+.hold-arc{fill:none;stroke:var(--blued);stroke-width:3.5;stroke-linecap:round;
+  stroke-dasharray:603.2;stroke-dashoffset:603.2;transform:rotate(-90deg);transform-origin:107px 107px}
+.hold-pulse{fill:none;stroke:var(--gold);stroke-width:1;opacity:.5;transform-origin:107px 107px;animation:ringBreath 2.6s ease-out infinite}
+@keyframes ringBreath{0%{transform:scale(.96);opacity:.55}100%{transform:scale(1.16);opacity:0}}
+.hold-zone.charging .hold-pulse{animation:none;opacity:0}
+
+/* Vòng chữ nhỏ ở đáy lõi kính để không che mất bộ máy Tourbillon ở tâm */
+.hold-readout{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);padding:3px 11px;border-radius:999px;
+  background:rgba(238,241,245,.86);border:1px solid rgba(27,62,110,.18);
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--blued);white-space:nowrap;
+  box-shadow:0 4px 12px rgba(20,35,58,.08);transition:transform .2s,background .2s,color .2s}
+.hold-zone.charging .hold-readout{background:var(--blued);color:#fff;transform:translateX(-50%) scale(1.06)}
+
+.v-bot{width:min(100%,390px);text-align:center;pointer-events:auto}
+.v-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.v-grad{font-size:clamp(24px,6.8vw,30px);font-weight:800;color:var(--ink);letter-spacing:-.025em;margin-top:4px;line-height:1.18}
+.v-guest-line{margin-top:10px;font-size:12px;color:var(--mut)}
+.v-guest-line strong{color:var(--blued);font-size:16px;font-weight:800;margin-left:5px}
+.v-hint{margin-top:12px;font-size:11.5px;color:var(--ink-2)}
+.v-skip{margin-top:5px;font-size:11px;color:var(--mut);text-decoration:underline;padding:4px 8px}
+
+/* =====================================================================
+   KHÔNG GIAN 3D BÊN TRONG (4 BIẾN CHỨNG XOAY KHỐI SPATIAL 3D)
+   ===================================================================== */
+.chamber{position:fixed;inset:0;perspective:1600px;perspective-origin:50% 48%;overflow:hidden}
+.stage-rig{position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateX(var(--grx,0deg)) rotateY(var(--gry,0deg));transition:transform .18s ease-out}
+
+.plane{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(106px,calc(90px + env(safe-area-inset-bottom)));
+  transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:transform .74s cubic-bezier(.22,1,.32,1),opacity .5s ease;will-change:transform,opacity}
+.plane[data-state="active"]{transform:translate3d(0,0,0) rotateY(0deg);opacity:1;pointer-events:auto;z-index:5}
+.plane[data-state="prev"]{transform:translate3d(-72%,0,-260px) rotateY(28deg);opacity:0;pointer-events:none;z-index:1}
+.plane[data-state="next"]{transform:translate3d(72%,0,-260px) rotateY(-28deg);opacity:0;pointer-events:none;z-index:1}
+
+.plane-inner{width:min(100%,464px);margin:0 auto;transform-style:preserve-3d}
+
+/* Hệ thống chữ & bề mặt kiến trúc sáng sạch */
+.kicker{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.kicker i{width:5px;height:5px;border-radius:50%;background:var(--ruby)}
+.h2{font-size:clamp(21px,6vw,26px);font-weight:800;letter-spacing:-.025em;line-height:1.2;color:var(--ink)}
+.hint{font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.48}
+
+.plate{background:var(--dial);border:1px solid var(--line);border-radius:18px;box-shadow:var(--rim),var(--shadow);position:relative;overflow:hidden}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 15px;border-radius:999px;
+  font-size:12.5px;font-weight:600;border:1px solid var(--line-hi);background:var(--dial-hi);color:var(--blued);box-shadow:var(--rim);transition:transform .14s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn.primary{background:var(--blued);border-color:var(--blued);color:#f3f6fa;font-weight:700;box-shadow:0 6px 16px rgba(27,62,110,.22)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#faf6ef;font-weight:700}
+.btn.full{width:100%}
+
+/* =====================================================================
+   MẶT 01 — MẶT SỐ MEN SỨ LẬP THỂ (NO BOXY CARDS — PURE ARCHITECTURAL DIAL)
+   ===================================================================== */
+.f1-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.f1-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.f1-brand .logo-clean{width:34px;height:34px}
+.f1-brand div{border-left:1.5px solid var(--gold);padding-left:9px;min-width:0}
+.f1-brand b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--blued)}
+.f1-brand small{display:block;font-size:10.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Tiêu đề 1 hàng chuẩn không mất dấu */
+.hero-title{width:100%;font-size:32px;font-weight:800;letter-spacing:-.028em;line-height:1.38;color:var(--ink);white-space:nowrap;overflow:visible;margin-bottom:10px}
+.hero-title span{display:inline-block}
+
+/* Cụm Mặt Số Men Sứ 3D nổi trực tiếp giữa không gian */
+.porcelain-dial{position:relative;width:min(76vw,294px);aspect-ratio:1;margin:4px auto 16px;border-radius:50%;
+  background:
+    conic-gradient(from var(--sa,20deg) at var(--mx,35%) var(--my,28%),
+      rgba(255,255,255,.55) 0deg,transparent 50deg,rgba(27,62,110,.05) 130deg,
+      rgba(255,255,255,.45) 210deg,transparent 290deg,rgba(255,255,255,.55) 360deg),
+    radial-gradient(circle at 42% 34%,#f2f4f7 0%,#e2e6ec 70%,#d5dce5 100%);
+  border:2px solid rgba(255,255,255,.88);
+  box-shadow:0 24px 48px rgba(20,35,58,.16),0 0 0 1px rgba(27,62,110,.16),inset 0 2px 10px rgba(255,255,255,.85);
+  display:grid;place-items:center;transform-style:preserve-3d}
+
+.dial-tracks-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Ống kính Sapphire nổi ở độ cao Z+24px chứa ảnh portrait.jpg */
+.portrait-lens{position:relative;width:62%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  transform:translate3d(0,-10px,24px);border:2px solid #fff;
+  box-shadow:0 14px 28px rgba(20,35,58,.24),0 0 0 1px rgba(154,119,60,.45);background:#cfd6df;display:grid;place-items:center}
+.portrait-lens .fb{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--blued)}
+.portrait-lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.lens-glare{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle 84px at var(--mx,30%) var(--my,24%),rgba(255,255,255,.42),transparent 66%)}
+
+/* Ô Lộ Cơ Vi Mô (Micro-Tourbillon) ở góc 6 giờ ngay dưới chân dung */
+.micro-tourb{position:absolute;bottom:14px;left:50%;transform:translate3d(-50%,0,14px);width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle,#eef1f5,#d4dbe4);border:1.5px solid rgba(154,119,60,.55);
+  box-shadow:inset 0 2px 5px rgba(20,35,58,.18),0 4px 10px rgba(20,35,58,.12);overflow:hidden;display:grid;place-items:center}
+.micro-tourb canvas{width:100%;height:100%;display:block}
+
+/* Nội dung Thư Mời thanh thoáng, không khung hộp nặng nề */
+.f1-invite{text-align:center;transform:translateZ(16px)}
+.f1-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.f1-guest-row{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.f1-guest{font-size:clamp(22px,6.4vw,27px);font-weight:800;color:var(--blued);line-height:1.18}
+.f1-tier{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--blued);padding:3px 9px;border-radius:999px;background:var(--blued-tint);border:1px solid rgba(27,62,110,.2)}
+.f1-copy{font-size:12.5px;color:var(--ink-2);margin:6px auto 0;max-width:34ch;line-height:1.55}
+.f1-grad{display:block;font-size:19.5px;font-weight:800;color:var(--ink);margin-top:4px}
+.f1-major{display:block;font-size:11px;font-weight:600;color:var(--gold);margin-top:1px}
+
+/* Thanh Big-Date & Địa điểm tinh gọn */
+.bigdate-row{margin-top:14px;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd-c{text-align:center}
+.bd-c+.bd-c{border-left:1px solid var(--line);padding-left:10px}
+.bd-l{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin-bottom:5px}
+.bd-pair{display:inline-flex;align-items:center;gap:3px}
+.bd-d{display:inline-grid;place-items:center;width:24px;height:30px;border-radius:5px;
+  background:linear-gradient(180deg,#f5f7fa 0%,#e9edf2 49%,#dce1e9 50%,#edf0f4 100%);
+  color:var(--blued);font-family:var(--mono);font-size:16px;font-weight:700;border:1px solid rgba(27,62,110,.22);
+  box-shadow:0 2px 5px rgba(20,35,58,.08)}
+.bd-s{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:700}
+.bd-sub{display:block;font-size:11px;color:var(--ink-2);margin-top:4px}
+
+.venue-strip{margin-top:9px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.venue-strip b{display:block;font-size:13.5px;color:var(--ink)}
+.venue-strip small{display:block;font-size:11px;color:var(--mut)}
+
+/* =====================================================================
+   MẶT 02 — VÀNH XOAY CHƯƠNG GIỜ GMT (ROTATING CHAPTER-RING BEZEL)
+   ===================================================================== */
+.bezel-wrap{margin-top:12px;padding:16px 14px}
+.gmt-stage{position:relative;width:min(74vw,268px);aspect-ratio:1;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.gmt-stage.grabbing{cursor:grabbing}
+.gmt-svg{width:100%;height:100%;display:block;overflow:visible}
+#gmtWheel{transform-origin:135px 135px;will-change:transform}
+
+.gmt-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.gmt-time{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--blued);line-height:1;font-variant-numeric:tabular-nums}
+.gmt-pill{margin-top:6px;padding:3px 10px;border-radius:999px;font-family:var(--mono);font-size:8.8px;font-weight:700;letter-spacing:.08em;
+  color:var(--emerald);background:rgba(15,109,92,.1);border:1px solid rgba(15,109,92,.3)}
+.gmt-pill.busy{color:var(--ruby);background:rgba(164,40,59,.1);border-color:rgba(164,40,59,.3)}
+
+.gmt-note{margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--dial-hi);border-left:2.5px solid var(--blued);font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.gmt-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.gp-btn{padding:8px 5px;border-radius:10px;background:var(--dial-2);border:1px solid var(--line);text-align:center;transition:all .2s}
+.gp-btn[aria-pressed=true]{background:var(--blued);border-color:var(--blued);color:#f3f6fa}
+.gp-btn span{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold)}
+.gp-btn[aria-pressed=true] span{color:#e6c98e}
+.gp-btn b{display:block;font-size:11px;margin-top:1px}
+
+.cd-strip{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr)}
+.cd-c{padding:10px 4px;text-align:center}
+.cd-c+.cd-c{border-left:1px solid var(--line)}
+.cd-c b{display:block;font-family:var(--mono);font-size:18px;font-weight:700;color:var(--blued);font-variant-numeric:tabular-nums;line-height:1.1}
+.cd-c span{display:block;font-size:9px;color:var(--mut);text-transform:uppercase;margin-top:2px;letter-spacing:.08em}
+
+.venue-card{margin-top:10px;padding:15px}
+.venue-card h3{font-size:18px;font-weight:800;color:var(--ink);margin-top:3px}
+.venue-card p{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.vc-tip{margin-top:8px;padding:8px 10px;border-radius:9px;background:var(--blued-tint);font-size:11.5px;color:var(--blued);line-height:1.45}
+
+/* =====================================================================
+   MẶT 03 — ĐĨA KHẨU ĐỘ XOAY 90° (GENEVA STAR-WHEEL · 2023–2027)
+   ===================================================================== */
+.star-stage{position:relative;margin-top:12px;padding:16px 14px 14px;text-align:center}
+.star-wheel-box{position:relative;width:min(76vw,292px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* Vành đĩa cơ học khắc 4 năm xoay thật 90° mỗi bước */
+.star-ring-svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .72s cubic-bezier(.25,1.18,.4,1);will-change:transform}
+/* Mũi tên định vị năm trên đỉnh 12 giờ */
+.star-pin{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--ruby);z-index:4}
+
+/* Ống kính phóng đại Cyclops chứa ảnh kỷ niệm */
+.cyclops-frame{position:relative;z-index:2;width:68%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  border:3px solid #fff;box-shadow:0 16px 34px rgba(20,35,58,.2),0 0 0 1px rgba(27,62,110,.22);background:#cfd6df;cursor:zoom-in}
+.cyclops-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .48s var(--ease),opacity .32s ease}
+.cyclops-frame.turn img{transform:scale(.88) rotate(-14deg);opacity:0}
+
+.star-meta{margin-top:12px}
+.star-meta small{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--gold)}
+.star-meta strong{display:block;font-size:17px;color:var(--ink);margin-top:2px}
+.star-meta p{font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.55;max-width:36ch;margin-inline:auto}
+
+.star-ctrls{display:flex;align-items:center;gap:8px;margin-top:12px}
+.sc-arrow{width:36px;height:36px;border-radius:50%;background:var(--dial-hi);border:1px solid var(--line-hi);color:var(--blued);font-weight:700;flex:none}
+.sc-years{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sy-btn{padding:7px 4px;border-radius:9px;background:var(--dial-2);border:1px solid var(--line);font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink-2);transition:all .2s}
+.sy-btn[aria-selected=true]{background:var(--blued);border-color:var(--blued);color:#fff}
+
+/* Cầu Cân Bằng Tri Ân gắn 3 Trục Chân Kính Hồng Ngọc */
+.bridge-plate{margin-top:11px;padding:14px}
+.ruby-bar{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ruby-bar::before{content:"";position:absolute;left:16%;right:16%;top:20px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);pointer-events:none}
+.rb-btn{position:relative;z-index:2;padding:9px 6px;border-radius:11px;background:var(--dial-hi);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .2s}
+.rb-btn[aria-pressed=true]{border-color:var(--ruby);background:rgba(164,40,59,.07)}
+.rb-gem{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#ff8fa0,var(--ruby) 65%,#6d1422);
+  border:1.5px solid var(--gold-hi);box-shadow:0 2px 6px rgba(164,40,59,.35)}
+.rb-btn span{font-size:11.5px;font-weight:700;color:var(--ink)}
+.rb-txt{margin-top:10px;font-size:12.5px;color:var(--ink-2);line-height:1.58}
+
+/* =====================================================================
+   MẶT 04 — MẶT ĐÁY KHẮC LASER & GHI DANH HẸN SẢNH
+   ===================================================================== */
+.caseback-form{margin-top:12px;padding:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:3px;border-radius:11px;background:var(--dial-2);border:1px solid var(--line)}
+.seg button{min-height:38px;border-radius:8px;font-size:12px;font-weight:700;color:var(--ink-2);transition:all .2s}
+.seg button[aria-pressed=true]{background:var(--blued);color:#fff}
+
+.f-sec{margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.f-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.f-lbl{display:block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.f-in{width:100%;margin-top:5px;padding:9px 11px;border-radius:10px;border:1px solid var(--line-hi);background:var(--dial-hi);font-size:13px;color:var(--ink);outline:0}
+.f-in:focus{border-color:var(--blued);background:#f5f7fa}
+
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line-hi);border-radius:999px;background:var(--dial-hi)}
+.stepper button{width:32px;height:32px;font-size:16px;font-weight:700;color:var(--blued)}
+.stepper b{min-width:22px;text-align:center;font-family:var(--mono);font-size:13.5px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line-hi);background:var(--dial-hi);color:var(--ink-2)}
+.chip[aria-pressed=true]{background:var(--blued);border-color:var(--blued);color:#fff}
+
+.sw-line{width:100%;margin-top:10px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--dial-hi);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.sw-line span{font-size:11.5px;color:var(--ink-2);line-height:1.38}
+.sw-pill{width:36px;height:20px;border-radius:999px;background:#b4beca;position:relative;flex:none;transition:background .2s}
+.sw-pill::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s var(--ease)}
+.sw-line[aria-pressed=true] .sw-pill{background:var(--emerald)}
+.sw-line[aria-pressed=true] .sw-pill::after{transform:translateX(16px)}
+
+.sig-box{position:relative;height:108px;margin-top:7px;border-radius:10px;border:1px solid var(--line-hi);
+  background:repeating-linear-gradient(transparent 0 24px,rgba(27,62,110,.05) 24px 25px),#f2f4f7;overflow:hidden}
+.sig-wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:rgba(20,30,44,.28)}
+.sig-cv{position:relative;z-index:2;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+
+/* Tấm khắc Laser xác nhận có tia sáng quét ngang */
+.engrave-res{margin-top:12px;padding:13px 14px;border-radius:12px;background:linear-gradient(135deg,#eef2f6,#dfe5ed);
+  border:1px solid rgba(27,62,110,.28);position:relative;overflow:hidden}
+.engrave-res::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:34%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),rgba(154,119,60,.4),transparent);transform:skewX(-18deg);pointer-events:none}
+.engrave-res.laser::after{animation:laserSweep .85s var(--ease)}
+@keyframes laserSweep{from{left:-40%}to{left:120%}}
+.engrave-res b{display:block;font-size:12.5px;color:var(--blued)}
+.engrave-res span{display:block;font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.45}
+
+.ledger{margin-top:12px;display:grid;gap:8px}
+.ld-row{padding:11px 13px;border-radius:12px;background:var(--dial);border:1px solid var(--line)}
+.ld-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ld-top b{font-size:13px;color:var(--blued)}
+.ld-top span{font-family:var(--mono);font-size:9px;color:var(--gold);background:var(--dial-hi);padding:2px 7px;border-radius:999px;font-weight:700}
+.ld-msg{font-size:12.5px;color:var(--ink-2);margin-top:4px;word-break:break-word}
+.ld-sig{display:block;max-width:155px;max-height:48px;margin-top:5px;padding:2px 5px;border-radius:6px;background:var(--dial-hi);border:1px solid var(--line);object-fit:contain}
+.ld-empty{text-align:center;font-size:11.5px;color:var(--mut);padding:8px 0}
+
+/* =====================================================================
+   THANH TRƯỢT LIQUID GLASS SÁNG CHUẨN iOS (VỊ TRÍ DUY NHẤT DÙNG BLUR)
+   ===================================================================== */
+.dock-wrap{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:220;
+  display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.dock{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:999px;
+  width:min(100%,452px);justify-content:space-between;
+  background:
+    radial-gradient(120% 150% at 14% -25%,rgba(255,255,255,.72),transparent 54%),
+    linear-gradient(180deg,rgba(245,248,252,.44) 0%,rgba(214,221,232,.28) 100%);
+  border:1px solid rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(22px) saturate(190%);
+  backdrop-filter:blur(22px) saturate(190%);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1.5px rgba(27,62,110,.14),0 14px 34px rgba(20,35,58,.18);
+  transition:transform .58s var(--ease) .26s,opacity .42s ease .26s}
+body.vault-locked .dock{opacity:0;transform:translateY(104px);pointer-events:none}
+.force-lite .dock{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(232,236,242,.96)}
+
+.dock-nav{position:relative;flex:1;display:grid;grid-template-columns:repeat(4,1fr);touch-action:none;user-select:none;-webkit-user-select:none}
+.dock-pill{position:absolute;top:0;bottom:0;left:0;width:25%;border-radius:999px;pointer-events:none;z-index:1;
+  background:radial-gradient(120% 120% at 30% 10%,rgba(255,255,255,.94),rgba(244,247,251,.62) 60%,rgba(222,229,238,.46) 100%);
+  border:1px solid #fff;
+  box-shadow:inset 0 1px 1px #fff,0 4px 12px rgba(20,35,58,.14);
+  transform:translate3d(var(--px,0px),0,0) scale(1);
+  transition:transform .46s cubic-bezier(.32,1.22,.6,1)}
+.dock-nav.dragging .dock-pill{transition:none;transform:translate3d(var(--px,0px),0,0) scale(1.06,1.08)}
+.dock-nav button{position:relative;z-index:2;padding:7px 2px;text-align:center;color:rgba(20,30,44,.6);transition:color .2s}
+.dock-nav button small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.12em;opacity:.75}
+.dock-nav button b{display:block;font-size:11px;font-weight:700;margin-top:1px}
+.dock-nav button[aria-selected=true]{color:var(--blued)}
+.dock-nav button[aria-selected=true] small{color:var(--gold);opacity:1}
+
+.dock-audio{width:34px;height:34px;flex:none;border-radius:50%;background:var(--blued);color:#fff;
+  font-family:var(--mono);font-size:12px;font-weight:700;display:grid;place-items:center}
+.dock-audio.off{background:rgba(27,62,110,.14);color:var(--blued)}
+
+/* ===== MODAL, TOAST, ADMIN ===== */
+.modal{position:fixed;inset:0;z-index:360;background:rgba(16,25,38,.9);
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.modal.open{display:flex}
+.modal img{max-width:100%;max-height:74vh;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);object-fit:contain;background:var(--dial)}
+.modal p{color:#eef2f7;font-size:13px;font-weight:600;text-align:center}
+
+#toast{position:fixed;left:50%;bottom:82px;transform:translate(-50%,14px);background:var(--blued);color:#f3f6fa;padding:9px 18px;border-radius:999px;
+  font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:390;max-width:90vw;text-align:center;box-shadow:0 10px 24px rgba(20,35,58,.25)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.admin{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);z-index:350;width:calc(100% - 28px);max-width:440px;
+  background:var(--dial-hi);color:var(--ink);padding:15px;border-radius:16px;border:1.5px solid var(--blued);box-shadow:0 20px 50px rgba(20,35,58,.28)}
+.a-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;color:var(--blued)}
+.a-row{display:flex;gap:8px;margin-top:8px}
+.admin input,.admin textarea{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line-hi);border-radius:9px;background:var(--dial);font-size:14px;color:var(--ink);outline:0}
+.admin textarea{display:none;width:100%;height:90px;margin-top:8px;resize:vertical}
+.admin.bulk textarea{display:block}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="vault-locked">
+
+<!-- Ảnh nền sáng bạch kim phủ dịu trên bg.jpg -->
+<div class="bg-stage" aria-hidden="true"><canvas id="bgCanvas" width="320" height="560"></canvas></div>
+<audio id="bgm" loop preload="none"></audio>
+
+<!-- ============ 0. BÌA THIỆP 3D BẠCH KIM NÉT MẢNH (CHẠM ĐÈ LÊN DÂY CÓT) ============ -->
+<div id="vault" class="vault" role="dialog" aria-label="Chạm giữ mặt kính sapphire để lên dây cót mở thiệp">
+  <div class="vault-shade" aria-hidden="true"></div>
+  <div class="vault-door door-l"><canvas id="gearLeft" class="door-cv"></canvas></div>
+  <div class="vault-door door-r"><canvas id="gearRight" class="door-cv"></canvas></div>
+
+  <div class="vault-ui">
+    <div class="v-top">
+      <div class="logo-clean" style="width:42px;height:42px"><img class="school-logo" src="logo.png" alt="" onerror="this.parentElement.hidden=true"></div>
+      <div class="v-meta">CALIBRE 2023–<span data-k="year">2027</span><br>LỄ TỐT NGHIỆP</div>
+    </div>
+
+    <!-- Mặt kính Sapphire trong suốt lộ Tourbillon nét mảnh ở giữa -->
+    <div id="holdZone" class="hold-zone" role="button" tabindex="0" aria-label="Chạm và giữ để lên dây cót mở thiệp">
+      <svg class="hold-svg" viewBox="0 0 214 214" aria-hidden="true">
+        <circle class="hold-pulse" cx="107" cy="107" r="97"/>
+        <circle class="hold-track" cx="107" cy="107" r="96"/>
+        <circle id="holdArc" class="hold-arc" cx="107" cy="107" r="96"/>
+      </svg>
+      <span id="holdReadout" class="hold-readout">GIỮ LÊN CÓT · 0%</span>
+    </div>
+
+    <div class="v-bot">
+      <div class="v-kicker">THƯ MỜI CHỤP ẢNH &amp; CHUNG VUI</div>
+      <h1 class="v-grad" data-k="graduate">Lê Trọng Nguyễn</h1>
+      <div class="v-guest-line">Kính mời <strong id="vGuest">Bạn thân mến</strong></div>
+      <p id="vHint" class="v-hint">Chạm giữ vòng kính Tourbillon giữa bìa để lên dây cót mở thiệp</p>
+      <button id="vQuick" class="v-skip" type="button">Hoặc chạm mở nhanh</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ KHÔNG GIAN 3D BÊN TRONG (4 BIẾN CHỨNG XOAY KHỐI) ============ -->
+<main class="chamber">
+  <div id="stageRig" class="stage-rig">
+
+    <!-- ============ MẶT 01: MẶT SỐ MEN SỨ LẬP THỂ ============ -->
+    <section id="face0" class="plane" data-state="active">
+      <div class="plane-inner">
+        <div class="f1-top">
+          <div class="f1-brand">
+            <div class="logo-clean"><img class="school-logo" src="logo.png" alt="" onerror="this.parentElement.hidden=true"></div>
+            <div>
+              <b>CALIBRE 2023–<span data-k="year">2027</span></b>
+              <small data-k="school">Trường Đại học Văn Hiến</small>
+            </div>
+          </div>
+          <button id="shareBtn" class="btn" type="button" style="min-height:32px;padding:0 12px;font-size:11.5px">Chia sẻ</button>
+        </div>
+
+        <h1 id="heroTitle" class="hero-title"><span id="heroTitleIn">Thư Mời Lễ Tốt Nghiệp</span></h1>
+
+        <!-- Mặt Số Men Sứ 3D nổi trực tiếp không khung hộp -->
+        <div id="porcelainDial" class="porcelain-dial">
+          <svg class="dial-tracks-svg" viewBox="0 0 300 300" aria-hidden="true">
+            <circle cx="150" cy="150" r="140" fill="none" stroke="rgba(27,62,110,.15)" stroke-width="1"/>
+            <g id="dialTicks"></g>
+            <!-- Kim giây thép xanh nung quét thực -->
+            <line id="dialSecHand" x1="150" y1="164" x2="150" y2="16" stroke="#1b3e6e" stroke-width="1.5" stroke-linecap="round" style="transform-origin:150px 150px"/>
+          </svg>
+
+          <div class="portrait-lens">
+            <span class="fb" id="monoFb">TN</span>
+            <img id="pPhoto" src="portrait.jpg" alt="Ảnh chân dung tân cử nhân" decoding="async" onerror="this.style.display='none'">
+            <div class="lens-glare" aria-hidden="true"></div>
+          </div>
+
+          <!-- Ô Lộ Cơ Vi Mô ở góc 6 giờ -->
+          <div class="micro-tourb" aria-hidden="true"><canvas id="microCv" width="96" height="96"></canvas></div>
+        </div>
+
+        <div class="f1-invite">
+          <div class="f1-k">Trân trọng kính mời</div>
+          <div class="f1-guest-row">
+            <strong id="pGuest" class="f1-guest">Bạn thân mến</strong>
+            <span id="pClass" class="f1-tier">Khách mời</span>
+          </div>
+          <p class="f1-copy">
+            Ghé sảnh chụp ảnh &amp; chung vui Lễ Tốt Nghiệp của Tân cử nhân
+            <strong class="f1-grad" data-k="graduate">Lê Trọng Nguyễn</strong>
+            <span class="f1-major">Ngành <span data-k="major">Luật Kinh Tế</span></span>
+          </p>
+        </div>
+
+        <div class="plate bigdate-row">
+          <div class="bd-c">
+            <span class="bd-l">Ngày làm lễ</span>
+            <div id="bdDate" class="bd-pair">
+              <span class="bd-d">2</span><span class="bd-d">1</span><span class="bd-s">/</span><span class="bd-d">1</span><span class="bd-d">1</span>
+            </div>
+            <span id="bdWeek" class="bd-sub">Chủ Nhật · 2027</span>
+          </div>
+          <div class="bd-c">
+            <span class="bd-l">Giờ hẹn sảnh</span>
+            <div id="bdTime" class="bd-pair">
+              <span class="bd-d">0</span><span class="bd-d">9</span><span class="bd-s">:</span><span class="bd-d">3</span><span class="bd-d">0</span>
+            </div>
+            <span class="bd-sub">Đợt 2 từ 11:15</span>
+          </div>
+        </div>
+
+        <div class="plate venue-strip">
+          <div>
+            <b data-k="venue">Nhà Hát Hòa Bình</b>
+            <small>Sảnh chính · <span data-k="address">240 Đường 3/2, Hòa Hưng, TP.HCM</span></small>
+          </div>
+          <button class="btn primary" type="button" data-face="1" style="min-height:34px;padding:0 12px;font-size:11.5px;flex:none">Vành giờ →</button>
+        </div>
+
+        <div class="btn-row" style="justify-content:center">
+          <button id="saveCardBtn" class="btn primary" type="button">Lưu chứng nhận</button>
+          <button id="storyBtn" class="btn" type="button">Story 9:16</button>
+          <button class="btn" type="button" data-face="3">Hẹn chụp ảnh →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MẶT 02: VÀNH XOAY CHƯƠNG GIỜ GMT (SẢNH HẸN) ============ -->
+    <section id="face1" class="plane" data-state="next">
+      <div class="plane-inner">
+        <span class="kicker"><i></i>Biến chứng 02 · Vành xoay giờ sảnh</span>
+        <h2 class="h2">Xoay vành chọn khung giờ</h2>
+        <p class="hint">Chạm kéo trực tiếp đĩa thời gian để xoay giờ cần xem lên dưới mũi tên đỏ trên đỉnh 12 giờ.</p>
+
+        <div class="plate bezel-wrap">
+          <div id="gmtStage" class="gmt-stage">
+            <svg class="gmt-svg" viewBox="0 0 270 270" aria-label="Đĩa xoay khung giờ sáng lễ từ 09:00 đến 12:30">
+              <!-- Khung cố định + Mũi tên đỏ đỉnh 12 giờ -->
+              <circle cx="135" cy="135" r="126" fill="#eef1f5" stroke="rgba(27,62,110,.18)" stroke-width="1.5"/>
+              <polygon points="135,18 128,4 142,4" fill="#a4283b"/>
+
+              <!-- ĐĨA XOAY THẬT (GMT CHAPTER WHEEL) -->
+              <g id="gmtWheel">
+                <circle cx="135" cy="135" r="110" fill="none" stroke="rgba(27,62,110,.1)" stroke-width="14"/>
+                <!-- Cung màu Đợt 1 (09:30–10:00), Lễ trong phòng (10:00–11:15), Đợt 2 (11:15–12:30) -->
+                <path id="gArc1" fill="none" stroke="#0f6d5c" stroke-width="14" stroke-linecap="butt"/>
+                <path id="gArc2" fill="none" stroke="#a4283b" stroke-width="8" stroke-dasharray="4 4" opacity=".68"/>
+                <path id="gArc3" fill="none" stroke="#0f6d5c" stroke-width="14" stroke-linecap="butt"/>
+                <g id="gmtRingMarks"></g>
+              </g>
+
+              <!-- Mặt số trung tâm cố định -->
+              <circle cx="135" cy="135" r="76" fill="#e6e9ee" stroke="rgba(154,119,60,.45)" stroke-width="1.2"/>
+            </svg>
+
+            <div class="gmt-center">
+              <strong id="gmtTime" class="gmt-time">09:30</strong>
+              <span id="gmtPill" class="gmt-pill">ĐỢT 1 · NGOÀI SẢNH</span>
+            </div>
+          </div>
+
+          <div id="gmtNote" class="gmt-note"></div>
+          <div id="gmtPresets" class="gmt-presets" role="group" aria-label="Chọn nhanh khung giờ"></div>
+        </div>
+
+        <div class="plate cd-strip" aria-live="off">
+          <div class="cd-c"><b id="cdD">000</b><span>Ngày</span></div>
+          <div class="cd-c"><b id="cdH">00</b><span>Giờ</span></div>
+          <div class="cd-c"><b id="cdM">00</b><span>Phút</span></div>
+          <div class="cd-c"><b id="cdS">00</b><span>Giây</span></div>
+        </div>
+
+        <div class="plate venue-card">
+          <span class="f-lbl" style="color:var(--gold)">Điểm hẹn chụp ảnh · Sảnh chính</span>
+          <h3 data-k="venue">Nhà Hát Hòa Bình</h3>
+          <p data-k="address">240 Đường 3/2, Hòa Hưng, TP.HCM</p>
+          <div class="vc-tip">Gặp gỡ, nhận hoa và chụp ảnh lưu niệm tại sảnh &amp; sân trước (khách mời không cần vào hội trường). Bãi giữ xe ngay cổng 240 Đường 3/2.</div>
+          <div class="btn-row" style="margin-top:11px">
+            <a id="mapBtn" class="btn primary" href="https://maps.app.goo.gl/aqQmzZK9TjaQgQw47" target="_blank" rel="noopener">Mở Google Maps</a>
+            <button id="icsBtn" class="btn" type="button">Lưu lịch</button>
+            <a id="telBtn" class="btn" href="tel:0909123456">Gọi điện</a>
+            <button id="copyBtn" class="btn" type="button">Sao chép</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MẶT 03: ĐĨA KHẨU ĐỘ XOAY 90° (2023–2027) & CẦU HỒNG NGỌC ============ -->
+    <section id="face2" class="plane" data-state="next">
+      <div class="plane-inner">
+        <span class="kicker"><i></i>Biến chứng 03 · Đĩa niên khóa 90°</span>
+        <h2 class="h2">Bốn vòng xoay thanh xuân</h2>
+        <p class="hint">Vuốt ngang trên đĩa ảnh hoặc chọn năm để vành cơ khí xoay 90°, chạm ảnh để phóng to.</p>
+
+        <div class="plate star-stage">
+          <div id="starWheelBox" class="star-wheel-box">
+            <div class="star-pin" aria-hidden="true"></div>
+            <svg id="starRingSvg" class="star-ring-svg" viewBox="0 0 300 300" aria-hidden="true">
+              <circle cx="150" cy="150" r="142" fill="#eef1f5" stroke="rgba(27,62,110,.2)" stroke-width="1.5"/>
+              <circle cx="150" cy="150" r="112" fill="none" stroke="rgba(154,119,60,.4)" stroke-width="1" stroke-dasharray="3 3"/>
+              <!-- 4 Mốc năm đặt đúng 4 góc 0°, 90°, 180°, 270° -->
+              <text x="150" y="29"  text-anchor="middle" fill="#1b3e6e" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700">2023</text>
+              <text x="150" y="29"  text-anchor="middle" fill="#1b3e6e" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" transform="rotate(90 150 150)">2024</text>
+              <text x="150" y="29"  text-anchor="middle" fill="#1b3e6e" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" transform="rotate(180 150 150)">2025</text>
+              <text x="150" y="29"  text-anchor="middle" fill="#1b3e6e" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" transform="rotate(270 150 150)">2027</text>
+              <g id="starTicks"></g>
+            </svg>
+
+            <div id="cyclopsFrame" class="cyclops-frame" role="button" tabindex="0" aria-label="Chạm để phóng to ảnh">
+              <img id="starImg" src="photo1.jpg" alt="Ảnh kỷ niệm" decoding="async" onerror="this.style.display='none'">
+            </div>
+          </div>
+
+          <div class="star-meta">
+            <small id="starTag">NIÊN KHÓA 01 / 04 · 2023</small>
+            <strong id="starCap">Ngày đầu nhập trường</strong>
+            <p id="starDesc"></p>
+          </div>
+
+          <div class="star-ctrls">
+            <button id="starPrev" class="sc-arrow" type="button" aria-label="Năm trước">←</button>
+            <div id="starYears" class="sc-years" role="tablist" aria-label="Chọn năm"></div>
+            <button id="starNext" class="sc-arrow" type="button" aria-label="Năm tiếp">→</button>
+          </div>
+        </div>
+
+        <!-- Cầu Cân Bằng Tri Ân gắn 3 Trục Chân Kính Hồng Ngọc -->
+        <div class="plate bridge-plate">
+          <span class="f-lbl" style="color:var(--gold)">Cầu chân kính hồng ngọc · Lời tri ân</span>
+          <div id="rubyBar" class="ruby-bar" role="group" aria-label="Chọn lời tri ân"></div>
+          <p id="rubyTxt" class="rb-txt"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MẶT 04: MẶT ĐÁY KHẮC LASER & GHI DANH SẢNH ============ -->
+    <section id="face3" class="plane" data-state="next">
+      <div class="plane-inner">
+        <span class="kicker"><i></i>Biến chứng 04 · Mặt đáy khắc laser</span>
+        <h2 class="h2">Ghi danh hẹn chụp ảnh</h2>
+        <p class="hint">Báo trước khung giờ dự kiến ghé sảnh để mình canh giờ ra đón chụp ảnh không bị lỡ nhau.</p>
+
+        <form id="regForm" class="plate caseback-form">
+          <div class="seg" role="group" aria-label="Xác nhận tham dự">
+            <button id="rYes" type="button" aria-pressed="true">Ghé sảnh chụp ảnh</button>
+            <button id="rNo" type="button" aria-pressed="false">Chúc mừng từ xa</button>
+          </div>
+
+          <div id="rMore">
+            <div class="f-sec">
+              <div class="f-row">
+                <span class="f-lbl">Đi cùng thêm</span>
+                <div class="stepper">
+                  <button id="rMinus" type="button" aria-label="Giảm">−</button>
+                  <b id="rNum">0</b>
+                  <button id="rPlus" type="button" aria-label="Tăng">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="f-sec">
+              <span class="f-lbl">Khung giờ dự kiến ghé sảnh</span>
+              <div id="slotChips" class="chips" role="group"></div>
+            </div>
+
+            <button id="photoSw" class="sw-line" type="button" aria-pressed="true">
+              <span>Nhắc mình gửi lại link ảnh gốc chụp chung sau lễ</span>
+              <i class="sw-pill" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="f-sec">
+            <span class="f-lbl">Tên hiển thị &amp; Vai trò</span>
+            <input id="guestIn" class="f-in" maxlength="40" placeholder="Tên của bạn">
+            <div id="roleChips" class="chips" role="group"></div>
+          </div>
+
+          <div class="f-sec">
+            <span class="f-lbl">Lời chúc kỷ niệm</span>
+            <textarea id="noteIn" class="f-in" style="min-height:66px;resize:none" maxlength="140" placeholder="Gửi đôi dòng chúc mừng tới tân cử nhân…"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px">
+              <button id="sigToggle" type="button" style="font-size:11.5px;font-weight:700;color:var(--blued);text-decoration:underline">+ Thêm chữ ký mực xanh</button>
+              <span id="noteCnt" style="font-family:var(--mono);font-size:10px;color:var(--mut)">0/140</span>
+            </div>
+            <div id="sigWrap" hidden>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                <span class="f-lbl">Ký mực thép xanh nung</span>
+                <button id="sigClear" type="button" style="font-size:11px;color:var(--mut);text-decoration:underline">Ký lại</button>
+              </div>
+              <div class="sig-box">
+                <div id="sigWm" class="sig-wm">KÝ TÊN TẠI ĐÂY</div>
+                <canvas id="sigCanvas" class="sig-cv" aria-label="Bảng ký tay"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <button id="regSubmit" class="btn primary full" type="submit" style="margin-top:14px">Khắc tên hẹn gặp &amp; Gửi lưu bút</button>
+
+          <div id="engraveRes" class="engrave-res" hidden>
+            <b>✓ Đã khắc ghi nhận vào sổ hẹn sảnh</b>
+            <span id="engraveMsg"></span>
+            <div class="btn-row" style="margin-top:9px">
+              <button id="dlCard2" class="btn primary" type="button" style="min-height:34px;font-size:11.5px">Tải chứng nhận</button>
+              <button id="dlStory2" class="btn" type="button" style="min-height:34px;font-size:11.5px">Story 9:16</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="ledger" class="ledger"></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ============ THANH TRƯỢT LIQUID GLASS SÁNG CHUẨN iOS ============ -->
+<div class="dock-wrap">
+  <div class="dock">
+    <nav id="dockNav" class="dock-nav" role="tablist" aria-label="Thanh trượt xoay mặt thiệp 3D">
+      <div id="dockPill" class="dock-pill" aria-hidden="true"></div>
+      <button type="button" role="tab" data-idx="0" aria-selected="true"><small>01</small><b>Mặt số</b></button>
+      <button type="button" role="tab" data-idx="1" aria-selected="false"><small>02</small><b>Vành giờ</b></button>
+      <button type="button" role="tab" data-idx="2" aria-selected="false"><small>03</small><b>4 Năm</b></button>
+      <button type="button" role="tab" data-idx="3" aria-selected="false"><small>04</small><b>Ghi danh</b></button>
+    </nav>
+    <button id="audioBtn" class="dock-audio off" type="button" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false">♪</button>
+  </div>
+</div>
+
+<!-- Modal xem trước ảnh xuất -->
+<div id="exportModal" class="modal" role="dialog" aria-label="Xem trước ảnh tải về">
+  <img id="exportPreview" alt="Ảnh tải về">
+  <div class="btn-row" style="margin-top:0;justify-content:center">
+    <button id="exportDl" class="btn primary" type="button">Tải ảnh về máy</button>
+    <button id="exportShare" class="btn gold" type="button">Chia sẻ ngay</button>
+    <button id="exportClose" class="btn" type="button">Đóng</button>
+  </div>
+</div>
+
+<!-- Lightbox phóng to ảnh -->
+<div id="lb" class="modal" role="dialog" aria-label="Xem ảnh phóng to">
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <button id="lbClose" class="btn" type="button">Đóng ảnh</button>
+</div>
+
+<div id="toast" role="status"></div>
+
+<!-- Bảng tạo link mời riêng (?admin=1) -->
+<div id="admin" class="admin" hidden>
+  <div class="a-head"><span>Tạo link mời riêng</span><button id="aClose" type="button" style="color:var(--blued);font-weight:700">Đóng</button></div>
+  <div class="a-row"><input id="aName" placeholder="Tên khách (VD: Chị Lan)"><input id="aClass" placeholder="Hạng (VD: Gia đình)" style="max-width:145px"></div>
+  <textarea id="aBulk" placeholder="Mỗi dòng một khách: Tên | Hạng (bỏ trống = Khách mời)"></textarea>
+  <div class="a-row"><button id="aCopy" class="btn primary" type="button" style="flex:1">Copy link</button><button id="aToggle" class="btn" type="button">Hàng loạt</button></div>
+</div>
+
+<script>
+/* =====================================================================
+   ⚙️  CẤU HÌNH — SỬA MỌI THÔNG TIN TẠI ĐÂY
+   ===================================================================== */
+const CONFIG = {
+  graduate:  'Lê Trọng Nguyễn',
+  firstName: 'Nguyễn',
+  major:     'Luật Kinh Tế',
+  school:    'Trường Đại học Văn Hiến',
+  year:      2027,
+
+  start:   '2027-11-21T09:30:00+07:00',
+  durationHours: 3,
+  venue:   'Nhà Hát Hòa Bình',
+  address: '240 Đường 3/2, Hòa Hưng, TP.HCM',
+  mapUrl:  'https://maps.app.goo.gl/aqQmzZK9TjaQgQw47',
+  phone:   '0909123456',
+
+  defaultGuest: 'Bạn thân mến',
+  guestClass:   'Khách mời',
+
+  logo:    'logo.png',
+  bgImage: 'bg.jpg',
+  photo:   'portrait.jpg',
+
+  photos: [
+    { y: '2023', src: 'photo1.jpg', cap: 'Ngày đầu nhập trường',      desc: 'Lần đầu bước vào giảng đường, làm quen với nền tảng pháp lý đầu tiên và định hình mục tiêu bốn năm.' },
+    { y: '2024', src: 'photo2.jpg', cap: 'Những người bạn đồng hành', desc: 'Những buổi thảo luận nhóm, mùa thi căng thẳng và sự gắn kết bền chặt cùng bạn bè đồng môn.' },
+    { y: '2025', src: 'photo3.jpg', cap: 'Mùa thi & Kỳ thực tập',     desc: 'Bước ra ngoài trang sách qua các dự án học thuật và kỳ thực tập thực tế, rèn luyện sự điềm tĩnh.' },
+    { y: '2027', src: 'photo4.jpg', cap: 'Ngày khoác áo cử nhân',     desc: 'Cột mốc hoàn thành chặng đường đại học và sẵn sàng bước sang chương sự nghiệp mới.' }
+  ],
+
+  tributes: [
+    { name: 'Gia đình', text: 'Xin gửi lời cảm ơn sâu sắc nhất đến gia đình vì luôn tin tưởng và là điểm tựa vững vàng trong suốt những năm tháng học tập.' },
+    { name: 'Thầy cô',  text: 'Trân trọng cảm ơn quý thầy cô ngành Luật Kinh Tế đã tận tâm truyền đạt kiến thức chuyên môn và bản lĩnh nghề nghiệp.' },
+    { name: 'Bạn bè',   text: 'Cảm ơn những người bạn đã đồng hành qua từng học kỳ, từng mùa thi để tạo nên bốn năm thanh xuân trọn vẹn. Hẹn gặp tại sảnh Hòa Bình!' }
+  ],
+
+  music: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3',
+  musicVolume: 0.2,
+
+  wishEndpoint: '',
+  token: 'doi-chuoi-bi-mat-cua-ban'
+};
+
+const EFFECTS = { sfx: true, gyroscope: true, vibrate: true };
+
+/* =====================================================================
+   CORE HELPERS
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const setTxt = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+const NS = 'PLAT3D_V6_';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(NS + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch {} }
+};
+const params = new URLSearchParams(location.search);
+const startAt = new Date(CONFIG.start);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const forceLite = params.get('lite') === '1';
+if (forceLite) document.documentElement.classList.add('force-lite');
+const calm = forceLite || reduced;
+
+const buzz = p => { if (EFFECTS.vibrate) try { if (navigator.vibrate) navigator.vibrate(p); } catch {} };
+let toastT;
+function toast(msg) { const t = $('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = Object.assign(document.createElement('textarea'), { value: text }); document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+}
+
+function fitHeroTitle() {
+  const wrap = $('heroTitle'), inner = $('heroTitleIn');
+  if (!wrap || !inner || !wrap.clientWidth) return;
+  const avail = wrap.clientWidth;
+  let fs = 32;
+  wrap.style.fontSize = fs + 'px';
+  while (inner.getBoundingClientRect().width > avail && fs > 17) { fs -= 0.5; wrap.style.fontSize = fs + 'px'; }
+}
+
+/* ---------- Đổ dữ liệu & Logo ---------- */
+$$('[data-k]').forEach(el => { if (CONFIG[el.dataset.k] !== undefined) el.textContent = CONFIG[el.dataset.k]; });
+if ($('pPhoto')) $('pPhoto').src = CONFIG.photo;
+setTxt('monoFb', CONFIG.graduate.trim().split(/\s+/).slice(-2).map(w => w[0]).join('').toUpperCase());
+if ($('mapBtn')) $('mapBtn').href = CONFIG.mapUrl;
+if ($('telBtn')) $('telBtn').href = 'tel:' + CONFIG.phone;
+
+const logoImgCache = new Image();
+let logoLoaded = false;
+if (CONFIG.logo) {
+  logoImgCache.onload = () => { logoLoaded = true; };
+  logoImgCache.src = CONFIG.logo;
+  $$('.school-logo').forEach(img => {
+    if (img.getAttribute('src') !== CONFIG.logo) img.src = CONFIG.logo;
+    img.onerror = () => { if (img.parentElement) img.parentElement.hidden = true; };
+    if (img.complete && img.naturalWidth === 0 && img.parentElement) img.parentElement.hidden = true;
+  });
+} else $$('.logo-clean').forEach(b => b.hidden = true);
+
+const P = Object.fromEntries(new Intl.DateTimeFormat('vi-VN', {
+  timeZone: 'Asia/Ho_Chi_Minh', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+}).formatToParts(startAt).map(p => [p.type, p.value]));
+const timeStr = `${P.hour}:${P.minute}`;
+const dmyStr = `${P.day}/${P.month}/${P.year}`;
+const todayStr = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
+
+setTxt('bdWeek', `${P.weekday} · ${P.year}`);
+if ($('bdDate')) {
+  const b = $('bdDate').querySelectorAll('.bd-d');
+  if (b.length === 4) [P.day[0], P.day[1], P.month[0], P.month[1]].forEach((ch, i) => b[i].textContent = ch);
+}
+if ($('bdTime')) {
+  const b = $('bdTime').querySelectorAll('.bd-d');
+  if (b.length === 4) [P.hour[0], P.hour[1], P.minute[0], P.minute[1]].forEach((ch, i) => b[i].textContent = ch);
+}
+
+/* ---------- Khách mời (?khach=...&hang=...) ---------- */
+const clean = (v, n) => (v || '').trim().slice(0, n);
+const guestName = clean(params.get('khach'), 40);
+const guestClass = clean(params.get('hang'), 22) || CONFIG.guestClass;
+function renderGuest(name, tier) {
+  const g = name || CONFIG.defaultGuest, c = tier || guestClass;
+  setTxt('vGuest', g); setTxt('pGuest', g); setTxt('pClass', c);
+  if ($('guestIn') && !$('guestIn').dataset.ed) $('guestIn').value = name || '';
+}
+renderGuest(guestName, guestClass);
+if ($('guestIn')) $('guestIn').addEventListener('input', () => { $('guestIn').dataset.ed = '1'; });
+
+/* ---------- Admin (?admin=1) ---------- */
+if (params.get('admin') === '1' && $('admin')) $('admin').hidden = false;
+const baseUrl = location.origin + location.pathname;
+const linkFor = (n, h) => n ? `${baseUrl}?khach=${encodeURIComponent(n)}${h ? '&hang=' + encodeURIComponent(h) : ''}` : baseUrl;
+const syncPreview = () => renderGuest(clean($('aName') ? $('aName').value : '', 40), clean($('aClass') ? $('aClass').value : '', 22));
+if ($('aName')) $('aName').addEventListener('input', syncPreview);
+if ($('aClass')) $('aClass').addEventListener('input', syncPreview);
+if ($('aToggle')) $('aToggle').onclick = () => {
+  const b = $('admin').classList.toggle('bulk');
+  $('aToggle').textContent = b ? 'Từng link' : 'Hàng loạt';
+  $('aCopy').textContent = b ? 'Copy tất cả' : 'Copy link';
+};
+if ($('aCopy')) $('aCopy').onclick = async () => {
+  const text = $('admin').classList.contains('bulk')
+    ? $('aBulk').value.split('\n').map(s => s.trim()).filter(Boolean).map(l => { const [n, h] = l.split('|').map(x => x.trim()); return `${n}: ${linkFor(n, h)}`; }).join('\n')
+    : linkFor(clean($('aName').value, 40), clean($('aClass').value, 22));
+  await copy(text); toast('Đã sao chép đường link mời');
+};
+if ($('aClose')) $('aClose').onclick = () => { $('admin').hidden = true; renderGuest(guestName, guestClass); };
+
+/* ---------- Google Sheet ---------- */
+function send(data) {
+  if (!CONFIG.wishEndpoint) return;
+  const body = JSON.stringify({ token: CONFIG.token, guest: guestName || '(không tên)', proj: 'PLAT3D_V6', ...data });
+  try { fetch(CONFIG.wishEndpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {}); } catch {}
+}
+
+/* ---------- Âm thanh cơ khí tinh tế (Escapement, Detent, Chime) & Nhạc dịu ---------- */
+let ac = null, musicOn = store.get('music', true);
+const audio = $('bgm'), audioBtn = $('audioBtn');
+const paintAudio = () => {
+  if (!audioBtn || !audio) return;
+  const on = musicOn && !audio.paused;
+  audioBtn.classList.toggle('off', !on);
+  audioBtn.setAttribute('aria-pressed', String(on));
+};
+function initAc() {
+  if (!EFFECTS.sfx || reduced) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch {}
+}
+function playClick(freq, vol) {
+  if (!ac || !EFFECTS.sfx || reduced) return;
+  try {
+    const n = Math.floor(ac.sampleRate * .014), b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0);
+    for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    f.type = 'bandpass'; f.frequency.value = freq || 3600; f.Q.value = 4; g.gain.value = vol || .11;
+    s.buffer = b; s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
+  } catch {}
+}
+function playTone(f, d, v) {
+  if (!ac || !EFFECTS.sfx || reduced) return;
+  try {
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v || .04, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .03);
+  } catch {}
+}
+const sfx = {
+  wind(p)  { playClick(2800 + p * 2000, .1); playTone(880 + p * 440, .02, .016); },
+  unlock() { playTone(587.33, .28, .045); setTimeout(() => playTone(880, .42, .045), 115); },
+  detent() { playClick(3800, .1); },
+  laser()  { playTone(659.25, .22, .035); setTimeout(() => playTone(987.77, .34, .04), 95); }
+};
+function startBgm() {
+  if (!audio || !CONFIG.music || !musicOn) return;
+  if (!audio.src) audio.src = CONFIG.music;
+  audio.volume = CONFIG.musicVolume;
+  audio.play().then(paintAudio).catch(paintAudio);
+}
+if (audioBtn) audioBtn.onclick = () => {
+  initAc();
+  if (audio.paused) { musicOn = true; startBgm(); }
+  else { musicOn = false; audio.pause(); paintAudio(); }
+  store.set('music', musicOn);
+};
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && audio && !audio.paused) { audio.pause(); paintAudio(); }
+});
+
+/* =====================================================================
+   0. BỘ MÁY TOURBILLON NÉT MẢNH CHUẨN THỤY SĨ (TINH XẢO · KHÔNG RỐI)
+   ===================================================================== */
+function drawPrecisionRingGear(ctx, cx, cy, r, teeth, angle, strokeCol) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  const step = Math.PI * 2 / teeth;
+  ctx.beginPath();
+  for (let i = 0; i < teeth; i++) {
+    const a0 = i * step, a1 = a0 + step * .24, a2 = a0 + step * .5, a3 = a0 + step * .74;
+    ctx.lineTo(Math.cos(a0) * (r - 2.6), Math.sin(a0) * (r - 2.6));
+    ctx.lineTo(Math.cos(a1) * (r + 2.6), Math.sin(a1) * (r + 2.6));
+    ctx.lineTo(Math.cos(a2) * (r + 2.6), Math.sin(a2) * (r + 2.6));
+    ctx.lineTo(Math.cos(a3) * (r - 2.6), Math.sin(a3) * (r - 2.6));
+  }
+  ctx.closePath();
+  ctx.strokeStyle = strokeCol; ctx.lineWidth = .9; ctx.stroke();
+  /* Vòng trong nét mảnh */
+  ctx.beginPath(); ctx.arc(0, 0, r - 7, 0, Math.PI * 2);
+  ctx.strokeStyle = strokeCol; ctx.lineWidth = .65; ctx.stroke();
+  ctx.restore();
+}
+
+function drawTourbillonCore(ctx, cx, cy, R, cageAng, oscAng, charge) {
+  ctx.save();
+  ctx.translate(cx, cy);
+
+  /* 1) Dây tóc xanh thép nung co giãn đàn hồi */
+  ctx.beginPath();
+  const tight = 1 - charge * .2 + Math.sin(oscAng) * .045;
+  for (let t = 0; t < Math.PI * 6.5; t += .2) {
+    const rr = (R * .08 + t * R * .022) * tight;
+    const x = Math.cos(t) * rr, y = Math.sin(t) * rr;
+    if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = 'rgba(27,62,110,.62)'; ctx.lineWidth = .95; ctx.stroke();
+
+  /* 2) Bánh xe cân bằng dao động */
+  ctx.save();
+  ctx.rotate(oscAng);
+  ctx.beginPath(); ctx.arc(0, 0, R * .66, 0, Math.PI * 2);
+  ctx.strokeStyle = '#9a773c'; ctx.lineWidth = 1.8; ctx.stroke();
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3;
+    ctx.beginPath(); ctx.arc(Math.cos(a) * R * .66, Math.sin(a) * R * .66, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = '#9a773c'; ctx.fill();
+  }
+  ctx.restore();
+
+  /* 3) Lồng Tourbillon 3 chấu thanh mảnh xoay đều */
+  ctx.save();
+  ctx.rotate(cageAng);
+  ctx.beginPath(); ctx.arc(0, 0, R * .84, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(20,30,44,.42)'; ctx.lineWidth = 1; ctx.stroke();
+  for (let i = 0; i < 3; i++) {
+    const a = i * (Math.PI * 2 / 3);
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * R * .22, Math.sin(a) * R * .22);
+    ctx.lineTo(Math.cos(a) * R * .84, Math.sin(a) * R * .84);
+    ctx.strokeStyle = 'rgba(20,30,44,.55)'; ctx.lineWidth = 1.3; ctx.stroke();
+  }
+  ctx.restore();
+
+  /* 4) Trục chân kính hồng ngọc trung tâm */
+  ctx.beginPath(); ctx.arc(0, 0, 5.2, 0, Math.PI * 2); ctx.fillStyle = '#a4283b'; ctx.fill();
+  ctx.strokeStyle = '#c8a567'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(-1.6, -1.6, 1.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,228,232,.85)'; ctx.fill();
+
+  ctx.restore();
+}
+
+const cvL = $('gearLeft'), cvR = $('gearRight');
+let ctxL = null, ctxR = null, vW = 0, vH = 0;
+function resizeVaultCanvas() {
+  if (!cvL || !cvR) return;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  vW = innerWidth; vH = innerHeight;
+  const hw = Math.ceil(vW / 2);
+  cvL.width = Math.round(hw * dpr); cvL.height = Math.round(vH * dpr);
+  cvR.width = Math.round(hw * dpr); cvR.height = Math.round(vH * dpr);
+  ctxL = cvL.getContext('2d'); ctxL.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctxR = cvR.getContext('2d'); ctxR.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function drawCleanPlatinumCover(ctx, offX, W, H, ang, charge, now) {
+  ctx.save();
+  ctx.clearRect(0, 0, W / 2 + 2, H);
+  ctx.translate(-offX, 0);
+
+  const cx = W / 2, cy = H / 2, R = 96;
+
+  /* 1) Vân khắc Guilloché đồng tâm cực mảnh & thoáng mắt */
+  ctx.strokeStyle = 'rgba(27,62,110,.065)'; ctx.lineWidth = .75;
+  [124, 152, 186, 232].forEach(rad => { ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke(); });
+
+  /* 2) Vạch chia 60 phút sắc nét quanh vòng trung tâm */
+  for (let i = 0; i < 60; i++) {
+    const maj = i % 5 === 0, a = i * 6 * Math.PI / 180;
+    const r1 = maj ? 114 : 119, r2 = 124;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.sin(a) * r1, cy - Math.cos(a) * r1);
+    ctx.lineTo(cx + Math.sin(a) * r2, cy - Math.cos(a) * r2);
+    ctx.strokeStyle = maj ? 'rgba(27,62,110,.42)' : 'rgba(27,62,110,.16)';
+    ctx.lineWidth = maj ? 1.3 : .7; ctx.stroke();
+  }
+
+  /* 3) Một vòng bánh răng khung dây mảnh duy nhất chạy quanh chu vi lõi */
+  drawPrecisionRingGear(ctx, cx, cy, 108, 72, ang * .45, 'rgba(154,119,60,.45)');
+
+  /* 4) Hai chốt khóa mảnh trên/dưới khe cửa tự rút ra khi lên cót */
+  const slide = charge * 22;
+  ctx.fillStyle = charge > .9 ? '#0f6d5c' : '#1b3e6e';
+  ctx.fillRect(cx - 1.5, cy - 144 - slide, 3, 16);
+  ctx.fillRect(cx - 1.5, cy + 128 + slide, 3, 16);
+
+  /* 5) Cụm Tourbillon nét mảnh chính giữa */
+  const osc = Math.sin(now * (.0065 + charge * .016)) * (.55 + charge * .32);
+  drawTourbillonCore(ctx, cx, cy, R * .78, ang, osc, charge);
+
+  /* 6) Cặp kim thép xanh nung Breguet xoay về đúng mốc 09:30 khi đầy cót */
+  const hAng = (-Math.PI * .5 + (220 + charge * 65) * Math.PI / 180);
+  const mAng = (-Math.PI * .5 + (40 + charge * 140) * Math.PI / 180);
+  const drawHand = (rad, len, w) => {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rad);
+    ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(len, 0);
+    ctx.strokeStyle = '#1b3e6e'; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.restore();
+  };
+  drawHand(hAng, 44, 2.2);
+  drawHand(mAng, 64, 1.5);
+
+  ctx.restore();
+}
+
+let vaultOpened = false, holding = false, charge = 0, gearAng = 0, lastStep = 0, vaultRaf = 0;
+function updateHoldUI() {
+  const pct = Math.round(charge * 100);
+  setTxt('holdReadout', holding ? `ĐANG LÊN CÓT · ${pct}%` : `GIỮ LÊN CÓT · ${pct}%`);
+  if ($('holdArc')) $('holdArc').setAttribute('stroke-dashoffset', (603.2 * (1 - charge)).toFixed(1));
+}
+
+function openVaultDoors() {
+  if (vaultOpened) return;
+  vaultOpened = true; holding = false; charge = 1;
+  updateHoldUI();
+  enableGyroDefault();
+  initAc(); sfx.unlock(); buzz([16, 26, 16]);
+  if (CONFIG.music && musicOn) startBgm();
+
+  fitHeroTitle();
+  snapDockPill(0, false);
+  if ($('vault')) $('vault').classList.add('opened');
+  document.body.classList.remove('vault-locked');
+
+  setTimeout(() => {
+    cancelAnimationFrame(vaultRaf);
+    if ($('vault')) $('vault').hidden = true;
+    startFace0Engine();
+  }, 960);
+  if (!store.get('opened', false)) { store.set('opened', true); send({ kind: 'open' }); }
+}
+
+function stepVault(now) {
+  vaultRaf = 0;
+  if (vaultOpened && $('vault') && $('vault').hidden) return;
+  if (!vaultOpened) {
+    if (holding) {
+      charge = Math.min(1, charge + 0.018);
+      const st = Math.floor(charge * 14);
+      if (st > lastStep) { lastStep = st; sfx.wind(charge); buzz(5); }
+      updateHoldUI();
+      if (charge >= 1) { openVaultDoors(); return; }
+    } else if (charge > 0) {
+      charge = Math.max(0, charge - 0.03);
+      lastStep = Math.floor(charge * 14);
+      updateHoldUI();
+    }
+  }
+  gearAng += holding ? (.008 + charge * .085) : (charge > 0 ? -.04 : .005);
+  if (ctxL && ctxR) {
+    drawCleanPlatinumCover(ctxL, 0, vW, vH, gearAng, charge, now);
+    drawCleanPlatinumCover(ctxR, Math.ceil(vW / 2), vW, vH, gearAng, charge, now);
+  }
+  if (!calm || holding || charge > 0) vaultRaf = requestAnimationFrame(stepVault);
+}
+
+resizeVaultCanvas();
+addEventListener('resize', () => { resizeVaultCanvas(); fitHeroTitle(); snapDockPill(curFace, false); });
+vaultRaf = requestAnimationFrame(stepVault);
+
+const holdZone = $('holdZone');
+if (holdZone) {
+  let tDown = 0;
+  holdZone.addEventListener('contextmenu', e => e.preventDefault());
+  const startHold = e => {
+    if (vaultOpened) return;
+    e.preventDefault(); initAc(); holding = true; tDown = performance.now();
+    holdZone.classList.add('charging');
+    if (e.pointerId != null) try { holdZone.setPointerCapture(e.pointerId); } catch {}
+    if (!vaultRaf) vaultRaf = requestAnimationFrame(stepVault);
+  };
+  const stopHold = () => {
+    if (!holding || vaultOpened) return;
+    holding = false; holdZone.classList.remove('charging');
+    if (performance.now() - tDown < 300 && charge < .45) setTxt('vHint', 'Hãy chạm giữ yên khoảng 1 giây để vòng cót đầy 100% nhé');
+  };
+  holdZone.addEventListener('pointerdown', startHold);
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => holdZone.addEventListener(ev, stopHold));
+  holdZone.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !holding) startHold(e); });
+  holdZone.addEventListener('keyup', stopHold);
+}
+if ($('vQuick')) $('vQuick').onclick = () => {
+  if (vaultOpened) return;
+  initAc();
+  const t0 = performance.now(), c0 = charge;
+  (function fast(now) {
+    const k = Math.min(1, (now - t0) / 360);
+    charge = c0 + (1 - c0) * k; updateHoldUI(); gearAng += .055;
+    if (ctxL && ctxR) {
+      drawCleanPlatinumCover(ctxL, 0, vW, vH, gearAng, charge, now);
+      drawCleanPlatinumCover(ctxR, Math.ceil(vW / 2), vW, vH, gearAng, charge, now);
+    }
+    if (k < 1) requestAnimationFrame(fast); else openVaultDoors();
+  })(t0);
+};
+
+/* =====================================================================
+   CẢM BIẾN NGHIÊNG 3D MẶC ĐỊNH CHO KHÔNG GIAN BÊN TRONG
+   ===================================================================== */
+const stageRig = $('stageRig'), porcelainDial = $('porcelainDial');
+let gyroBound = false, hasGyro = false;
+function apply3DTilt(nx, ny) {
+  if (stageRig) {
+    stageRig.style.setProperty('--gry', (nx * 4.5).toFixed(2) + 'deg');
+    stageRig.style.setProperty('--grx', (-ny * 4.0).toFixed(2) + 'deg');
+  }
+  if (porcelainDial) {
+    porcelainDial.style.setProperty('--mx', (50 + nx * 36).toFixed(1) + '%');
+    porcelainDial.style.setProperty('--my', (45 + ny * 36).toFixed(1) + '%');
+    porcelainDial.style.setProperty('--sa', (20 + nx * 55).toFixed(1) + 'deg');
+  }
+}
+function attachGyro() {
+  if (gyroBound || !EFFECTS.gyroscope || calm || !('DeviceOrientationEvent' in window)) return;
+  gyroBound = true;
+  addEventListener('deviceorientation', e => {
+    if (e.gamma == null || e.beta == null) return;
+    hasGyro = true;
+    apply3DTilt(Math.max(-1, Math.min(1, e.gamma / 28)), Math.max(-1, Math.min(1, (e.beta - 42) / 28)));
+  }, true);
+}
+function enableGyroDefault() {
+  if (!EFFECTS.gyroscope || calm || !('DeviceOrientationEvent' in window)) return;
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') attachGyro(); }).catch(() => {});
+  } else attachGyro();
+}
+if (EFFECTS.gyroscope && !calm && 'DeviceOrientationEvent' in window && typeof DeviceOrientationEvent.requestPermission !== 'function') attachGyro();
+if (!calm) {
+  addEventListener('pointermove', e => {
+    if (hasGyro || !vaultOpened) return;
+    apply3DTilt((e.clientX / innerWidth - .5) * 2, (e.clientY / innerHeight - .5) * 2);
+  }, { passive: true });
+}
+
+/* =====================================================================
+   MẶT 01 — MẶT SỐ MEN SỨ & Ô LỘ CƠ VI MÔ 60FPS
+   ===================================================================== */
+(function buildDialTicks() {
+  const g = $('dialTicks'); if (!g) return;
+  for (let i = 0; i < 60; i++) {
+    const maj = i % 5 === 0, a = i * 6 * Math.PI / 180;
+    const r1 = maj ? 129 : 134, r2 = 139;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', (150 + Math.sin(a) * r1).toFixed(1)); l.setAttribute('y1', (150 - Math.cos(a) * r1).toFixed(1));
+    l.setAttribute('x2', (150 + Math.sin(a) * r2).toFixed(1)); l.setAttribute('y2', (150 - Math.cos(a) * r2).toFixed(1));
+    l.setAttribute('stroke', maj ? '#1b3e6e' : 'rgba(27,62,110,.25)'); l.setAttribute('stroke-width', maj ? '1.8' : '1');
+    g.appendChild(l);
+  }
+})();
+
+const microCv = $('microCv');
+const microCtx = microCv ? microCv.getContext('2d') : null;
+let f0Raf = 0, microAng = 0;
+function renderFace0(now) {
+  f0Raf = 0;
+  if (document.hidden || curFace !== 0 || !vaultOpened) return;
+  const sh = $('dialSecHand');
+  if (sh) sh.style.transform = `rotate(${((Date.now() % 60000) / 60000 * 360).toFixed(2)}deg)`;
+  if (microCtx && !calm) {
+    microAng += .022;
+    microCtx.clearRect(0, 0, 96, 96);
+    drawTourbillonCore(microCtx, 48, 48, 42, microAng, Math.sin(now * .0085) * .65, .2);
+  }
+  if (!calm) f0Raf = requestAnimationFrame(renderFace0);
+}
+function startFace0Engine() { if (!f0Raf && curFace === 0 && !document.hidden) f0Raf = requestAnimationFrame(renderFace0); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && vaultOpened && curFace === 0) startFace0Engine(); });
+
+/* =====================================================================
+   MẶT 02 — VÀNH XOAY CHƯƠNG GIỜ GMT (ĐĨA XOAY THẬT DƯỚI MŨI TÊN 12H)
+   ===================================================================== */
+const GMT_CX = 135, GMT_CY = 135, GMT_R = 110, GMT_MIN0 = 540, GMT_SPAN = 210; // 09:00..12:30 -> 240 độ vòng đĩa
+const GMT_DEG_SPAN = 240;
+function minToWheelDeg(m) { return ((m - GMT_MIN0) / GMT_SPAN) * GMT_DEG_SPAN; } // 0° ở 12h khi m=540
+function gmtPt(deg, rad) {
+  const a = (deg - 90) * Math.PI / 180;
+  return [GMT_CX + rad * Math.cos(a), GMT_CY + rad * Math.sin(a)];
+}
+function gmtArc(m1, m2) {
+  const d1 = minToWheelDeg(m1), d2 = minToWheelDeg(m2);
+  const [x1, y1] = gmtPt(d1, GMT_R), [x2, y2] = gmtPt(d2, GMT_R);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${GMT_R} ${GMT_R} 0 ${(d2 - d1) > 180 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+if ($('gArc1')) $('gArc1').setAttribute('d', gmtArc(570, 600));
+if ($('gArc2')) $('gArc2').setAttribute('d', gmtArc(600, 675));
+if ($('gArc3')) $('gArc3').setAttribute('d', gmtArc(675, 750));
+
+/* Khắc nhãn giờ chạy trực tiếp trên đĩa xoay */
+const gmtMarks = $('gmtRingMarks');
+if (gmtMarks) {
+  for (let m = GMT_MIN0; m <= GMT_MIN0 + GMT_SPAN; m += 15) {
+    const d = minToWheelDeg(m), maj = m % 30 === 0;
+    const [x1, y1] = gmtPt(d, maj ? 90 : 94), [x2, y2] = gmtPt(d, 102);
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', x1.toFixed(1)); l.setAttribute('y1', y1.toFixed(1));
+    l.setAttribute('x2', x2.toFixed(1)); l.setAttribute('y2', y2.toFixed(1));
+    l.setAttribute('stroke', maj ? '#1b3e6e' : 'rgba(27,62,110,.3)'); l.setAttribute('stroke-width', maj ? '1.6' : '1');
+    gmtMarks.appendChild(l);
+    if (maj) {
+      const [tx, ty] = gmtPt(d, 110);
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', tx.toFixed(1)); t.setAttribute('y', (ty + 3.5).toFixed(1));
+      t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#141e2c');
+      t.setAttribute('font-family', 'JetBrains Mono,monospace'); t.setAttribute('font-size', '9.5'); t.setAttribute('font-weight', '700');
+      t.setAttribute('transform', `rotate(${d.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})`);
+      t.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+      gmtMarks.appendChild(t);
+    }
+  }
+}
+
+let curGmtMin = 570, gmtLastZone = -1, gmtRaf = 0;
+function paintGmt(m, withSfx) {
+  curGmtMin = Math.max(GMT_MIN0, Math.min(GMT_MIN0 + GMT_SPAN, m));
+  const deg = -minToWheelDeg(curGmtMin);
+  if ($('gmtWheel')) $('gmtWheel').style.transform = `rotate(${deg.toFixed(2)}deg)`;
+  const r = Math.round(curGmtMin);
+  setTxt('gmtTime', `${String(Math.floor(r / 60)).padStart(2, '0')}:${String(r % 60).padStart(2, '0')}`);
+
+  let z = 0, busy = false, tag = '', note = '';
+  if (r < 570) {
+    z = 0; tag = 'CHUẨN BỊ ĐÓN KHÁCH';
+    note = 'Mình bắt đầu có mặt ở sảnh chính từ 09:30. Bãi giữ xe ngay cổng 240 Đường 3/2 mở sẵn từ sáng.';
+  } else if (r < 600) {
+    z = 1; tag = 'ĐỢT 1 · NGOÀI SẢNH';
+    note = '09:30 – 10:00: Mình đứng trực tiếp tại sảnh chính Nhà Hát Hòa Bình đón bạn bè, gia đình và chụp ảnh trước lễ.';
+  } else if (r < 675) {
+    z = 2; busy = true; tag = 'TRONG HỘI TRƯỜNG';
+    note = '10:00 – 11:15: Nghi thức trao bằng bên trong hội trường nên mình chưa ra sảnh ngay. Bạn nên ghé lúc 09:30 hoặc từ 11:15.';
+  } else {
+    z = 3; tag = 'ĐỢT 2 · CHỤP TỰ DO';
+    note = 'Từ 11:15 trở đi: Mình ra lại sảnh chính & sân trước, thoải mái chụp ảnh kỷ niệm và chung vui cùng mọi người.';
+  }
+  const pill = $('gmtPill'); if (pill) { pill.classList.toggle('busy', busy); pill.textContent = tag; }
+  setTxt('gmtNote', note);
+  if ($('gmtPresets')) {
+    Array.from($('gmtPresets').children).forEach((b, i) => {
+      const on = (i === 0 && r < 600) || (i === 1 && r >= 600 && r < 675) || (i === 2 && r >= 675);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  if (withSfx && z !== gmtLastZone) { gmtLastZone = z; sfx.detent(); buzz(7); }
+}
+
+function glideGmtTo(targetMin) {
+  cancelAnimationFrame(gmtRaf);
+  const from = curGmtMin, t0 = performance.now(), dur = 420;
+  (function run(now) {
+    const k = Math.min(1, (now - t0) / dur);
+    paintGmt(from + (targetMin - from) * (1 - Math.pow(1 - k, 3)), k >= 1);
+    if (k < 1) gmtRaf = requestAnimationFrame(run);
+  })(t0);
+}
+
+const GMT_PRESETS = [
+  { min: 570, time: '09:30', lbl: 'Chụp đợt 1' },
+  { min: 630, time: '10:30', lbl: 'Lễ trong phòng' },
+  { min: 675, time: '11:15', lbl: 'Chụp đợt 2' }
+];
+if ($('gmtPresets')) {
+  GMT_PRESETS.forEach(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'gp-btn';
+    b.innerHTML = `<span>${p.time}</span><b>${p.lbl}</b>`;
+    b.onclick = () => { initAc(); glideGmtTo(p.min); };
+    $('gmtPresets').appendChild(b);
+  });
+}
+paintGmt(570, false);
+
+/* Kéo xoay trực tiếp vành đĩa thời gian */
+const gmtStage = $('gmtStage');
+if (gmtStage) {
+  let gDrag = false, lastAng = 0;
+  const angleOf = e => {
+    const r = gmtStage.getBoundingClientRect();
+    return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+  };
+  gmtStage.addEventListener('pointerdown', e => {
+    initAc(); gDrag = true; lastAng = angleOf(e); gmtStage.classList.add('grabbing');
+    try { gmtStage.setPointerCapture(e.pointerId); } catch {}
+  });
+  gmtStage.addEventListener('pointermove', e => {
+    if (!gDrag) return;
+    const cur = angleOf(e);
+    let diff = cur - lastAng;
+    if (diff > 180) diff -= 360;
+    if (diff < -180) diff += 360;
+    lastAng = cur;
+    paintGmt(curGmtMin - (diff / GMT_DEG_SPAN) * GMT_SPAN, true);
+  });
+  const endGmt = () => { gDrag = false; gmtStage.classList.remove('grabbing'); };
+  gmtStage.addEventListener('pointerup', endGmt);
+  gmtStage.addEventListener('pointercancel', endGmt);
+}
+
+/* Đếm ngược & Tiện ích địa điểm */
+(function tickCd() {
+  const diff = startAt - Date.now();
+  if (diff <= 0) { ['cdD', 'cdH', 'cdM', 'cdS'].forEach(id => setTxt(id, '00')); return; }
+  const s = Math.floor(diff / 1000);
+  setTxt('cdD', String(Math.floor(s / 86400)).padStart(3, '0'));
+  setTxt('cdH', String(Math.floor(s % 86400 / 3600)).padStart(2, '0'));
+  setTxt('cdM', String(Math.floor(s % 3600 / 60)).padStart(2, '0'));
+  setTxt('cdS', String(s % 60).padStart(2, '0'));
+  setTimeout(tickCd, 1000 - Date.now() % 1000);
+})();
+if ($('copyBtn')) $('copyBtn').onclick = async () => { await copy(`${CONFIG.venue}, ${CONFIG.address}`); toast('Đã sao chép địa chỉ sảnh lễ'); };
+if ($('icsBtn')) $('icsBtn').onclick = () => {
+  const fmtUtc = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const endAt = new Date(startAt.getTime() + (CONFIG.durationHours || 3) * 3600000);
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CalibrePlatinum//VI', 'BEGIN:VEVENT',
+    `DTSTART:${fmtUtc(startAt)}`, `DTEND:${fmtUtc(endAt)}`,
+    `SUMMARY:Chụp ảnh Lễ tốt nghiệp của ${CONFIG.graduate}`,
+    `LOCATION:Sảnh chính ${CONFIG.venue}, ${CONFIG.address}`,
+    `DESCRIPTION:Ghé sảnh chụp ảnh & chung vui cùng ${CONFIG.graduate} (Đợt 1: 09:30-10:00, Đợt 2: sau 11:15). Bản đồ: ${CONFIG.mapUrl}`,
+    'END:VEVENT', 'END:VCALENDAR'
+  ].join('\r\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })), download: 'calibre-2027-hen-chup-anh.ics' });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Đã tải tệp lịch (.ics)');
+};
+
+/* =====================================================================
+   MẶT 03 — ĐĨA KHẨU ĐỘ XOAY 90° (GENEVA STAR-WHEEL) & CẦU HỒNG NGỌC
+   ===================================================================== */
+(function buildStarTicks() {
+  const g = $('starTicks'); if (!g) return;
+  for (let i = 0; i < 36; i++) {
+    if (i % 9 === 0) continue;
+    const a = i * 10 * Math.PI / 180;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', (150 + Math.sin(a) * 128).toFixed(1)); l.setAttribute('y1', (150 - Math.cos(a) * 128).toFixed(1));
+    l.setAttribute('x2', (150 + Math.sin(a) * 136).toFixed(1)); l.setAttribute('y2', (150 - Math.cos(a) * 136).toFixed(1));
+    l.setAttribute('stroke', 'rgba(27,62,110,.22)'); l.setAttribute('stroke-width', '1');
+    g.appendChild(l);
+  }
+})();
+
+let starIdx = 0, starRot = 0;
+if ($('starYears')) {
+  CONFIG.photos.forEach((p, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sy-btn'; b.role = 'tab';
+    b.textContent = p.y; b.onclick = () => turnStarTo(i, true);
+    $('starYears').appendChild(b);
+  });
+}
+function paintStarContent(idx) {
+  const p = CONFIG.photos[idx];
+  if ($('starYears')) Array.from($('starYears').children).forEach((b, j) => b.setAttribute('aria-selected', String(j === idx)));
+  if ($('starImg')) { $('starImg').style.display = 'block'; $('starImg').src = p.src; $('starImg').alt = p.cap; }
+  setTxt('starTag', `NIÊN KHÓA 0${idx + 1} / 0${CONFIG.photos.length} · ${p.y}`);
+  setTxt('starCap', p.cap);
+  setTxt('starDesc', p.desc);
+}
+function turnStarTo(idx, withAnim) {
+  const n = CONFIG.photos.length, next = ((idx % n) + n) % n;
+  if (withAnim && next === starIdx) return;
+  let diff = next - starIdx;
+  if (diff > n / 2) diff -= n;
+  if (diff < -n / 2) diff += n;
+  starIdx = next;
+  starRot -= diff * 90;
+  if ($('starRingSvg')) $('starRingSvg').style.transform = `rotate(${starRot}deg)`;
+  if (!withAnim || calm || !$('cyclopsFrame')) { paintStarContent(starIdx); return; }
+  initAc(); sfx.detent(); buzz(8);
+  $('cyclopsFrame').classList.add('turn');
+  setTimeout(() => {
+    paintStarContent(starIdx);
+    $('cyclopsFrame').classList.remove('turn');
+  }, 190);
+}
+paintStarContent(0);
+if ($('starPrev')) $('starPrev').onclick = () => turnStarTo(starIdx - 1, true);
+if ($('starNext')) $('starNext').onclick = () => turnStarTo(starIdx + 1, true);
+
+if ($('starWheelBox')) {
+  let sx0 = 0;
+  $('starWheelBox').addEventListener('pointerdown', e => { sx0 = e.clientX; });
+  $('starWheelBox').addEventListener('pointerup', e => {
+    const dx = e.clientX - sx0;
+    if (Math.abs(dx) > 40) turnStarTo(starIdx + (dx < 0 ? 1 : -1), true);
+  });
+}
+if ($('cyclopsFrame')) $('cyclopsFrame').onclick = () => {
+  const p = CONFIG.photos[starIdx];
+  $('lbImg').src = p.src; $('lbImg').alt = p.cap; setTxt('lbCap', `${p.y} — ${p.cap}`);
+  $('lb').classList.add('open');
+};
+if ($('lbClose')) $('lbClose').onclick = () => $('lb').classList.remove('open');
+if ($('lb')) $('lb').onclick = e => { if (e.target.id !== 'lbImg') $('lb').classList.remove('open'); };
+
+function selectRuby(idx, withSfx) {
+  if (!$('rubyBar')) return;
+  Array.from($('rubyBar').children).forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+  setTxt('rubyTxt', CONFIG.tributes[idx].text);
+  if (withSfx) { initAc(); sfx.detent(); buzz(6); }
+}
+if ($('rubyBar')) {
+  CONFIG.tributes.forEach((tr, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'rb-btn';
+    b.innerHTML = `<i class="rb-gem" aria-hidden="true"></i><span>${tr.name}</span>`;
+    b.onclick = () => selectRuby(i, true);
+    $('rubyBar').appendChild(b);
+  });
+  selectRuby(0, false);
+}
+
+/* =====================================================================
+   MẶT 04 — MẶT ĐÁY KHẮC LASER & GHI DANH HẸN SẢNH
+   ===================================================================== */
+const SLOTS = ['09:30 · Đợt 1 (trước lễ)', '11:15 · Đợt 2 (sau lễ)', 'Linh hoạt · Tới sẽ gọi'];
+const ROLES = ['Gia đình', 'Bạn bè', 'Đồng môn', 'Thầy / Cô'];
+let rsvp = store.get('rsvp', null);
+let rYes = rsvp ? rsvp.yes : true, rNum = rsvp ? rsvp.n : 0;
+let rSlot = rsvp ? rsvp.slot : SLOTS[0], rRole = rsvp ? rsvp.role : ROLES[1];
+let wantPhotos = rsvp ? rsvp.wantPhotos : true;
+
+if ($('slotChips')) SLOTS.forEach(s => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = s;
+  b.onclick = () => { rSlot = s; paintRsvp(); sfx.detent(); };
+  $('slotChips').appendChild(b);
+});
+if ($('roleChips')) ROLES.forEach(r => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = r;
+  b.onclick = () => { rRole = r; paintRsvp(); sfx.detent(); };
+  $('roleChips').appendChild(b);
+});
+function paintRsvp() {
+  if ($('rYes')) $('rYes').setAttribute('aria-pressed', String(rYes));
+  if ($('rNo')) $('rNo').setAttribute('aria-pressed', String(!rYes));
+  if ($('rMore')) $('rMore').hidden = !rYes;
+  setTxt('rNum', rNum);
+  if ($('photoSw')) $('photoSw').setAttribute('aria-pressed', String(wantPhotos));
+  if ($('slotChips')) Array.from($('slotChips').children).forEach(b => b.setAttribute('aria-pressed', String(b.textContent === rSlot)));
+  if ($('roleChips')) Array.from($('roleChips').children).forEach(b => b.setAttribute('aria-pressed', String(b.textContent === rRole)));
+}
+if ($('rYes')) $('rYes').onclick = () => { rYes = true; paintRsvp(); sfx.detent(); };
+if ($('rNo')) $('rNo').onclick = () => { rYes = false; paintRsvp(); sfx.detent(); };
+if ($('rMinus')) $('rMinus').onclick = () => { rNum = Math.max(0, rNum - 1); paintRsvp(); };
+if ($('rPlus')) $('rPlus').onclick = () => { rNum = Math.min(5, rNum + 1); paintRsvp(); };
+if ($('photoSw')) $('photoSw').onclick = () => { wantPhotos = !wantPhotos; paintRsvp(); sfx.detent(); };
+paintRsvp();
+
+let sigReady = false, hasSigned = false, sigCtx = null, latestSig = store.get('mySig', '');
+function initSig() {
+  if (sigReady) return;
+  const cv = $('sigCanvas'); if (!cv || !cv.clientWidth) return;
+  sigReady = true;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
+  sigCtx = cv.getContext('2d'); sigCtx.scale(dpr, dpr);
+  sigCtx.lineCap = 'round'; sigCtx.lineJoin = 'round';
+  let dr = false, lp = null, mp = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  cv.addEventListener('pointerdown', e => {
+    e.preventDefault(); dr = true; hasSigned = true; if ($('sigWm')) $('sigWm').hidden = true;
+    try { cv.setPointerCapture(e.pointerId); } catch {}
+    lp = pt(e); mp = lp;
+    sigCtx.fillStyle = '#1b3e6e'; sigCtx.beginPath(); sigCtx.arc(lp.x, lp.y, 1.3, 0, Math.PI * 2); sigCtx.fill();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!dr || !lp) return;
+    e.preventDefault();
+    const cur = pt(e), nm = { x: (lp.x + cur.x) / 2, y: (lp.y + cur.y) / 2 };
+    sigCtx.strokeStyle = '#1b3e6e'; sigCtx.lineWidth = 2.2;
+    sigCtx.beginPath(); sigCtx.moveTo(mp.x, mp.y); sigCtx.quadraticCurveTo(lp.x, lp.y, nm.x, nm.y); sigCtx.stroke();
+    lp = cur; mp = nm;
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { dr = false; lp = null; }));
+}
+if ($('sigToggle')) $('sigToggle').onclick = () => {
+  const w = $('sigWrap'); if (!w) return;
+  w.hidden = !w.hidden;
+  $('sigToggle').textContent = w.hidden ? '+ Thêm chữ ký mực xanh' : '− Thu gọn bảng ký';
+  if (!w.hidden) requestAnimationFrame(initSig);
+};
+if ($('sigClear')) $('sigClear').onclick = () => {
+  if (sigCtx && $('sigCanvas')) sigCtx.clearRect(0, 0, $('sigCanvas').width, $('sigCanvas').height);
+  hasSigned = false; if ($('sigWm')) $('sigWm').hidden = false;
+};
+function captureSig() {
+  if (!hasSigned || !$('sigCanvas')) return '';
+  const src = $('sigCanvas'), tmp = document.createElement('canvas');
+  tmp.width = 360; tmp.height = 108; tmp.getContext('2d').drawImage(src, 0, 0, tmp.width, tmp.height);
+  return tmp.toDataURL('image/png');
+}
+if ($('noteIn')) $('noteIn').addEventListener('input', e => setTxt('noteCnt', `${e.target.value.length}/140`));
+
+function paintEngraved(anim) {
+  if (!rsvp || !$('engraveRes')) return;
+  $('engraveRes').hidden = false;
+  setTxt('regSubmit', 'Cập nhật lịch hẹn');
+  setTxt('engraveMsg', rsvp.yes
+    ? `Hẹn gặp tại sảnh ${CONFIG.venue} (${rsvp.slot})${rsvp.n ? ` +${rsvp.n} người` : ''}${rsvp.wantPhotos ? ' · Đã lưu nhắc gửi link ảnh gốc.' : '.'}`
+    : 'Đã ghi nhận lời chúc từ xa. Cảm ơn tình cảm của bạn!');
+  if (anim) {
+    $('engraveRes').classList.remove('laser'); void $('engraveRes').offsetWidth; $('engraveRes').classList.add('laser');
+  }
+}
+paintEngraved(false);
+
+const ledger = store.get('ledger', []);
+function renderLedger() {
+  const box = $('ledger'); if (!box) return;
+  box.innerHTML = '';
+  if (!ledger.length) { box.innerHTML = '<div class="ld-empty">Chưa có lưu bút nào. Mời bạn gửi lời chúc ở trên.</div>'; return; }
+  ledger.slice().reverse().forEach(it => {
+    const d = document.createElement('article'); d.className = 'ld-row';
+    d.innerHTML = '<div class="ld-top"><b></b><span></span></div>';
+    d.children[0].children[0].textContent = it.n; d.children[0].children[1].textContent = it.st;
+    if (it.t) { const p = document.createElement('p'); p.className = 'ld-msg'; p.textContent = it.t; d.appendChild(p); }
+    if (it.sig) { const im = document.createElement('img'); im.className = 'ld-sig'; im.src = it.sig; im.alt = 'Chữ ký của ' + it.n; d.appendChild(im); }
+    box.appendChild(d);
+  });
+}
+renderLedger();
+
+if ($('regForm')) $('regForm').onsubmit = e => {
+  e.preventDefault();
+  initAc();
+  const name = clean($('guestIn') ? $('guestIn').value : '', 40) || guestName || 'Một người bạn';
+  const note = ($('noteIn') ? $('noteIn').value : '').trim().slice(0, 140);
+  const sig = captureSig() || latestSig;
+  if (sig) { latestSig = sig; store.set('mySig', latestSig); }
+  rsvp = { yes: rYes, n: rYes ? rNum : 0, slot: rYes ? rSlot : '', role: rRole, wantPhotos: rYes ? wantPhotos : false, note };
+  store.set('rsvp', rsvp);
+  paintEngraved(true); sfx.laser(); buzz([14, 24, 14]);
+
+  ledger.push({ n: name, st: `${rRole} · ${rYes ? 'Ghé sảnh' : 'Từ xa'}`, t: note, sig: sig || '' });
+  store.set('ledger', ledger.slice(-14)); renderLedger();
+  if ($('noteIn')) $('noteIn').value = '';
+  setTxt('noteCnt', '0/140');
+  toast('Đã khắc lịch hẹn & lưu bút thành công');
+  send({ kind: 'wish', guest: name, text: `[${rRole}] ${rYes ? `Ghé sảnh (+${rNum}, ${rSlot}${wantPhotos ? ', Nhận ảnh gốc' : ''})` : 'Từ xa'}${note ? ' · ' + note : ''}` });
+};
+
+/* =====================================================================
+   THANH TRƯỢT LIQUID GLASS SÁNG iOS — XOAY 4 MẶT 3D
+   ===================================================================== */
+const dockNav = $('dockNav'), dockPill = $('dockPill'), dockBtns = $$('#dockNav button');
+const planes = [$('face0'), $('face1'), $('face2'), $('face3')];
+let curFace = 0;
+
+function dockSlotW() { return dockNav ? Math.max(1, dockNav.clientWidth / planes.length) : 70; }
+function snapDockPill(idx, anim) {
+  if (!dockPill || !dockNav) return;
+  if (!anim) dockPill.style.transition = 'none';
+  dockPill.style.setProperty('--px', (idx * dockSlotW()).toFixed(1) + 'px');
+  if (!anim) { void dockPill.offsetWidth; dockPill.style.transition = ''; }
+}
+function setFace(idx, withSfx) {
+  const next = Math.max(0, Math.min(planes.length - 1, idx));
+  const changed = next !== curFace;
+  curFace = next;
+  planes.forEach((p, i) => {
+    if (!p) return;
+    p.dataset.state = i === curFace ? 'active' : (i < curFace ? 'prev' : 'next');
+    if (i === curFace) p.scrollTop = 0;
+  });
+  dockBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === curFace)));
+  snapDockPill(curFace, true);
+  if (changed && withSfx) { initAc(); sfx.detent(); buzz(7); }
+  if (curFace === 0) { requestAnimationFrame(fitHeroTitle); startFace0Engine(); }
+}
+
+if (dockNav) {
+  let dDown = false, dDrag = false, dX0 = 0, dHover = 0;
+  const idxAt = cx => {
+    const r = dockNav.getBoundingClientRect(), rel = Math.max(0, Math.min(r.width - 1, cx - r.left));
+    return Math.min(planes.length - 1, Math.floor(rel / (r.width / planes.length)));
+  };
+  dockNav.addEventListener('pointerdown', e => { dDown = true; dDrag = false; dX0 = e.clientX; dHover = curFace; try { dockNav.setPointerCapture(e.pointerId); } catch {} });
+  dockNav.addEventListener('pointermove', e => {
+    if (!dDown) return;
+    if (!dDrag && Math.abs(e.clientX - dX0) > 6) { dDrag = true; dockNav.classList.add('dragging'); }
+    if (!dDrag) return;
+    const r = dockNav.getBoundingClientRect(), sw = dockSlotW();
+    const cl = Math.max(0, Math.min((planes.length - 1) * sw, e.clientX - r.left - sw / 2));
+    dockPill.style.setProperty('--px', cl.toFixed(1) + 'px');
+    const h = Math.round(cl / sw);
+    if (h !== dHover) { dHover = h; setFace(h, true); dockPill.style.setProperty('--px', cl.toFixed(1) + 'px'); }
+  });
+  const endDock = e => {
+    if (!dDown) return;
+    dDown = false; dockNav.classList.remove('dragging');
+    setFace(dDrag ? dHover : idxAt(e.clientX), !dDrag);
+  };
+  dockNav.addEventListener('pointerup', endDock);
+  dockNav.addEventListener('pointercancel', endDock);
+}
+$$('[data-face]').forEach(b => { b.onclick = () => setFace(Number(b.dataset.face), true); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHeroTitle(); snapDockPill(curFace, false); });
+
+/* =====================================================================
+   XUẤT ẢNH CHỨNG NHẬN BẠCH KIM (1080×1560) & STORY 9:16 (KHÔNG QR)
+   ===================================================================== */
+function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function drawLogoClean(g, x, y, size) {
+  if (!logoLoaded || !logoImgCache.naturalWidth) return false;
+  const k = Math.min(size / logoImgCache.naturalWidth, size / logoImgCache.naturalHeight);
+  const dw = logoImgCache.naturalWidth * k, dh = logoImgCache.naturalHeight * k;
+  g.drawImage(logoImgCache, x + (size - dw) / 2, y + (size - dh) / 2, dw, dh);
+  return true;
+}
+function loadImgUrl(src) { return new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+
+async function renderPlatinumPNG(isStory, withImgs) {
+  const W = 1080, H = isStory ? 1920 : 1560, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), F = '"Be Vietnam Pro",system-ui,sans-serif', M = '"JetBrains Mono",monospace';
+  try { await document.fonts.load('800 54px "Be Vietnam Pro"'); } catch {}
+
+  /* Nền Bạch kim sáng dịu + bg.jpg mờ nhẹ */
+  g.fillStyle = '#cfd5dd'; g.fillRect(0, 0, W, H);
+  const bgCv = $('bgCanvas');
+  if (withImgs && bgCv && document.documentElement.classList.contains('bg-ready')) {
+    g.save(); g.globalAlpha = .34; g.drawImage(bgCv, 0, 0, W, H); g.restore();
+  }
+  g.fillStyle = 'rgba(218,223,230,.64)'; g.fillRect(0, 0, W, H);
+
+  /* Tấm chứng nhận Men sứ sáng trung tâm */
+  const px = 60, py = isStory ? 96 : 64, w = W - px * 2, h = H - py * 2;
+  g.fillStyle = '#eaedf2'; rr(g, px, py, w, h, 36); g.fill();
+  g.strokeStyle = 'rgba(27,62,110,.22)'; g.lineWidth = 2.5; rr(g, px, py, w, h, 36); g.stroke();
+
+  const T = (s, tx, ty, font, col, al) => { g.font = font; g.fillStyle = col; g.textAlign = al || 'left'; g.fillText(s, tx, ty); };
+  const fit = (s, wt, max, fam, maxW) => { let fs = max; g.font = `${wt} ${fs}px ${fam}`; while (g.measureText(s).width > maxW && fs > 22) { fs -= 2; g.font = `${wt} ${fs}px ${fam}`; } return fs; };
+
+  let y = py + 56;
+  if (withImgs && drawLogoClean(g, W / 2 - 42, y, 84)) y += 114;
+  else y += 20;
+  T(`CALIBRE 2023–${CONFIG.year} · ${CONFIG.school.toUpperCase()}`, W / 2, y, `700 19px ${M}`, '#9a773c', 'center');
+  T('Thư Mời Lễ Tốt Nghiệp', W / 2, y + 64, `800 58px ${F}`, '#141e2c', 'center');
+
+  /* Mặt số tròn lồng chân dung có vòng Guilloché nét mảnh */
+  const dr = isStory ? 230 : 186, cy = y + 108 + dr;
+  g.strokeStyle = 'rgba(27,62,110,.1)'; g.lineWidth = 1.5;
+  g.beginPath(); g.arc(W / 2, cy, dr + 38, 0, Math.PI * 2); g.stroke();
+  for (let i = 0; i < 60; i++) {
+    const maj = i % 5 === 0, a = i * 6 * Math.PI / 180;
+    const r1 = dr + 12, r2 = dr + (maj ? 26 : 19);
+    g.strokeStyle = maj ? '#1b3e6e' : 'rgba(27,62,110,.22)'; g.lineWidth = maj ? 2.6 : 1.3;
+    g.beginPath(); g.moveTo(W / 2 + Math.sin(a) * r1, cy - Math.cos(a) * r1); g.lineTo(W / 2 + Math.sin(a) * r2, cy - Math.cos(a) * r2); g.stroke();
+  }
+  g.fillStyle = '#dce0e7'; g.beginPath(); g.arc(W / 2, cy, dr + 4, 0, Math.PI * 2); g.fill();
+  const im = $('pPhoto');
+  if (withImgs && im && im.complete && im.naturalWidth) {
+    g.save(); g.beginPath(); g.arc(W / 2, cy, dr - 2, 0, Math.PI * 2); g.clip();
+    const k = Math.max((dr * 2) / im.naturalWidth, (dr * 2) / im.naturalHeight);
+    g.drawImage(im, W / 2 - im.naturalWidth * k / 2, cy - im.naturalHeight * k / 2, im.naturalWidth * k, im.naturalHeight * k);
+    g.restore();
+  }
+  g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.beginPath(); g.arc(W / 2, cy, dr, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = 'rgba(154,119,60,.6)'; g.lineWidth = 2; g.beginPath(); g.arc(W / 2, cy, dr + 4, 0, Math.PI * 2); g.stroke();
+
+  const ty = cy + dr + 74;
+  T('TRÂN TRỌNG KÍNH MỜI', W / 2, ty, `700 20px ${M}`, '#607085', 'center');
+  const gn = $('pGuest') ? $('pGuest').textContent : CONFIG.defaultGuest;
+  const gfs = fit(gn, 800, 68, F, w - 140);
+  T(gn, W / 2, ty + 20 + gfs, `800 ${gfs}px ${F}`, '#1b3e6e', 'center');
+  T(`Ghé sảnh chụp ảnh & chung vui cùng Tân cử nhân ${CONFIG.graduate}`, W / 2, ty + 62 + gfs, `500 23px ${F}`, '#39485c', 'center');
+  T(`Ngành ${CONFIG.major}`, W / 2, ty + 98 + gfs, `600 22px ${F}`, '#9a773c', 'center');
+
+  const bx = px + 52, bw = w - 104, by = Math.min(py + h - 340, ty + 140 + gfs);
+  g.fillStyle = '#1b3e6e'; rr(g, bx, by, bw, 204, 24); g.fill();
+  T(`${timeStr}  ·  ${P.weekday.toUpperCase()}, ${dmyStr}`, W / 2, by + 54, `800 32px ${F}`, '#e6c98e', 'center');
+  T(`Sảnh chính ${CONFIG.venue}`, W / 2, by + 102, `800 34px ${F}`, '#ffffff', 'center');
+  T(CONFIG.address, W / 2, by + 140, `500 23px ${F}`, 'rgba(238,242,247,.88)', 'center');
+  T('Chụp ảnh đợt 1: 09:30–10:00  |  Đợt 2: Từ 11:15 (không cần vào hội trường)', W / 2, by + 178, `600 18px ${M}`, '#9be3ce', 'center');
+
+  const sigIm = await loadImgUrl(latestSig);
+  if (sigIm) g.drawImage(sigIm, W / 2 - 130, py + h - 144, 260, 78);
+  T(`CALIBRE 2027 · HẸN GẶP TẠI SẢNH ${CONFIG.venue.toUpperCase()} · ${todayStr}`, W / 2, py + h - 40, `700 17px ${M}`, '#607085', 'center');
+  return c;
+}
+
+let expBlob = null, expUrl = '', expName = 'calibre-2027.png';
+async function openExport(isStory) {
+  toast(isStory ? 'Đang tạo Poster Story 9:16…' : 'Đang xuất Chứng nhận Bạch kim…');
+  expName = isStory ? 'story-calibre-2027.png' : 'chung-nhan-calibre-2027.png';
+  let c; try { c = await renderPlatinumPNG(isStory, true); c.toDataURL(); } catch { c = await renderPlatinumPNG(isStory, false); }
+  c.toBlob(blob => {
+    if (!blob) return toast('Chưa tạo được ảnh, thử lại nhé');
+    if (expUrl) URL.revokeObjectURL(expUrl);
+    expBlob = blob; expUrl = URL.createObjectURL(blob);
+    if ($('exportPreview')) $('exportPreview').src = expUrl;
+    if ($('exportModal')) $('exportModal').classList.add('open');
+    sfx.unlock();
+  }, 'image/png');
+}
+if ($('saveCardBtn')) $('saveCardBtn').onclick = () => openExport(false);
+if ($('dlCard2')) $('dlCard2').onclick = () => openExport(false);
+if ($('storyBtn')) $('storyBtn').onclick = () => openExport(true);
+if ($('dlStory2')) $('dlStory2').onclick = () => openExport(true);
+if ($('exportDl')) $('exportDl').onclick = () => { if (!expUrl) return; const a = Object.assign(document.createElement('a'), { href: expUrl, download: expName }); a.click(); toast('Đã lưu ảnh về máy'); };
+if ($('exportShare')) $('exportShare').onclick = async () => {
+  if (!expBlob) return;
+  const file = new File([expBlob], expName, { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Thư mời Lễ Tốt Nghiệp 2027' }); return; } } catch { return; }
+  if ($('exportDl')) $('exportDl').click();
+};
+if ($('exportClose')) $('exportClose').onclick = () => $('exportModal').classList.remove('open');
+
+if ($('shareBtn')) $('shareBtn').onclick = async () => {
+  const u = new URL(location.href); u.searchParams.delete('admin');
+  const data = { title: 'Thư mời Lễ Tốt Nghiệp 2027', text: `Ghé sảnh chụp ảnh & chung vui lễ tốt nghiệp cùng ${CONFIG.graduate}`, url: u.href };
+  try { if (navigator.share) await navigator.share(data); else { await copy(u.href); toast('Đã sao chép đường link thiệp'); } } catch {}
+};
+
+/* ---------- Dựng nền bg.jpg mờ dịu ---------- */
+async function buildBackdrop() {
+  if (!CONFIG.bgImage || !$('bgCanvas')) return;
+  try {
+    const W = 320, H = Math.round(W * Math.max(1.2, Math.min(2.4, innerHeight / innerWidth)));
+    const cv = $('bgCanvas'); cv.width = W; cv.height = H;
+    const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = CONFIG.bgImage; });
+    const k = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
+    if ('filter' in g) g.filter = 'blur(3.5px)';
+    g.drawImage(im, (W - im.naturalWidth * k) / 2, (H - im.naturalHeight * k) / 2, im.naturalWidth * k, im.naturalHeight * k);
+    document.documentElement.classList.add('bg-ready');
+  } catch {}
+}
+addEventListener('load', () => { buildBackdrop(); fitHeroTitle(); snapDockPill(0, false); });
+</script>
+</body>
+</html>
