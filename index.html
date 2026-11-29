@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <!--
   ╔═══════════════════════════════════════════════════════════════════════════╗
-  ║  DỰ ÁN B v6 — PHOTOBOOTH & ACRYLIC CHARM 2027 (SEOUL STUDIO · 60FPS GPU)  ║
+  ║  DỰ ÁN B v6 — PHOTOBOOTH & ACRYLIC CHARM 2027 (CAMERA EDITION · 60FPS)    ║
   ╚═══════════════════════════════════════════════════════════════════════════╝
   1) Sửa thông tin, ngày giờ, địa điểm, ảnh, nhạc và Google Sheet trong khối CONFIG.
   2) Tệp ảnh đặt cùng thư mục với index.html (viết đúng chữ thường trên GitHub Pages):
      - logo.png     (Logo trường nền trong suốt — thiếu file tự ẩn)
      - bg.jpg       (Ảnh nền phủ sương pastel mát mắt toàn trang)
-     - portrait.jpg (Ảnh chân dung Tân cử nhân trong Móc khóa Mica & ảnh tải về)
+     - portrait.jpg (Ảnh chân dung Tân cử nhân trong Móc khóa Mica & khung ngắm máy ảnh)
      - photo1.jpg … photo4.jpg (4 ảnh kỷ niệm 2023–2027 trong Dải ảnh 4 ô)
      - og.jpg       (Ảnh xem trước khi gửi link 1200×630)
-  3) Link mời cá nhân:  .../index.html?khach=Chị Lan&hang=Gia đình
+  3) Nhạc nền: mặc định dùng bản Cozy Piano tích hợp sẵn ('builtin').
+     Nếu muốn dùng tệp MP3 riêng, đặt music.mp3 cùng thư mục rồi đổi CONFIG.music = 'music.mp3'.
+  4) Link mời cá nhân:  .../index.html?khach=Chị Lan&hang=Gia đình
      Bảng tạo link:     .../index.html?admin=1
 -->
 <html lang="vi">
@@ -30,7 +32,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
 :root{
-  /* Bảng màu Pastel Sáng Mát Mắt (Sky Porcelain · Mint · Butter Cream) */
   --sky-bg:#eaf1f8;
   --sky-2:#dce9f6;
   --surface:rgba(255,255,255,.84);
@@ -57,6 +58,7 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;background:var(--sky-bg);color-scheme:light}
 body{font-family:var(--sans);color:var(--ink);min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;line-height:1.54}
+body.locked{overflow:hidden;height:100svh}
 button,input,textarea{font:inherit;color:inherit;background:none;border:0}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -72,11 +74,133 @@ a{color:inherit;text-decoration:none}
     linear-gradient(90deg,rgba(59,123,213,.045) 1px,transparent 1px) 0 0/28px 28px,
     radial-gradient(ellipse 90% 48% at 50% 0%,rgba(255,255,255,.78),transparent 70%)}
 
+/* =====================================================================
+   0. BÌA MÁY ẢNH PASTEL (CHỤP ẢNH ĐỂ MỞ THIỆP · 60FPS GPU)
+   ===================================================================== */
+.cam-cover{
+  position:fixed;inset:0;z-index:250;
+  background:linear-gradient(165deg,#eef5fc 0%,#dfebf7 55%,#ebf2ef 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
+  transition:opacity .52s var(--ease),transform .56s var(--ease);will-change:transform,opacity;
+}
+.cam-cover.opening{opacity:0;transform:scale(1.07);pointer-events:none}
+
+.cam-flash{
+  position:fixed;inset:0;z-index:280;background:#ffffff;opacity:0;pointer-events:none;
+  transition:opacity .48s var(--ease);
+}
+.cam-flash.pop{opacity:.96;transition:none}
+
+/* Thân máy ảnh Compact Pastel tối giản */
+.cam-shell{
+  width:min(100%,410px);height:min(100%,720px);max-height:92svh;
+  border-radius:36px;padding:16px 16px 18px;
+  background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(241,247,253,.88));
+  border:2px solid #ffffff;
+  box-shadow:0 24px 60px rgba(34,68,112,.16),inset 0 2px 3px #fff,0 0 0 1px rgba(59,123,213,.1);
+  display:flex;flex-direction:column;gap:12px;
+}
+
+/* Thanh thông số đỉnh máy ảnh */
+.cam-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px}
+.cam-id{display:flex;align-items:center;gap:7px;min-width:0}
+.cam-id img{width:24px;height:24px;object-fit:contain;flex:none}
+.cam-id span{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cam-specs{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--blue)}
+.cam-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(62,156,132,.6);animation:camBlink 2s ease-in-out infinite}
+@keyframes camBlink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Màn hình kính ngắm Viewfinder tương tác */
+.vf-screen{
+  position:relative;flex:1;min-height:0;border-radius:24px;overflow:hidden;
+  background:#1d2b3a;border:1.5px solid rgba(27,42,59,.14);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.22);
+  cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.vf-preview{
+  position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);
+  object-fit:cover;object-position:center 20%;filter:blur(4px) brightness(.84) saturate(.92);
+  transition:filter .35s var(--ease),transform .35s var(--ease);pointer-events:none;
+}
+.vf-screen.focused .vf-preview{filter:blur(0px) brightness(.94) saturate(1.02);transform:scale(1.02)}
+.vf-scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(20,34,52,.36) 0%,transparent 28%,transparent 54%,rgba(20,34,52,.78) 100%)}
+
+/* Lưới chia 1/3 máy ảnh */
+.vf-grid{position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background:
+    linear-gradient(to right,transparent 33.1%,rgba(255,255,255,.8) 33.3%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.8) 66.6%,transparent 66.9%),
+    linear-gradient(to bottom,transparent 33.1%,rgba(255,255,255,.8) 33.3%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.8) 66.6%,transparent 66.9%)}
+
+/* Khung ngắm 4 góc + HUD thông số ống kính */
+.vf-hud-top{position:absolute;top:12px;left:14px;right:14px;z-index:3;display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:9.5px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.08em;pointer-events:none}
+.vf-tag{padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+
+/* Ô lấy nét AF di chuyển theo vị trí chạm */
+.af-box{
+  position:absolute;left:50%;top:42%;width:72px;height:72px;transform:translate(-50%,-50%) scale(1);
+  z-index:4;pointer-events:none;transition:left .24s var(--ease),top .24s var(--ease),transform .22s var(--spring);
+}
+.af-box span{position:absolute;width:14px;height:14px;border-color:rgba(255,255,255,.88);border-style:solid;transition:border-color .18s}
+.af-tl{top:0;left:0;border-width:2px 0 0 2px;border-radius:4px 0 0 0}
+.af-tr{top:0;right:0;border-width:2px 2px 0 0;border-radius:0 4px 0 0}
+.af-bl{bottom:0;left:0;border-width:0 0 2px 2px;border-radius:0 0 0 4px}
+.af-br{bottom:0;right:0;border-width:0 2px 2px 0;border-radius:0 0 4px 0}
+.af-plus{position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%)}
+.af-plus::before,.af-plus::after{content:"";position:absolute;background:rgba(255,255,255,.85);transition:background .18s}
+.af-plus::before{left:3.5px;top:0;width:1px;height:8px}
+.af-plus::after{top:3.5px;left:0;height:1px;width:8px}
+
+.af-box.locked{transform:translate(-50%,-50%) scale(.88)}
+.af-box.locked span{border-color:#72f0c8}
+.af-box.locked .af-plus::before,.af-box.locked .af-plus::after{background:#72f0c8}
+
+/* Thông tin khách mời hiển thị dưới chân kính ngắm */
+.vf-caption{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;color:#fff;text-align:center;pointer-events:none}
+.vf-caption small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#cde4ff;text-transform:uppercase}
+.vf-caption strong{display:block;font-family:var(--disp);font-size:clamp(24px,7vw,30px);font-weight:800;line-height:1.12;margin-top:2px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.vf-caption p{font-size:12px;color:rgba(255,255,255,.86);margin-top:4px}
+
+/* Khu vực nút chụp ảnh phía dưới thân máy */
+.cam-deck{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:2px}
+.cam-modes{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;color:var(--mut)}
+.cam-modes .on{color:var(--blue);background:var(--blue-soft);padding:3px 10px;border-radius:999px}
+
+.cam-controls{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.cam-thumb{justify-self:start;font-family:var(--mono);font-size:9.5px;color:var(--mut);line-height:1.3;padding-left:6px}
+.cam-thumb b{display:block;color:var(--ink);font-size:11px}
+
+/* Nút bấm chụp ảnh tròn nổi khối */
+.shutter-btn{
+  position:relative;width:72px;height:72px;border-radius:50%;padding:5px;
+  background:linear-gradient(145deg,#ffffff,#dce9f6);
+  border:2px solid var(--blue);
+  box-shadow:0 10px 26px rgba(59,123,213,.26),inset 0 2px 3px #fff;
+  display:grid;place-items:center;transition:transform .14s var(--spring),box-shadow .2s;
+}
+.shutter-btn::before{
+  content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(59,123,213,.35);
+  animation:shutterPulse 2.2s ease-out infinite;pointer-events:none;
+}
+@keyframes shutterPulse{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.22);opacity:0}}
+.shutter-inner{
+  width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#4f8ee6,#2f6cc5);
+  display:grid;place-items:center;color:#fff;box-shadow:inset 0 2px 4px rgba(255,255,255,.45);
+  transition:transform .12s ease;
+}
+.shutter-btn:active{transform:scale(.93)}
+.shutter-btn:active .shutter-inner{transform:scale(.9)}
+
+.cam-skip{justify-self:end;font-size:11.5px;font-weight:600;color:var(--mut);padding:6px 8px;text-decoration:underline}
+.cam-tip{font-size:11.5px;color:var(--ink-2);text-align:center}
+
 /* ===== THANH ĐIỀU KHIỂN NỔI TỐI GIẢN ===== */
 .top-nav{position:sticky;top:0;z-index:90;padding:max(10px,env(safe-area-inset-top)) 14px 8px}
 .nav-pill{
   width:min(100%,452px);margin:0 auto;padding:6px 8px 6px 10px;border-radius:999px;
-  background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);
+  background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.95);
   box-shadow:0 8px 24px rgba(34,68,112,.08),0 0 0 1px rgba(27,42,59,.06);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -112,77 +236,46 @@ main{width:100%}
    PHẦN 1 — MÓC KHÓA MICA 3D TREO DÂY BI BẠC (VẬT LÝ CON LẮC 60FPS)
    ===================================================================== */
 .hero-sec{padding:6px 0 36px;text-align:center}
-
-/* Sân khấu treo móc khóa mica */
 .charm-stage{position:relative;width:100%;padding-top:4px;display:flex;flex-direction:column;align-items:center;
   touch-action:pan-y;user-select:none;-webkit-user-select:none}
-
-/* Khuyên móc kim loại trên đỉnh */
 .clasp-mount{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b7c5d6 70%,#8698ad);
   box-shadow:0 3px 8px rgba(27,42,59,.2);position:relative;z-index:4}
 
-/* Cụm con lắc đung đưa thực theo lực gạt tay & độ nghiêng máy */
-.pendulum{
-  transform-origin:50% 0;will-change:transform;display:flex;flex-direction:column;align-items:center;
-  cursor:grab;perspective:1200px;
-}
+.pendulum{transform-origin:50% 0;will-change:transform;display:flex;flex-direction:column;align-items:center;cursor:grab;perspective:1200px}
 .pendulum.grabbing{cursor:grabbing}
-
-/* Sợi dây bi bạc nối từ khuyên móc xuống lỗ xỏ mica */
 .ball-chain{display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 0 0;position:relative;z-index:2}
 .ball-chain i{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#c5d1df 65%,#8c9db0);box-shadow:0 1px 2px rgba(27,42,59,.22)}
-.jump-ring{width:16px;height:16px;border-radius:50%;border:2.5px solid #c5d1df;margin-top:-2px;margin-bottom:-9px;position:relative;z-index:3;
-  box-shadow:0 2px 4px rgba(27,42,59,.15)}
+.jump-ring{width:16px;height:16px;border-radius:50%;border:2.5px solid #c5d1df;margin-top:-2px;margin-bottom:-9px;position:relative;z-index:3;box-shadow:0 2px 4px rgba(27,42,59,.15)}
 
-/* Thẻ Móc Khóa Mica Trong Suốt Lật 2 Mặt 3D */
-.acrylic-flip{
-  position:relative;width:min(70vw,264px);aspect-ratio:3/3.95;transform-style:preserve-3d;
-  transition:transform .78s var(--spring);will-change:transform;
-}
+.acrylic-flip{position:relative;width:min(70vw,264px);aspect-ratio:3/3.95;transform-style:preserve-3d;transition:transform .78s var(--spring);will-change:transform}
 .acrylic-flip.flipped{transform:rotateY(180deg)}
 
 .acrylic-side{
   position:absolute;inset:0;border-radius:30px;padding:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  /* Hiệu ứng cạnh mica dày trong suốt phát sáng mát mắt */
-  background:linear-gradient(155deg,rgba(255,255,255,.82) 0%,rgba(235,245,255,.58) 52%,rgba(255,255,255,.78) 100%);
+  background:linear-gradient(155deg,rgba(255,255,255,.84) 0%,rgba(235,245,255,.6) 52%,rgba(255,255,255,.8) 100%);
   border:2px solid rgba(255,255,255,.96);
-  box-shadow:
-    inset 0 2px 3px #fff,
-    inset 0 -3px 6px rgba(59,123,213,.14),
-    0 4px 0 rgba(210,226,244,.85),
-    0 22px 44px rgba(34,68,112,.18);
+  box-shadow:inset 0 2px 3px #fff,inset 0 -3px 6px rgba(59,123,213,.14),0 4px 0 rgba(210,226,244,.85),0 22px 44px rgba(34,68,112,.18);
   display:flex;flex-direction:column;
 }
-/* Lỗ xỏ dây khoét tròn ở đỉnh tấm mica */
 .mica-hole{width:12px;height:12px;border-radius:50%;margin:0 auto 8px;flex:none;
   background:var(--sky-bg);border:1.5px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 4px rgba(27,42,59,.16)}
 
-/* Mặt trước móc khóa: Ảnh portrait.jpg + tem dễ thương */
 .acrylic-front{transform:rotateY(0deg)}
 .mica-photo{position:relative;flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#dce7f4;border:1.5px solid rgba(255,255,255,.9)}
 .mica-photo .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:46px;font-weight:800;color:var(--blue);opacity:.35}
 .mica-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;pointer-events:none}
-
-/* Ánh lấp lánh cầu vồng dịu chạy trên bề mặt mica khi lắc */
-.mica-sheen{
-  position:absolute;inset:0;z-index:2;border-radius:28px;pointer-events:none;
+.mica-sheen{position:absolute;inset:0;z-index:2;border-radius:28px;pointer-events:none;
   background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,.55) 45%,rgba(195,230,255,.35) 52%,transparent 70%);
-  transform:translateX(var(--glint,0%));opacity:.85;
-}
+  transform:translateX(var(--glint,0%));opacity:.85}
 
 .mica-tag{margin-top:10px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;flex:none}
 .mica-tag b{font-family:var(--disp);font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .mica-tag span{font-family:var(--mono);font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--butter);color:#6e5415}
 
-/* Charm nhỏ treo phụ cạnh thẻ mica */
-.mini-dangler{
-  position:absolute;right:-16px;top:38px;width:40px;height:40px;border-radius:50%;z-index:5;
-  background:linear-gradient(145deg,#fff,#e8f3ff);border:2px solid #fff;
-  box-shadow:0 8px 18px rgba(34,68,112,.16);display:grid;place-items:center;
-  transform:rotate(12deg);pointer-events:none;
-}
+.mini-dangler{position:absolute;right:-16px;top:38px;width:40px;height:40px;border-radius:50%;z-index:5;
+  background:linear-gradient(145deg,#fff,#e8f3ff);border:2px solid #fff;box-shadow:0 8px 18px rgba(34,68,112,.16);
+  display:grid;place-items:center;transform:rotate(12deg);pointer-events:none}
 
-/* Mặt sau móc khóa: Khắc tên khách mời & thông tin buổi lễ */
 .acrylic-back{transform:rotateY(180deg);justify-content:space-between;text-align:center;
   background:linear-gradient(155deg,rgba(248,252,255,.94),rgba(232,243,253,.88))}
 .ab-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 4px}
@@ -194,9 +287,8 @@ main{width:100%}
 .ab-seal{font-family:var(--mono);font-size:9.5px;color:var(--mint);background:var(--mint-soft);padding:5px 10px;border-radius:999px;font-weight:600}
 
 .charm-hint{margin-top:16px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
-  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);font-size:11.5px;color:var(--ink-2)}
+  background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);font-size:11.5px;color:var(--ink-2)}
 
-/* Khối lời mời trong trẻo ngay dưới móc khóa */
 .hero-copy{margin-top:20px}
 .hc-to{font-size:12.5px;font-weight:600;color:var(--blue)}
 .hc-guest{font-family:var(--disp);font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-top:3px;color:var(--ink)}
@@ -210,32 +302,39 @@ main{width:100%}
 .qf-box span{display:block;font-size:11.5px;color:var(--ink-2);margin-top:1px}
 
 /* =====================================================================
-   PHẦN 2 — MÁY CHỤP ẢNH 4 Ô HÀN QUỐC (LIFE4CUTS · 2023—2027)
+   PHẦN 2 — MÁY CHỤP ẢNH 4 Ô HÀN QUỐC (LIFE4CUTS + STICKER DECOR)
    ===================================================================== */
-.booth-card{
-  margin-top:16px;border-radius:26px;padding:18px 16px 20px;
-  background:var(--surface);border:1.5px solid rgba(255,255,255,.96);box-shadow:var(--shadow);
-}
-/* Chọn 4 màu khung ảnh pastel cho dải ảnh 4 ô */
-.frame-swatches{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.fs-lbl{font-size:12px;font-weight:700;color:var(--ink-2)}
-.sw-row{display:flex;gap:8px}
-.sw-dot{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(27,42,59,.14);transition:transform .18s var(--spring)}
+.booth-card{margin-top:16px;border-radius:26px;padding:18px 16px 20px;background:var(--surface);border:1.5px solid rgba(255,255,255,.96);box-shadow:var(--shadow)}
+.booth-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sw-row{display:flex;align-items:center;gap:8px}
+.sw-dot{width:25px;height:25px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(27,42,59,.14);transition:transform .18s var(--spring)}
 .sw-dot[aria-pressed="true"]{transform:scale(1.2);box-shadow:0 0 0 2px var(--blue)}
 
-/* Khe in ảnh máy Photobooth */
+.sticker-toggle{
+  height:28px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:700;
+  background:#fff;border:1px solid var(--line-hi);color:var(--ink-2);transition:all .18s;
+}
+.sticker-toggle[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
 .booth-slot{height:14px;width:82%;margin:0 auto;border-radius:999px;background:#1e2d3f;box-shadow:inset 0 4px 8px rgba(0,0,0,.5);position:relative;z-index:3}
 .strip-window{overflow:hidden;padding:0 8px 14px;margin-top:-5px}
 
-/* Dải ảnh 4 ô trượt êm từ khe máy in ra (Pure GPU translate3d) */
 .photo-strip{
-  width:min(100%,286px);margin:0 auto;padding:14px 12px 16px;border-radius:4px 4px 10px 10px;
+  position:relative;width:min(100%,286px);margin:0 auto;padding:14px 12px 16px;border-radius:4px 4px 10px 10px;
   background:var(--strip-bg,#dcebfa);color:var(--strip-fg,#1b2a3b);
   box-shadow:0 18px 34px rgba(27,42,59,.14);
   transform:translate3d(0,-14%,0);opacity:.4;
   transition:transform .9s var(--ease),opacity .7s ease,background .35s ease;will-change:transform,opacity;
 }
 .photo-strip.dispensed{transform:translate3d(0,0,0);opacity:1}
+
+/* Bộ sticker trang trí nổi nhẹ trên dải ảnh 4 ô */
+.strip-deco{position:absolute;z-index:4;pointer-events:none;transition:transform .3s var(--spring),opacity .25s ease}
+.photo-strip:not(.with-stickers) .strip-deco{opacity:0;transform:scale(.5)}
+.sd-1{top:34px;left:-6px;width:28px;transform:rotate(-14deg)}
+.sd-2{top:36%;right:-7px;width:30px;transform:rotate(12deg)}
+.sd-3{bottom:26%;left:-7px;width:28px;transform:rotate(-10deg)}
+.sd-4{bottom:16px;right:12px;width:24px;transform:rotate(16deg)}
 
 .strip-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.12em;opacity:.72;margin-bottom:10px}
 .strip-frames{display:grid;gap:10px}
@@ -248,7 +347,6 @@ main{width:100%}
 .strip-foot{margin-top:14px;text-align:center;padding-top:10px;border-top:1px dashed rgba(27,42,59,.18)}
 .strip-foot b{display:block;font-family:var(--disp);font-size:15px;font-weight:800;letter-spacing:-.01em}
 .strip-foot span{display:block;font-family:var(--mono);font-size:9px;opacity:.7;margin-top:2px;letter-spacing:.1em}
-
 .booth-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 
 /* =====================================================================
@@ -274,7 +372,6 @@ main{width:100%}
 .v-btn{min-height:38px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.16);color:#fff;display:inline-flex;align-items:center}
 .v-btn.w{background:#fff;color:#1a3761}
 
-/* Lời cảm ơn nhẹ nhàng */
 .thanks-card{margin-top:12px;border-radius:22px;padding:16px;background:var(--surface);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 22px rgba(34,68,112,.06)}
 .tk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 .tk-btn{padding:8px 4px;border-radius:12px;background:var(--sky-bg);font-size:12px;font-weight:700;color:var(--ink-2);transition:all .18s}
@@ -303,21 +400,16 @@ main{width:100%}
 .chip{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
 .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 
-/* Bộ chọn 6 Charm Mica dễ thương để đính kèm lời chúc */
 .charm-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
 .cp-btn{aspect-ratio:1;border-radius:14px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;transition:transform .16s var(--spring),border-color .18s,background .18s}
 .cp-btn[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);transform:translateY(-2px) scale(1.05)}
 .cp-btn svg{width:24px;height:24px;display:block}
 
-/* Bảng treo Charm Lưu Niệm của khách mời */
 .charm-board{margin-top:20px}
 .cb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cb-item{
-  position:relative;padding:14px 12px 12px;border-radius:20px;background:rgba(255,255,255,.88);
-  border:1.5px solid #fff;box-shadow:0 10px 24px rgba(34,68,112,.08);
-  display:flex;flex-direction:column;gap:6px;animation:charmPop .45s var(--spring);
-}
+.cb-item{position:relative;padding:14px 12px 12px;border-radius:20px;background:rgba(255,255,255,.88);border:1.5px solid #fff;box-shadow:0 10px 24px rgba(34,68,112,.08);
+  display:flex;flex-direction:column;gap:6px;animation:charmPop .45s var(--spring)}
 @keyframes charmPop{0%{transform:scale(.86) translateY(10px);opacity:0}100%{transform:none;opacity:1}}
 .cb-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .cb-icon{width:28px;height:28px;border-radius:10px;background:var(--blue-soft);display:grid;place-items:center;flex:none}
@@ -328,6 +420,16 @@ main{width:100%}
 .cb-empty{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--mut);padding:16px 0}
 
 footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mut)}
+
+/* Hạt lấp lánh / Pháo giấy pastel GPU (tự hủy sau animation) */
+.spark-fx{
+  position:fixed;left:0;top:0;pointer-events:none;z-index:340;font-size:15px;line-height:1;
+  will-change:transform,opacity;animation:sparkFly .82s var(--ease) forwards;
+}
+@keyframes sparkFly{
+  0%{transform:translate3d(var(--x0),var(--y0),0) scale(.5) rotate(0deg);opacity:1}
+  100%{transform:translate3d(var(--x1),var(--y1),0) scale(1.15) rotate(var(--r));opacity:0}
+}
 
 /* Modal & Lightbox & Toast & Admin */
 .modal{position:fixed;inset:0;z-index:300;background:rgba(20,32,48,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
@@ -351,11 +453,84 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
 .admin.bulk textarea{display:block}
 </style>
 </head>
-<body>
+<body class="locked">
 
 <!-- Nền bg.jpg phủ sương xanh pastel mát mắt -->
 <div class="bg-wrap" aria-hidden="true"><div id="bgImg" class="bg-img"></div></div>
 <audio id="bgm" loop preload="none"></audio>
+
+<!-- Ánh đèn Flash khi bấm chụp mở bìa -->
+<div id="camFlash" class="cam-flash" aria-hidden="true"></div>
+
+<!-- ============ 0. BÌA MÁY ẢNH PASTEL (BẤM CHỤP ĐỂ MỞ THIỆP) ============ -->
+<div id="camCover" class="cam-cover" role="dialog" aria-label="Bấm nút chụp ảnh để mở thư mời">
+  <div class="cam-shell">
+    <div class="cam-top">
+      <div class="cam-id">
+        <img class="school-logo" src="logo.png" alt="" onerror="this.style.display='none'">
+        <span>VHU CAM · 2027</span>
+      </div>
+      <div class="cam-specs">
+        <i class="cam-dot" aria-hidden="true"></i>
+        <span>ISO 200 · F/1.8</span>
+      </div>
+    </div>
+
+    <!-- Kính ngắm Viewfinder (chạm để lấy nét AF) -->
+    <div id="vfScreen" class="vf-screen">
+      <img id="vfPreview" class="vf-preview" src="portrait.jpg" alt="" onerror="this.style.display='none'">
+      <div class="vf-scrim" aria-hidden="true"></div>
+      <div class="vf-grid" aria-hidden="true"></div>
+
+      <div class="vf-hud-top">
+        <span class="vf-tag" id="afStatus">AF-S · READY</span>
+        <span id="vfDate">21.11.27</span>
+      </div>
+
+      <!-- Ô lấy nét AF -->
+      <div id="afBox" class="af-box" aria-hidden="true">
+        <span class="af-tl"></span><span class="af-tr"></span>
+        <span class="af-bl"></span><span class="af-br"></span>
+        <div class="af-plus"></div>
+      </div>
+
+      <div class="vf-caption">
+        <small>Trân trọng kính mời</small>
+        <strong id="camGuest">Bạn thân mến</strong>
+        <p>Lễ Tốt Nghiệp của <b data-k="graduate">Lê Trọng Nguyễn</b></p>
+      </div>
+    </div>
+
+    <!-- Bộ nút chụp ảnh phía dưới -->
+    <div class="cam-deck">
+      <div class="cam-modes">
+        <span>0.5x</span>
+        <span class="on">1x · PORTRAIT</span>
+        <span>4CUTS</span>
+      </div>
+
+      <div class="cam-controls">
+        <div class="cam-thumb">
+          <b id="camTime">09:30</b>
+          <span>21/11/2027</span>
+        </div>
+
+        <button id="shutterBtn" class="shutter-btn" type="button" aria-label="Chụp ảnh để mở thiệp">
+          <span class="shutter-inner">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </span>
+        </button>
+
+        <button id="camSkip" class="cam-skip" type="button">Mở nhanh</button>
+      </div>
+
+      <p class="cam-tip">Chạm kính ngắm để lấy nét · Nhấn nút chụp để mở thiệp</p>
+    </div>
+  </div>
+</div>
 
 <!-- Thanh điều khiển nổi gọn gàng -->
 <header class="top-nav">
@@ -378,7 +553,6 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
       <div class="charm-stage">
         <div class="clasp-mount" aria-hidden="true"></div>
 
-        <!-- Con lắc móc khóa mica đung đưa theo tay & độ nghiêng máy -->
         <div id="pendulum" class="pendulum" aria-label="Móc khóa mica — gạt tay để đung đưa, chạm để lật xem mặt sau">
           <div class="ball-chain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="jump-ring" aria-hidden="true"></div>
@@ -397,13 +571,12 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
               </div>
               <div class="mica-sheen" aria-hidden="true"></div>
 
-              <!-- Charm ngôi sao phụ treo bên cạnh -->
               <div class="mini-dangler" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#f3c95b"><path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4z"/></svg>
               </div>
             </div>
 
-            <!-- MẶT SAU MICA (KHẮC TÊN KHÁCH MỜI) -->
+            <!-- MẶT SAU MICA -->
             <div class="acrylic-side acrylic-back">
               <div class="mica-hole" aria-hidden="true"></div>
               <div class="ab-body">
@@ -425,7 +598,6 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
         <button id="flipHintBtn" class="charm-hint" type="button">Gạt nhẹ để đung đưa · Chạm để lật mặt sau ↻</button>
       </div>
 
-      <!-- Thông tin lời mời chính -->
       <div class="hero-copy">
         <div class="hc-to">Trân trọng kính mời</div>
         <h1 id="pGuest" class="hc-guest">Bạn thân mến</h1>
@@ -460,18 +632,24 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
       <div class="rv">
         <span class="sec-tag">LIFE4CUTS · 2023—2027</span>
         <h2 class="sec-h">Dải ảnh 4 năm đại học</h2>
-        <p class="sec-p">Chọn màu khung bạn thích và chạm từng ô ảnh để xem lại kỷ niệm nhé.</p>
+        <p class="sec-p">Chọn màu khung, dán thêm sticker và chạm từng ô ảnh để xem lại kỷ niệm nhé.</p>
       </div>
 
       <div class="booth-card rv">
-        <div class="frame-swatches">
-          <span class="fs-lbl">Màu khung ảnh</span>
+        <div class="booth-bar">
           <div id="swatchRow" class="sw-row" role="group" aria-label="Chọn màu khung dải ảnh"></div>
+          <button id="stickerToggle" class="sticker-toggle" type="button" aria-pressed="true">✦ Sticker: Bật</button>
         </div>
 
         <div class="booth-slot" aria-hidden="true"></div>
         <div class="strip-window">
-          <div id="photoStrip" class="photo-strip">
+          <div id="photoStrip" class="photo-strip with-stickers">
+            <!-- Sticker pastel trang trí trên dải ảnh -->
+            <svg class="strip-deco sd-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.2L20.5 11l-6.1 2.4L12 20l-2.4-6.6L3.5 11l6.1-2.8z" fill="#f3c95b" stroke="#fff" stroke-width="1.4"/></svg>
+            <svg class="strip-deco sd-2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="3" fill="#fff"/><circle cx="12" cy="17.5" r="3" fill="#fff"/><circle cx="6.5" cy="12" r="3" fill="#fff"/><circle cx="17.5" cy="12" r="3" fill="#fff"/><circle cx="12" cy="12" r="3.2" fill="#f3c95b"/></svg>
+            <svg class="strip-deco sd-3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8C20.5 15 12 20.2 12 20.2z" fill="#ef8686" stroke="#fff" stroke-width="1.4"/></svg>
+            <svg class="strip-deco sd-4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="9.2" r="3.5" fill="#4fb396"/><circle cx="14.8" cy="9.2" r="3.5" fill="#4fb396"/><circle cx="9.2" cy="14.8" r="3.5" fill="#4fb396"/><circle cx="14.8" cy="14.8" r="3.5" fill="#4fb396"/></svg>
+
             <div class="strip-head">
               <span>CLASS OF 2027</span>
               <span id="stripDate">21.11.27</span>
@@ -577,7 +755,6 @@ footer.end-foot{padding:26px 18px max(38px,env(safe-area-inset-bottom));text-ali
         <button id="rSubmit" class="btn pri" type="submit" style="width:100%;margin-top:16px">Treo charm &amp; Xác nhận</button>
       </form>
 
-      <!-- Bảng treo các Charm lời chúc -->
       <div class="charm-board rv">
         <div class="cb-head">
           <span class="fld-lbl">Bảng charm lưu niệm</span>
@@ -662,14 +839,15 @@ const CONFIG = {
     { name: 'Bạn bè',   text: 'Cảm ơn những người bạn đã đi cùng mình qua từng học kỳ để bốn năm đại học trở thành dấu mốc thật đáng nhớ.' }
   ],
 
-  music: 'https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3',
-  musicVolume: 0.2,
+  /* 'builtin' = Nhạc Cozy Electric Piano tích hợp sẵn (0ms load, không bao giờ lỗi).
+     Hoặc đổi thành 'music.mp3' / link MP3 của bạn nếu muốn dùng file nhạc riêng. */
+  music: 'builtin',
+  musicVolume: 0.42,
 
   wishEndpoint: '',
   token: 'doi-chuoi-bi-mat-cua-ban'
 };
 
-/* 6 Charm SVG nghệ thuật tối giản */
 const CHARMS = [
   { id: 'cap',    label: 'Mũ cử nhân', svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 4L2 9l10 5 10-5-10-5z" fill="#3b7bd5"/><path d="M6 11.5v4.5c0 1.8 2.7 3 6 3s6-1.2 6-3v-4.5" stroke="#1b2a3b" stroke-width="1.6" stroke-linecap="round"/><path d="M21 10v5" stroke="#e5a93c" stroke-width="1.8" stroke-linecap="round"/></svg>' },
   { id: 'daisy',  label: 'Hoa cúc',    svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="6.5" r="3" fill="#ffffff" stroke="#8fb3df" stroke-width="1.2"/><circle cx="12" cy="17.5" r="3" fill="#ffffff" stroke="#8fb3df" stroke-width="1.2"/><circle cx="6.5" cy="12" r="3" fill="#ffffff" stroke="#8fb3df" stroke-width="1.2"/><circle cx="17.5" cy="12" r="3" fill="#ffffff" stroke="#8fb3df" stroke-width="1.2"/><circle cx="12" cy="12" r="3.2" fill="#f3c95b"/></svg>' },
@@ -680,10 +858,10 @@ const CHARMS = [
 ];
 
 const STRIP_THEMES = [
-  { name: 'Xanh trời',  bg: '#dcebfa', fg: '#1b2a3b', dot: '#a8cef5' },
-  { name: 'Vàng bơ',    bg: '#f8ecc6', fg: '#3d3014', dot: '#f1d47e' },
-  { name: 'Xanh mint',  bg: '#ddf2ea', fg: '#173b32', dot: '#98d8c1' },
-  { name: 'Trắng sữa',  bg: '#ffffff', fg: '#1b2a3b', dot: '#e9eef4' }
+  { name: 'Xanh trời', bg: '#dcebfa', fg: '#1b2a3b', dot: '#a8cef5' },
+  { name: 'Vàng bơ',   bg: '#f8ecc6', fg: '#3d3014', dot: '#f1d47e' },
+  { name: 'Xanh mint', bg: '#ddf2ea', fg: '#173b32', dot: '#98d8c1' },
+  { name: 'Trắng sữa', bg: '#ffffff', fg: '#1b2a3b', dot: '#e9eef4' }
 ];
 
 /* =====================================================================
@@ -692,7 +870,7 @@ const STRIP_THEMES = [
 const $ = id => document.getElementById(id);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const setTxt = (id, v) => { const e = $(id); if (e) e.textContent = v; };
-const NS = 'CHARM_V6_';
+const NS = 'CHARM_CAM_V6_';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(NS + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch {} }
@@ -709,6 +887,28 @@ async function copy(text) {
   catch { const t = Object.assign(document.createElement('textarea'), { value: text }); document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
 }
 
+/* Hiệu ứng hạt lấp lánh pastel GPU (tự hủy sau 850ms) */
+function spawnSparkles(cx, cy, count) {
+  if (reduced) return;
+  const symbols = ['✦', '•', '★', '✿', '♡'];
+  const colors = ['#3b7bd5', '#f3c95b', '#4fb396', '#ef8686', '#89b8f5'];
+  for (let i = 0; i < (count || 8); i++) {
+    const el = document.createElement('span');
+    el.className = 'spark-fx';
+    el.textContent = symbols[i % symbols.length];
+    el.style.color = colors[i % colors.length];
+    const ang = (Math.PI * 2 * i) / (count || 8) + (Math.random() - .5) * .5;
+    const dist = 36 + Math.random() * 58;
+    el.style.setProperty('--x0', (cx - 6) + 'px');
+    el.style.setProperty('--y0', (cy - 6) + 'px');
+    el.style.setProperty('--x1', (cx + Math.cos(ang) * dist - 6).toFixed(1) + 'px');
+    el.style.setProperty('--y1', (cy + Math.sin(ang) * dist - 14).toFixed(1) + 'px');
+    el.style.setProperty('--r', Math.round((Math.random() - .5) * 140) + 'deg');
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 860);
+  }
+}
+
 /* Đổ nền bg.jpg mờ dịu */
 if (CONFIG.bgImage && $('bgImg')) {
   const bi = new Image();
@@ -718,6 +918,7 @@ if (CONFIG.bgImage && $('bgImg')) {
 
 $$('[data-k]').forEach(el => { if (CONFIG[el.dataset.k] !== undefined) el.textContent = CONFIG[el.dataset.k]; });
 if ($('pPhoto')) $('pPhoto').src = CONFIG.photo;
+if ($('vfPreview')) $('vfPreview').src = CONFIG.photo;
 setTxt('monoFb', CONFIG.graduate.trim().split(/\s+/).slice(-2).map(w => w[0]).join('').toUpperCase());
 if ($('mapBtn')) $('mapBtn').href = CONFIG.mapUrl;
 if ($('telBtn')) $('telBtn').href = 'tel:' + CONFIG.phone;
@@ -737,6 +938,8 @@ const P = Object.fromEntries(new Intl.DateTimeFormat('vi-VN', {
 const timeStr = `${P.hour}:${P.minute}`;
 const dmyStr = `${P.day}/${P.month}/${P.year}`;
 
+setTxt('vfDate', `${P.day}.${P.month}.${String(P.year).slice(-2)}`);
+setTxt('camTime', timeStr);
 setTxt('backTime', `${timeStr} · ${dmyStr}`);
 setTxt('qWeek', P.weekday);
 setTxt('qDate', dmyStr);
@@ -748,7 +951,7 @@ const clean = (v, n) => (v || '').trim().slice(0, n);
 const guestParam = clean(params.get('khach'), 40);
 function renderGuest(name) {
   const g = name || CONFIG.defaultGuest;
-  setTxt('pGuest', g); setTxt('backGuest', g);
+  setTxt('camGuest', g); setTxt('pGuest', g); setTxt('backGuest', g);
   if ($('guestIn') && !$('guestIn').dataset.ed) $('guestIn').value = name || '';
 }
 renderGuest(guestParam);
@@ -774,61 +977,271 @@ if ($('aClose')) $('aClose').onclick = () => { $('admin').hidden = true; renderG
 
 function send(data) {
   if (!CONFIG.wishEndpoint) return;
-  const body = JSON.stringify({ token: CONFIG.token, guest: guestParam || '(không tên)', proj: 'CHARM_V6', ...data });
+  const body = JSON.stringify({ token: CONFIG.token, guest: guestParam || '(không tên)', proj: 'CHARM_CAM_V6', ...data });
   try { fetch(CONFIG.wishEndpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {}); } catch {}
 }
 
-/* ---------- Nhạc nền dịu ---------- */
-let musicOn = store.get('music', false);
-const audio = $('bgm'), audioBtn = $('audioBtn');
-const paintAudio = () => {
-  if (!audioBtn || !audio) return;
-  const on = musicOn && !audio.paused;
-  audioBtn.textContent = on ? '♪ Bật' : '♪ Nhạc';
-  audioBtn.classList.toggle('on', on);
-  audioBtn.setAttribute('aria-pressed', String(on));
-};
-function startBgm() {
-  if (!audio || !CONFIG.music) return;
-  if (!audio.src) audio.src = CONFIG.music;
-  audio.volume = CONFIG.musicVolume;
-  audio.play().then(paintAudio).catch(paintAudio);
+/* =====================================================================
+   HỆ THỐNG ÂM THANH TƯƠNG TÁC & NHẠC NỀN COZY PIANO TÍCH HỢP
+   ===================================================================== */
+let ac = null, bgmGain = null, bgmTimer = 0, bgmStep = 0;
+let musicOn = store.get('music', true), bgmPlaying = false;
+const audioEl = $('bgm'), audioBtn = $('audioBtn');
+
+function ensureAc() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    if (!bgmGain && ac) {
+      bgmGain = ac.createGain();
+      bgmGain.gain.value = CONFIG.musicVolume;
+      bgmGain.connect(ac.destination);
+    }
+  } catch {}
+  return ac;
 }
+
+const sfx = {
+  focus() {
+    const c = ensureAc(); if (!c) return;
+    const t = c.currentTime;
+    [1880, 2360].forEach((freq, i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(.0001, t + i * .065);
+      g.gain.linearRampToValueAtTime(.06, t + i * .065 + .008);
+      g.gain.exponentialRampToValueAtTime(.0001, t + i * .065 + .055);
+      o.connect(g); g.connect(c.destination); o.start(t + i * .065); o.stop(t + i * .065 + .065);
+    });
+  },
+  shutter() {
+    const c = ensureAc(); if (!c) return;
+    const t = c.currentTime;
+    /* 2 nhịp màn trập cơ khí giòn & sắc nét */
+    [0, .055].forEach((off, idx) => {
+      const len = Math.floor(c.sampleRate * (idx === 0 ? .028 : .036));
+      const buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+      const src = c.createBufferSource(), flt = c.createBiquadFilter(), g = c.createGain();
+      flt.type = 'bandpass'; flt.frequency.value = idx === 0 ? 2400 : 1550; flt.Q.value = 1.4;
+      g.gain.value = idx === 0 ? .34 : .26;
+      src.buffer = buf; src.connect(flt); flt.connect(g); g.connect(c.destination);
+      src.start(t + off);
+    });
+  },
+  pop(pitch) {
+    const c = ensureAc(); if (!c) return;
+    const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime((pitch || 560), t);
+    o.frequency.exponentialRampToValueAtTime((pitch || 560) * 1.45, t + .055);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.linearRampToValueAtTime(.075, t + .008);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .07);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .08);
+  },
+  flip() {
+    const c = ensureAc(); if (!c) return;
+    const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(340, t); o.frequency.exponentialRampToValueAtTime(760, t + .09);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.06, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .12);
+  },
+  print() {
+    const c = ensureAc(); if (!c) return;
+    const t = c.currentTime, len = Math.floor(c.sampleRate * .36);
+    const buf = c.createBuffer(1, len, c.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const env = Math.sin((i / len) * Math.PI);
+      ch[i] = (Math.random() * 2 - 1) * env * .22;
+    }
+    const src = c.createBufferSource(), flt = c.createBiquadFilter(), g = c.createGain();
+    flt.type = 'bandpass'; flt.frequency.setValueAtTime(900, t); flt.frequency.linearRampToValueAtTime(1400, t + .36); flt.Q.value = 3;
+    g.gain.value = .25;
+    src.buffer = buf; src.connect(flt); flt.connect(g); g.connect(c.destination); src.start(t);
+  },
+  celebrate() {
+    const c = ensureAc(); if (!c) return;
+    const t = c.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t + i * .075);
+      g.gain.linearRampToValueAtTime(.075, t + i * .075 + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, t + i * .075 + .34);
+      o.connect(g); g.connect(c.destination); o.start(t + i * .075); o.stop(t + i * .075 + .36);
+    });
+  }
+};
+
+/* Nhạc nền Cozy Electric Piano (vòng hợp âm ấm áp kiểu Seoul Café) */
+const COZY_CHORDS = [
+  [261.63, 329.63, 392.00, 493.88], // Cmaj7
+  [220.00, 261.63, 329.63, 392.00], // Am7
+  [174.61, 220.00, 261.63, 329.63], // Fmaj7
+  [196.00, 246.94, 293.66, 392.00]  // G
+];
+const COZY_MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.00, 523.25, 659.25, 587.33, 523.25, 493.88, 587.33, 783.99, 659.25, 587.33];
+
+function playPianoNote(freq, dur, vol, delay) {
+  const c = ac; if (!c || !bgmGain) return;
+  const t = c.currentTime + (delay || 0);
+  const o1 = c.createOscillator(), o2 = c.createOscillator(), flt = c.createBiquadFilter(), g = c.createGain();
+  o1.type = 'sine'; o2.type = 'triangle';
+  o1.frequency.value = freq; o2.frequency.value = freq * 2;
+  flt.type = 'lowpass'; flt.frequency.value = 1350;
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.linearRampToValueAtTime(vol, t + .025);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  const g2 = c.createGain(); g2.gain.value = .14;
+  o1.connect(flt); o2.connect(g2); g2.connect(flt);
+  flt.connect(g); g.connect(bgmGain);
+  o1.start(t); o2.start(t); o1.stop(t + dur + .05); o2.stop(t + dur + .05);
+}
+
+function tickCozyBgm() {
+  if (!bgmPlaying || document.hidden) return;
+  const step = bgmStep % 16;
+  if (step % 4 === 0) {
+    const chord = COZY_CHORDS[Math.floor(step / 4)];
+    chord.forEach((f, idx) => playPianoNote(f, 2.5, .13, idx * .035));
+  }
+  const mel = COZY_MELODY[step];
+  if (mel && (step % 2 === 0 || step % 4 === 3)) playPianoNote(mel, 1.05, .11, .02);
+  bgmStep++;
+}
+
+function paintAudio() {
+  if (!audioBtn) return;
+  audioBtn.textContent = bgmPlaying ? '♪ Bật' : '♪ Nhạc';
+  audioBtn.classList.toggle('on', bgmPlaying);
+  audioBtn.setAttribute('aria-pressed', String(bgmPlaying));
+}
+
+function startBgm() {
+  ensureAc();
+  if (bgmPlaying) return;
+  if (CONFIG.music && CONFIG.music !== 'builtin' && audioEl) {
+    if (!audioEl.src) audioEl.src = CONFIG.music;
+    audioEl.volume = CONFIG.musicVolume;
+    audioEl.play().then(() => { bgmPlaying = true; paintAudio(); }).catch(() => startBuiltinBgm());
+  } else {
+    startBuiltinBgm();
+  }
+}
+function startBuiltinBgm() {
+  ensureAc(); if (!ac) return;
+  bgmPlaying = true;
+  clearInterval(bgmTimer);
+  tickCozyBgm();
+  bgmTimer = setInterval(tickCozyBgm, 680);
+  paintAudio();
+}
+function stopBgm() {
+  bgmPlaying = false;
+  clearInterval(bgmTimer); bgmTimer = 0;
+  if (audioEl && !audioEl.paused) audioEl.pause();
+  paintAudio();
+}
+
 if (audioBtn) audioBtn.onclick = () => {
-  if (audio.paused) { musicOn = true; startBgm(); }
-  else { musicOn = false; audio.pause(); paintAudio(); }
+  sfx.pop(640);
+  if (bgmPlaying) { musicOn = false; stopBgm(); }
+  else { musicOn = true; startBgm(); }
   store.set('music', musicOn);
 };
-document.addEventListener('visibilitychange', () => { if (document.hidden && audio && !audio.paused) { audio.pause(); paintAudio(); } });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && bgmPlaying) { clearInterval(bgmTimer); if (audioEl && !audioEl.paused) audioEl.pause(); }
+  else if (!document.hidden && bgmPlaying && musicOn) {
+    if (CONFIG.music && CONFIG.music !== 'builtin' && audioEl) audioEl.play().catch(() => {});
+    else { clearInterval(bgmTimer); bgmTimer = setInterval(tickCozyBgm, 680); }
+  }
+});
 
 /* =====================================================================
-   PHẦN 1 — VẬT LÝ CON LẮC MÓC KHÓA MICA 3D (60FPS GPU · KHÔNG LAG)
+   0. BÌA MÁY ẢNH CHỤP ẢNH ĐỂ MỞ THIỆP (AF FOCUS + SHUTTER + FLASH)
+   ===================================================================== */
+const camCover = $('camCover'), camFlash = $('camFlash'), vfScreen = $('vfScreen'), afBox = $('afBox');
+let coverOpened = false;
+
+if (vfScreen && afBox) {
+  let afTimer = 0;
+  vfScreen.addEventListener('pointerdown', e => {
+    if (coverOpened) return;
+    const r = vfScreen.getBoundingClientRect();
+    const px = Math.max(18, Math.min(82, (e.clientX - r.left) / r.width * 100));
+    const py = Math.max(20, Math.min(72, (e.clientY - r.top) / r.height * 100));
+    afBox.style.left = px.toFixed(1) + '%';
+    afBox.style.top = py.toFixed(1) + '%';
+    afBox.classList.remove('locked');
+    vfScreen.classList.add('focused');
+    setTxt('afStatus', 'AF-LOCK · OK');
+    sfx.focus(); buzz(6);
+    clearTimeout(afTimer);
+    requestAnimationFrame(() => afBox.classList.add('locked'));
+    afTimer = setTimeout(() => { afBox.classList.remove('locked'); setTxt('afStatus', 'AF-S · READY'); }, 1400);
+  });
+}
+
+function snapToOpen(instant) {
+  if (coverOpened) return;
+  coverOpened = true;
+  ensureAc();
+  if (vfScreen) vfScreen.classList.add('focused');
+  if (afBox) afBox.classList.add('locked');
+  setTxt('afStatus', 'CAPTURING…');
+
+  const doShutter = () => {
+    sfx.shutter(); buzz([16, 22, 12]);
+    if (camFlash) {
+      camFlash.classList.add('pop');
+      requestAnimationFrame(() => requestAnimationFrame(() => camFlash.classList.remove('pop')));
+    }
+    if (musicOn) startBgm();
+    if (camCover) camCover.classList.add('opening');
+    document.body.classList.remove('locked');
+    /* Cho móc khóa mica đung đưa đón chào mượt mà */
+    pVel = 2.4; wakePendulum();
+    setTimeout(() => { if (camCover) camCover.hidden = true; }, 600);
+    if (!store.get('opened', false)) { store.set('opened', true); send({ kind: 'open' }); }
+  };
+
+  if (instant) doShutter();
+  else { sfx.focus(); setTimeout(doShutter, 160); }
+}
+
+if ($('shutterBtn')) $('shutterBtn').onclick = () => snapToOpen(false);
+if ($('camSkip')) $('camSkip').onclick = () => snapToOpen(true);
+
+/* =====================================================================
+   PHẦN 1 — VẬT LÝ CON LẮC MÓC KHÓA MICA 3D (60FPS GPU)
    ===================================================================== */
 const pendulum = $('pendulum'), acrylicFlip = $('acrylicFlip');
-let pAng = 6, pVel = 0, pTarget = 0, pDrag = false, pX0 = 0, pMoved = false, pRaf = 0, flipped = false;
+let pAng = 5, pVel = 0, pTarget = 0, pDrag = false, pX0 = 0, pMoved = false, pRaf = 0, flipped = false;
 
 function stepPendulum() {
   pRaf = 0;
   if (!pendulum) return;
   if (!pDrag) {
-    /* Lực đàn hồi con lắc + giảm chấn mượt */
     pVel = (pVel + (pTarget - pAng) * 0.055) * 0.91;
     pAng += pVel;
   }
   pendulum.style.transform = `rotate(${pAng.toFixed(2)}deg)`;
   pendulum.style.setProperty('--glint', (pAng * 3.2).toFixed(1) + '%');
-
   if (pDrag || Math.abs(pVel) > 0.02 || Math.abs(pTarget - pAng) > 0.04) {
     pRaf = requestAnimationFrame(stepPendulum);
   }
 }
 function wakePendulum() { if (!pRaf && !reduced) pRaf = requestAnimationFrame(stepPendulum); }
 
-function toggleFlip() {
+function toggleFlip(ev) {
   flipped = !flipped;
   if (acrylicFlip) acrylicFlip.classList.toggle('flipped', flipped);
   pVel += flipped ? 1.8 : -1.8;
-  buzz(8); wakePendulum();
+  sfx.flip(); buzz(8); wakePendulum();
+  const r = pendulum ? pendulum.getBoundingClientRect() : null;
+  if (r) spawnSparkles(ev && ev.clientX ? ev.clientX : r.left + r.width / 2, ev && ev.clientY ? ev.clientY : r.top + r.height / 2, 7);
 }
 
 if (pendulum) {
@@ -846,18 +1259,18 @@ if (pendulum) {
     pVel = (nextAng - pAng) * 0.6;
     pAng = nextAng;
   });
-  const endP = () => {
+  const endP = e => {
     if (!pDrag) return;
     pDrag = false; pendulum.classList.remove('grabbing');
-    if (!pMoved) toggleFlip();
+    if (!pMoved) toggleFlip(e);
+    else sfx.pop(720);
     wakePendulum();
   };
   pendulum.addEventListener('pointerup', endP);
   pendulum.addEventListener('pointercancel', endP);
 }
-if ($('flipHintBtn')) $('flipHintBtn').onclick = toggleFlip;
+if ($('flipHintBtn')) $('flipHintBtn').onclick = e => toggleFlip(e);
 
-/* Cảm biến nghiêng điện thoại tự đung đưa móc khóa mica */
 if (!reduced && 'DeviceOrientationEvent' in window) {
   addEventListener('deviceorientation', e => {
     if (e.gamma == null || pDrag) return;
@@ -865,23 +1278,16 @@ if (!reduced && 'DeviceOrientationEvent' in window) {
     wakePendulum();
   }, true);
 }
-wakePendulum();
 
 /* Scroll Reveal + Tự trượt in dải ảnh 4 ô khi cuộn tới */
 if ('IntersectionObserver' in window) {
   const rvObs = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) {
-      en.target.classList.add('in');
-      rvObs.unobserve(en.target);
-    }
+    if (en.isIntersecting) { en.target.classList.add('in'); rvObs.unobserve(en.target); }
   }), { threshold: .12 });
   $$('.rv').forEach(el => rvObs.observe(el));
 
   const stObs = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) {
-      $('photoStrip').classList.add('dispensed');
-      stObs.unobserve(en.target);
-    }
+    if (en.isIntersecting) { $('photoStrip').classList.add('dispensed'); stObs.unobserve(en.target); }
   }), { threshold: .22 });
   if ($('photoStrip')) stObs.observe($('photoStrip'));
 } else {
@@ -890,9 +1296,9 @@ if ('IntersectionObserver' in window) {
 }
 
 /* =====================================================================
-   PHẦN 2 — MÁY CHỤP ẢNH 4 Ô HÀN QUỐC (LIFE4CUTS)
+   PHẦN 2 — MÁY CHỤP ẢNH 4 Ô HÀN QUỐC (LIFE4CUTS + STICKER)
    ===================================================================== */
-let curThemeIdx = 0;
+let curThemeIdx = 0, stickersOn = true;
 const photoStrip = $('photoStrip'), swatchRow = $('swatchRow'), stripFrames = $('stripFrames');
 
 if (swatchRow) {
@@ -907,10 +1313,20 @@ if (swatchRow) {
         photoStrip.style.setProperty('--strip-bg', th.bg);
         photoStrip.style.setProperty('--strip-fg', th.fg);
       }
-      buzz(5);
+      sfx.pop(600 + i * 70); buzz(5);
     };
     swatchRow.appendChild(b);
   });
+}
+
+if ($('stickerToggle') && photoStrip) {
+  $('stickerToggle').onclick = () => {
+    stickersOn = !stickersOn;
+    $('stickerToggle').setAttribute('aria-pressed', String(stickersOn));
+    $('stickerToggle').textContent = stickersOn ? '✦ Sticker: Bật' : '✦ Sticker: Tắt';
+    photoStrip.classList.toggle('with-stickers', stickersOn);
+    sfx.pop(stickersOn ? 780 : 460); buzz(5);
+  };
 }
 
 if (stripFrames) {
@@ -918,6 +1334,7 @@ if (stripFrames) {
     const cut = document.createElement('div'); cut.className = 'st-cut';
     cut.innerHTML = `<img src="${p.src}" alt="${p.cap}" loading="lazy" decoding="async" onerror="this.style.opacity='.2'"><span class="st-yr">${p.y}</span>`;
     cut.onclick = () => {
+      sfx.pop(680);
       $('lbImg').src = p.src; $('lbImg').alt = p.cap;
       setTxt('lbCap', `${p.y} · ${p.cap} — ${p.desc}`);
       $('lb').classList.add('open');
@@ -926,12 +1343,16 @@ if (stripFrames) {
   });
 }
 
-if ($('reprintBtn') && photoStrip) $('reprintBtn').onclick = () => {
+if ($('reprintBtn') && photoStrip) $('reprintBtn').onclick = e => {
+  sfx.print(); buzz([8, 24, 8]);
   photoStrip.classList.remove('dispensed');
   void photoStrip.offsetWidth;
-  setTimeout(() => { photoStrip.classList.add('dispensed'); buzz(8); }, 140);
+  setTimeout(() => {
+    photoStrip.classList.add('dispensed');
+    spawnSparkles(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, 8);
+  }, 150);
 };
-if ($('lbClose')) $('lbClose').onclick = () => $('lb').classList.remove('open');
+if ($('lbClose')) $('lbClose').onclick = () => { sfx.pop(480); $('lb').classList.remove('open'); };
 if ($('lb')) $('lb').onclick = e => { if (e.target.id !== 'lbImg') $('lb').classList.remove('open'); };
 
 /* =====================================================================
@@ -953,8 +1374,9 @@ if ($('tlBox')) {
   if (diff > 0) setTimeout(tickCd, 1000 - Date.now() % 1000);
 })();
 
-if ($('copyBtn')) $('copyBtn').onclick = async () => { await copy(`${CONFIG.venue}, ${CONFIG.address}`); toast('Đã sao chép địa chỉ'); };
+if ($('copyBtn')) $('copyBtn').onclick = async () => { sfx.pop(660); await copy(`${CONFIG.venue}, ${CONFIG.address}`); toast('Đã sao chép địa chỉ'); };
 if ($('icsBtn')) $('icsBtn').onclick = () => {
+  sfx.pop(700);
   const fmtUtc = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
   const endAt = new Date(startAt.getTime() + (CONFIG.durationHours || 3) * 3600000);
   const ics = [
@@ -970,19 +1392,20 @@ if ($('icsBtn')) $('icsBtn').onclick = () => {
   toast('Đã tải tệp lịch (.ics)');
 };
 
-function selectThanks(idx) {
+function selectThanks(idx, withSfx) {
   if (!$('tkTabs') || !$('tkTxt')) return;
   Array.from($('tkTabs').children).forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
   $('tkTxt').style.opacity = '0';
   setTimeout(() => { $('tkTxt').textContent = CONFIG.thanks[idx].text; $('tkTxt').style.opacity = '1'; }, 100);
+  if (withSfx) { sfx.pop(580 + idx * 60); buzz(4); }
 }
 if ($('tkTabs')) {
   CONFIG.thanks.forEach((tk, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tk-btn'; b.textContent = tk.name;
-    b.onclick = () => selectThanks(i);
+    b.onclick = () => selectThanks(i, true);
     $('tkTabs').appendChild(b);
   });
-  selectThanks(0);
+  selectThanks(0, false);
 }
 
 /* =====================================================================
@@ -995,17 +1418,19 @@ let pickedCharm = CHARMS[0].id;
 
 if ($('slotChips')) SLOTS.forEach(s => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = s;
-  b.onclick = () => { rSlot = s; paintRsvp(); };
+  b.onclick = () => { rSlot = s; paintRsvp(); sfx.pop(620); };
   $('slotChips').appendChild(b);
 });
-if ($('charmPicker')) CHARMS.forEach(ch => {
+if ($('charmPicker')) CHARMS.forEach((ch, idx) => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'cp-btn';
   b.innerHTML = ch.svg; b.title = ch.label; b.setAttribute('aria-label', ch.label);
   b.setAttribute('aria-pressed', String(ch.id === pickedCharm));
-  b.onclick = () => {
+  b.onclick = e => {
     pickedCharm = ch.id;
     Array.from($('charmPicker').children).forEach((x, j) => x.setAttribute('aria-pressed', String(CHARMS[j].id === pickedCharm)));
-    buzz(5);
+    sfx.pop(540 + idx * 55); buzz(5);
+    const r = b.getBoundingClientRect();
+    spawnSparkles(r.left + r.width / 2, r.top + r.height / 2, 5);
   };
   $('charmPicker').appendChild(b);
 });
@@ -1017,10 +1442,10 @@ function paintRsvp() {
   setTxt('rNum', rNum);
   if ($('slotChips')) Array.from($('slotChips').children).forEach(b => b.setAttribute('aria-pressed', String(b.textContent === rSlot)));
 }
-if ($('rYes')) $('rYes').onclick = () => { rYes = true; paintRsvp(); };
-if ($('rNo')) $('rNo').onclick = () => { rYes = false; paintRsvp(); };
-if ($('rMinus')) $('rMinus').onclick = () => { rNum = Math.max(0, rNum - 1); paintRsvp(); };
-if ($('rPlus')) $('rPlus').onclick = () => { rNum = Math.min(5, rNum + 1); paintRsvp(); };
+if ($('rYes')) $('rYes').onclick = () => { rYes = true; paintRsvp(); sfx.pop(620); };
+if ($('rNo')) $('rNo').onclick = () => { rYes = false; paintRsvp(); sfx.pop(520); };
+if ($('rMinus')) $('rMinus').onclick = () => { rNum = Math.max(0, rNum - 1); paintRsvp(); sfx.pop(480); };
+if ($('rPlus')) $('rPlus').onclick = () => { rNum = Math.min(5, rNum + 1); paintRsvp(); sfx.pop(680); };
 paintRsvp();
 
 const charmsLog = store.get('charms', []);
@@ -1051,13 +1476,15 @@ if ($('rsvpForm')) $('rsvpForm').onsubmit = e => {
   charmsLog.push({ n: name, st: rYes ? `Tham dự · ${rSlot.slice(0, 5)}` : 'Từ xa', t: note, c: pickedCharm });
   store.set('charms', charmsLog.slice(-16)); renderBoard();
   if ($('noteIn')) $('noteIn').value = '';
-  buzz([12, 20, 12]);
+  sfx.celebrate(); buzz([12, 20, 12]);
+  const btn = $('rSubmit');
+  if (btn) { const r = btn.getBoundingClientRect(); spawnSparkles(r.left + r.width / 2, r.top, 14); }
   toast('Đã treo charm & ghi nhận xác nhận!');
   send({ kind: 'wish', guest: name, charm: pickedCharm, text: `${rYes ? `Tham dự (+${rNum}, ${rSlot})` : 'Từ xa'}${note ? ' · ' + note : ''}` });
 };
 
 /* =====================================================================
-   XUẤT ẢNH THẺ MỜI PASTEL & DẢI ẢNH 4 Ô LIFE4CUTS (PNG SẮC NÉT)
+   XUẤT ẢNH THẺ MỜI PASTEL & DẢI ẢNH 4 Ô LIFE4CUTS (CÓ KÈM STICKER)
    ===================================================================== */
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function loadImg(src) { return new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
@@ -1088,6 +1515,16 @@ async function renderStripPNG() {
     g.fillText(CONFIG.photos[i].y, 44 + fw - 59, y + fh - 26);
   });
 
+  /* In kèm sticker pastel lên ảnh xuất nếu đang bật */
+  if (stickersOn) {
+    g.textAlign = 'center';
+    g.font = '44px sans-serif';
+    g.fillStyle = '#f3c95b'; g.fillText('✦', 54, 128);
+    g.fillStyle = '#ef8686'; g.fillText('♥', W - 52, 895);
+    g.fillStyle = '#4fb396'; g.fillText('✿', 58, 1325);
+    g.fillStyle = '#3b7bd5'; g.fillText('★', W - 64, 1848);
+  }
+
   g.strokeStyle = 'rgba(27,42,59,.2)'; g.setLineDash([8, 8]); g.lineWidth = 2;
   g.beginPath(); g.moveTo(44, 1742); g.lineTo(W - 44, 1742); g.stroke(); g.setLineDash([]);
   g.fillStyle = th.fg; g.font = `800 38px ${D}`; g.textAlign = 'center';
@@ -1104,7 +1541,6 @@ async function renderInvitePNG() {
   bg.addColorStop(0, '#eef5fc'); bg.addColorStop(1, '#e1edf8');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
 
-  /* Thẻ mica trung tâm */
   const cx = 110, cy = 84, cw = W - 220, ch = H - 168;
   g.fillStyle = 'rgba(255,255,255,.92)'; rr(g, cx, cy, cw, ch, 48); g.fill();
   g.strokeStyle = '#ffffff'; g.lineWidth = 4; rr(g, cx, cy, cw, ch, 48); g.stroke();
@@ -1112,7 +1548,6 @@ async function renderInvitePNG() {
   g.fillStyle = '#3b7bd5'; g.font = `600 20px ${M}`; g.textAlign = 'center';
   g.fillText(CONFIG.school.toUpperCase(), W / 2, cy + 68);
 
-  /* Ảnh chân dung bo tròn mềm */
   const px = cx + 64, py = cy + 106, pw = cw - 128, ph = 640;
   g.fillStyle = '#dce7f4'; rr(g, px, py, pw, ph, 36); g.fill();
   const im = $('pPhoto');
@@ -1134,7 +1569,6 @@ async function renderInvitePNG() {
   g.fillStyle = '#3b7bd5'; g.font = `700 22px ${F}`;
   g.fillText(`Ngành ${CONFIG.major}`, W / 2, py + ph + 224);
 
-  /* Hộp thời gian & địa điểm */
   const bx = px, by = py + ph + 266, bh = 156;
   g.fillStyle = '#eaf1f8'; rr(g, bx, by, pw, bh, 26); g.fill();
   g.fillStyle = '#1b2a3b'; g.font = `700 28px ${F}`;
@@ -1148,6 +1582,7 @@ async function renderInvitePNG() {
 
 let expBlob = null, expUrl = '', expName = 'thu-moi-2027.png';
 async function openExport(mode) {
+  sfx.print();
   toast(mode === 'strip' ? 'Đang in dải ảnh 4 ô…' : 'Đang tạo thẻ mời…');
   expName = mode === 'strip' ? 'photobooth-2027.png' : 'thu-moi-2027.png';
   let c;
@@ -1162,16 +1597,17 @@ async function openExport(mode) {
 }
 if ($('dlCardBtn')) $('dlCardBtn').onclick = () => openExport('card');
 if ($('dlStripBtn')) $('dlStripBtn').onclick = () => openExport('strip');
-if ($('exportDl')) $('exportDl').onclick = () => { if (!expUrl) return; const a = Object.assign(document.createElement('a'), { href: expUrl, download: expName }); a.click(); toast('Đã lưu ảnh về máy'); };
+if ($('exportDl')) $('exportDl').onclick = () => { if (!expUrl) return; sfx.pop(740); const a = Object.assign(document.createElement('a'), { href: expUrl, download: expName }); a.click(); toast('Đã lưu ảnh về máy'); };
 if ($('exportShare')) $('exportShare').onclick = async () => {
   if (!expBlob) return;
   const file = new File([expBlob], expName, { type: 'image/png' });
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Lễ Tốt Nghiệp 2027' }); return; } } catch { return; }
   if ($('exportDl')) $('exportDl').click();
 };
-if ($('exportClose')) $('exportClose').onclick = () => $('exportModal').classList.remove('open');
+if ($('exportClose')) $('exportClose').onclick = () => { sfx.pop(480); $('exportModal').classList.remove('open'); };
 
 if ($('shareBtn')) $('shareBtn').onclick = async () => {
+  sfx.pop(660);
   const u = new URL(location.href); u.searchParams.delete('admin');
   const data = { title: 'Lễ Tốt Nghiệp 2027 — Lê Trọng Nguyễn', text: `Trân trọng kính mời bạn tham dự Lễ Tốt Nghiệp của ${CONFIG.graduate}`, url: u.href };
   try { if (navigator.share) await navigator.share(data); else { await copy(u.href); toast('Đã sao chép đường link'); } } catch {}
